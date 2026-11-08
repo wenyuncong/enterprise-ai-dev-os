@@ -33,6 +33,29 @@ def load_manifest(root: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def resolve_skill_items(root: Path, manifest: dict) -> list[dict]:
+    """返回待评分技能条目。
+
+    完整发布包 manifest 提供 officialSkills；active local method pack 的精简
+    manifest 不含该字段，此时从文件系统扫描 SKILL.md 构造等价条目。
+    """
+    official = manifest.get("officialSkills")
+    if official:
+        return official
+    skills_dir = root / "skills"
+    items = []
+    for skill_md in sorted(skills_dir.rglob("SKILL.md")):
+        rel_parts = skill_md.relative_to(skills_dir).parts
+        layer = rel_parts[0] if len(rel_parts) > 1 else ""
+        items.append({
+            "name": skill_md.parent.name,
+            "path": skill_md.relative_to(root).as_posix(),
+            "layer": layer,
+            "maturity": "callable",
+        })
+    return items
+
+
 def extract_refs(text: str, skill_dir: Path, root: Path) -> list[Path]:
     refs = []
     for m in re.finditer(r"`([^`]+)`", text):
@@ -124,7 +147,8 @@ def main() -> int:
 
     root = Path(args.project_root).resolve()
     manifest = load_manifest(root)
-    skills = [score_skill(root, item) for item in manifest.get("officialSkills", [])]
+    items = resolve_skill_items(root, manifest)
+    skills = [score_skill(root, item) for item in items]
     skills.sort(key=lambda s: s["score"])
 
     fail_issues = [s for s in skills if any(i["severity"] == "FAIL" for i in s["issues"])]

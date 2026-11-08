@@ -108,8 +108,30 @@ def load_manifest(root: Path, issues: list[Issue]) -> dict:
         return {}
 
 
+def is_active_pack_manifest(manifest: dict) -> bool:
+    """精简 active local method pack manifest 没有 officialSkills 字段。
+
+    完整发布包（方法论仓）以 officialSkills 为可发布清单；active pack（工程仓）
+    以文件系统为技能真相，manifest 仅记录来源基线与装配策略。
+    """
+    return bool(manifest) and not manifest.get("officialSkills")
+
+
 def check_manifest(root: Path, manifest: dict, issues: list[Issue]) -> None:
     skill_files = sorted((root / "skills").rglob("SKILL.md"))
+
+    # Active pack 模式：技能真相在文件系统，只验证 manifest 声明的 skillRoots 存在，
+    # 不套用发布包的 officialSkillRoot/officialSkills 规则。
+    if is_active_pack_manifest(manifest):
+        for declared_root in manifest.get("skillRoots", []):
+            if not (root / declared_root).is_dir():
+                issues.append(Issue("FAIL", "MANIFEST_ROOT", Path("skills/SKILL_MANIFEST.json"),
+                                    f"declared skill root missing: {declared_root}"))
+        if not skill_files:
+            issues.append(Issue("FAIL", "MANIFEST_COUNT", Path("skills/SKILL_MANIFEST.json"),
+                                "active pack has no SKILL.md files."))
+        return
+
     official = manifest.get("officialSkills", [])
     manifest_paths = {item.get("path") for item in official}
     actual_paths = {str(rel(path, root)).replace("\\", "/") for path in skill_files}
@@ -632,10 +654,12 @@ def check_architecture_delivery_governance(root: Path, manifest: dict, issues: l
 
 
 def check_agent_paths(root: Path, issues: list[Issue]) -> None:
-    for agent_file in [root / "AGENTS.md", root / "rules" / "AGENTS.md"]:
-        if not agent_file.exists():
-            issues.append(Issue("FAIL", "AGENTS_MISSING", rel(agent_file, root), "required rule file missing."))
-            continue
+    # 只审计实际存在的规则文件；active pack 可能只有根 AGENTS.md（无 rules 目录）。
+    agent_files = [p for p in [root / "AGENTS.md", root / "rules" / "AGENTS.md"] if p.exists()]
+    if not agent_files:
+        issues.append(Issue("FAIL", "AGENTS_MISSING", Path("AGENTS.md"), "required rule file missing."))
+        return
+    for agent_file in agent_files:
         text = read_text(agent_file)
         for match in re.finditer(r"`([^`]+(?:SKILL\.md|\.md|\.py|\.ps1))`", text):
             raw = match.group(1)
@@ -667,18 +691,24 @@ def main() -> int:
     issues: list[Issue] = []
 
     manifest = load_manifest(root, issues)
+    active_pack = is_active_pack_manifest(manifest)
     if manifest:
         check_manifest(root, manifest, issues)
-    check_portability(root, issues)
     check_skill_structure(root, issues)
-    check_5s_delivery_governance(root, manifest, issues)
-    check_product_directed_delivery(root, manifest, issues)
-    check_delivery_operating_assets(root, issues)
-    check_delivery_contract_governance(root, manifest, issues)
-    check_project_onboarding_governance(root, manifest, issues)
-    check_architecture_delivery_governance(root, manifest, issues)
     check_agent_paths(root, issues)
-    check_private_archive_notice(root, issues)
+
+    if not active_pack:
+        # 以下检查仅适用于完整可移植发布包（方法论仓）：可移植性、私有归档、
+        # 以及依赖 rules/AGENTS.md 与 officialSkills 的交付契约检查。
+        # active local method pack（工程仓）由自有治理门 verify_project_governance 承担。
+        check_portability(root, issues)
+        check_5s_delivery_governance(root, manifest, issues)
+        check_product_directed_delivery(root, manifest, issues)
+        check_delivery_operating_assets(root, issues)
+        check_delivery_contract_governance(root, manifest, issues)
+        check_project_onboarding_governance(root, manifest, issues)
+        check_architecture_delivery_governance(root, manifest, issues)
+        check_private_archive_notice(root, issues)
 
     result = {
         "projectRoot": str(root),
