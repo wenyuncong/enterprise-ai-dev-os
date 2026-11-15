@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-architect-governor/SKILL.md
 > **源版本**：未标注（源文件 frontmatter 无版本字段；进化记录最新条目为 v1.1.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -145,7 +145,7 @@ description: "Govern cross-domain architecture decisions, ADRs, domain boundarie
 
 ## Maturity | 成熟度
 
-**Stage**：Effective —— 提炼自企业级 ERP 架构治理，含跨域边界映射模式。
+**Stage**：Effective —— 提炼自企业级系统架构治理，含跨域边界映射模式。
 
 ## Evolution History | 进化记录
 

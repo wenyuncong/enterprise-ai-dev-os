@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-component-standardizer/SKILL.md
 > **源版本**：未标注（源文件 `## Evolution History` 最新记录为 v1.1.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -110,7 +110,7 @@ backend runtime / field metadata / aggregate profile
 
 ### Backend Contract | 后端契约
 
-```java
+```json
 // Every list page endpoint returns this exact shape:
 {
   "data": [...],        // Array of records
@@ -188,11 +188,11 @@ backend runtime / field metadata / aggregate profile
 │  │            [Chart / Table Content]           │    │  ← Main Content
 │  └─────────────────────────────────────────────┘    │
 ├─────────────────────────────────────────────────────┤
-│  This report generated: 2026-06-17 14:30             │  ← Footer
+│  This report generated: <generated-at>              │  ← Footer
 └─────────────────────────────────────────────────────┘
 ```
 
-**中文对照**：**Filter Bar（筛选栏）** ＝ `[Date Range]`、`[Dimension]`、`[Metric]`、`[Generate]`；**View Toggle（视图切换）** ＝ `[Table View]`、`[Chart View]`、`[Export]`；**Summary（汇总）** ＝ `Summary Row: Total / Avg / Max`；**Main Content（主内容区）** ＝ 图表或表格内容；**Footer（页脚）** ＝ `This report generated: <生成时间>`。
+**中文对照**：**Filter Bar（筛选栏）** ＝ `[Date Range]`、`[Dimension]`、`[Metric]`、`[Generate]`；**View Toggle（视图切换）** ＝ `[Table View]`、`[Chart View]`、`[Export]`；**Summary（汇总）** ＝ `Summary Row: Total / Avg / Max`；**Main Content（主内容区）** ＝ 图表或表格内容；**Footer（页脚）** ＝ `This report generated: <generated-at>`。
 
 ---
 
@@ -322,7 +322,7 @@ backend runtime / field metadata / aggregate profile
 
 ## Maturity | 成熟度
 
-**Stage**: New — 提炼自企业级 ERP：同类页面类型在 50+ 个页面上布局互不一致。
+**Stage**: New — 提炼自企业管理后台在重复页面类型间的布局一致性问题。
 
 ## Evolution History | 进化记录
 

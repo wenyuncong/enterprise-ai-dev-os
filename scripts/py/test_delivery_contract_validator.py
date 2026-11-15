@@ -90,6 +90,21 @@ class TestDeliveryContractValidator(unittest.TestCase):
             contract["scope"]["write_allowlist"] = [broad]
             self.assertIn("CONTRACT_ALLOWLIST_BROAD", codes(contract))
 
+    def test_null_allowlist_is_structured_scope_issue(self) -> None:
+        contract = base_contract()
+        contract["scope"]["write_allowlist"] = None
+        self.assertIn("CONTRACT_SCOPE", codes(contract))
+
+    def test_dict_allowlist_is_structured_scope_issue(self) -> None:
+        contract = base_contract()
+        contract["scope"]["write_allowlist"] = {"src": "order/**"}
+        self.assertIn("CONTRACT_SCOPE", codes(contract))
+
+    def test_string_allowlist_is_structured_scope_issue(self) -> None:
+        contract = base_contract()
+        contract["scope"]["write_allowlist"] = "src/order/**"
+        self.assertIn("CONTRACT_SCOPE", codes(contract))
+
     def test_destructive_needs_explicit_owner_confirmation(self) -> None:
         contract = base_contract()
         contract["scope"]["destructive_classification"] = "explicit_owner_confirmation"

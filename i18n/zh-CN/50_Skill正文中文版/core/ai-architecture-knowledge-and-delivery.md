@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-architecture-knowledge-and-delivery/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-11-08
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -18,7 +18,7 @@ description: "Use when scanning an existing project into a language-neutral Arch
 
 ## Rule | 规则
 
-架构发现是只读证据。它必须保留来源归属、展示置信度与局限，绝不替代运行时、数据库、授权、业务流程或发布证据。
+架构发现是只读证据。它必须保留来源归属、展示置信度与局限，绝不替代运行时、数据库、授权、业务流程或发布证据。IR 与交付计划纪律是语言中立的；下方 `py scripts/py/architecture_delivery.py` 命令是随包交付的 Python 参考实现。
 
 ## When to Use | 何时使用
 
@@ -40,7 +40,9 @@ Project Scan -> Technology Profile -> Architecture IR
 
 ## Required outputs | 必交产出
 
-`py scripts/py/architecture_delivery.py --project-root <project> --output knowledge/architecture`
+```text
+py scripts/py/architecture_delivery.py --project-root <project> --output knowledge/architecture
+```
 
 - `architecture-ir.json`：语言中立的节点与边，含来源与置信度。
 - `delivery-plan.json`：全部 13 步标注为 `applicable`、`not_applicable` 或 `needs_confirmation`。

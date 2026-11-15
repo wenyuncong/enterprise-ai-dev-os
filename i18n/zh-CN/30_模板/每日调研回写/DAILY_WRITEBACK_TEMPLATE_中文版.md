@@ -48,5 +48,5 @@
 
 ## 译注 | Translation Notes
 
-- 表格里的 `status` 键名与 `P1` 优先级代号原样保留；`[skill-name]` 为 Skill 名占位符，填写时使用术语表第 12.2 节的 49 个正式 Skill 名。
+- 表格里的 `status` 键名与 `P1` 优先级代号原样保留；`[skill-name]` 为 Skill 名占位符，填写时使用术语表第 12.2 节所列正式 Skill 名（以 manifest `counts.official` 为准）。
 - 「影响（Impact）」保留英文，符合术语表第 12 节禁译口径。

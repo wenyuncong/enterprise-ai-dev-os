@@ -239,11 +239,11 @@
 - **成熟度**：verified（正文 `## Maturity` 自述 Stage 为 New）
 - **用途**：强制一条规则：**在写第一行自研代码之前，先检查成熟开源库是否已经做了这件事。**它针对 AI 辅助开发中 token 浪费与代码不稳定的头号成因 —— 重新发明 npm/pip/maven 里已有的组件（自研日期选择器、表格组件、表单校验、图表、甚至状态管理），导致成千上万 token 被浪费并产出难以维护的代码。
 - **触发条件**：任何新写逻辑、解析器、UI 组件、引擎、集成或脚本之前（源 frontmatter description 明确列出）。正文未单列触发小节。
-- **核心规则**：创建任何新东西之前必须依次：1）搜索既有库/组件；2）检查既有物能否扩展；3）只有都不匹配时才新建；4）把新增登记进共享目录；5）记录复用决策。**禁止在没有明确理由的情况下重复造轮子。**最高指令：**永远不要从零写一个库已经实现的东西**（`Check → Choose → Install → Configure → Use` 约 10 token，对比从零重写 5000+ token）。
+- **核心规则**：创建任何新东西之前必须依次：1）搜索既有库/组件；2）检查既有物能否扩展；3）只有都不匹配时才新建；4）把新增登记进共享目录；5）记录复用决策。**禁止在没有明确理由的情况下重复造轮子。**最高指令：**永远不要从零写一个库已经实现的东西**（`Check → Choose → Install → Configure → Use` 五步流程）。
 - **关键流程/检查点**：
   1. 决策流程：标准库是否存在？成熟吗？→ 直接使用；不成熟 → 找更好的替代；不存在 → 判断是否真novel → 是则自研，否则继续更努力地搜索（你多半漏了一个）。
   2. 标准库目录技术中立地给出「该用这个 / 永远别从零写」对照表：前端（日期选择、表格/DataGrid、表单校验、图表、图标、状态管理、拖拽、富文本、上传、通知、模态框、HTTP 客户端、路由、i18n、虚拟滚动）、后端（持久化、校验、缓存、限流、日志、序列化、表格导出、API 文档、任务调度、安全、代码生成、消息、Web 框架、队列、实时、测试）。
-  3. Token 成本分析：自研数据表格约 8000 token 对比库约 200 token（省约 97.5%），富文本约 15000 对比约 300（约 98%），平均省约 96%，且库版本更稳定并有文档。
+  3. 成本权衡（Cost Trade-off）：自研通常比采用成熟库付出更多实现成本，成熟库一般带来稳定性、文档与维护归属；任何具体的省 token 比例、token 数或成本数字，都必须经 `ai-evidence-metrics` 度量模块给出分母、区间与证据等级，常见 UI 组件的粗略工程估算不是实测结果，不得作为效果结论引用。
   4. 审计：对任何 PR 或已完成任务跑四步检查 —— 列出自研工具函数/模块；逐个判断标准库是否已存在；存在则**拒绝：替换为库**；不存在则记录为何必须自研。
   5. 与 `ai-chief-planner`（Phase 1 库目录核查）、`ai-task-decomposer`（每批次列出所需库）、`ai-tool-bootstrapper`（自动安装声明的库依赖）、`ai-skill-evolver`（把新发现的库加入目录）集成。
 - **门禁与资格**：源文件未明确 `L0`–`L3`/`Q0`–`Q3` 代号；本 Skill 的门禁是「写码前必须先查库目录」这一前置条件。
@@ -404,7 +404,7 @@
 
 - **源文件**：`skills/core/ai-skill-governor/SKILL.md`
 - **成熟度**：verified（正文 `## Maturity` 自述 Stage 为 New）
-- **用途**：主动审计、去重与维护 Skill 体系。与对已完成任务作出反应的 `ai-skill-evolver` 不同，本 Skill 对整个 Skill 库做**定期健康检查**，检测腐蚀、矛盾、冗余与有效性缺口。它解决的问题是：49 个正式 Skill（还在增长）需要持续质量控制 —— 它们可能互相矛盾、重叠、腐蚀、变成从未被触发的孤儿，或失去有效性。
+- **用途**：主动审计、去重与维护 Skill 体系。与对已完成任务作出反应的 `ai-skill-evolver` 不同，本 Skill 对整个 Skill 库做**定期健康检查**，检测腐蚀、矛盾、冗余与有效性缺口。它解决的问题是：manifest 登记的正式 Skill（还在增长）需要持续质量控制 —— 它们可能互相矛盾、重叠、腐蚀、变成从未被触发的孤儿，或失去有效性。
 - **触发条件**（`## Trigger | 触发条件`）：定期 —— 每完成约 20 个任务或每周（以先到者为准）；按需 —— 用户问「审计 Skill」「检查 Skill 质量」「这些 Skill 还好用吗」；自动 —— 新增 Skill 时检查与既有 Skill 的冲突；重大方法论更新后 —— 校验 Skill 仍与文档对齐。
 - **核心规则**：每个 Skill 必须：1）有合法 frontmatter（`name`、`description`）；2）符合命名约定；3）已登记在 `SKILL_MANIFEST.json`；4）有清晰的生命周期状态；5）通过结构校验。**禁止激活未经校验的 Skill。**
 - **关键流程/检查点**（`## Audit Dimensions`，5 个维度）：
@@ -567,7 +567,7 @@
 | `draft` / `scoped` / `approved` / `implementing` / `safeguarded` / `completed` / `cancelled` | `DeliveryContract` 状态机 | `ai-delivery-contract-governor` | 契约状态名不译；`safeguarded` 需 `--check-freshness` 通过且两轴评审通过 |
 | `registered` → `configured` → `authorized` → `provider-covered` → `runtime-executable` → `business-closed` | 能力执行成熟度链 | `ai-atomic-architect` | 低阶状态不得谎报为高阶；适配器不得提升成熟度 |
 | `backlog` / `planned` / `in_progress` / `review` / `verified` / `closed` | 任务状态模型 | `ai-chief-planner` | 项目任务从待办到归档的状态流转 |
-| raw / generalized / callable / verified / deprecated | Skill 成熟度等级 | `SKILL_MANIFEST.json`、`ai-skill-governor` | 本层 16 个 Skill 全部为 verified |
+| raw / generalized / callable / verified / deprecated | Skill 成熟度等级 | `SKILL_MANIFEST.json`、`ai-skill-governor` | 本层 18 个 Skill 全部为 verified |
 | declared / callable / effective / in-closure / evolving | Skill 有效性评级 | `ai-skill-evolver` | 用于区分「存在」「可调用」与「真正有效」 |
 
 代号使用约定：
@@ -580,7 +580,7 @@
 
 ## 译注
 
-1. 本文件是**中文详摘索引**，不是正文全量译文。逐节全量对应的正文中文版按规划放在 `50_Skill正文中文版/core/`；本文件的目标是让读者不打开英文源也能独立读懂 16 个 core Skill 的职责、规则强度、门禁与产出。
+1. 本文件是**中文详摘索引**，不是正文全量译文。逐节全量对应的正文中文版按规划放在 `50_Skill正文中文版/core/`；本文件的目标是让读者不打开英文源也能独立读懂 18 个 core Skill（以 manifest `byLayer.core` 为准）的职责、规则强度、门禁与产出。
 2. 源文件本身没有中文章节的小节（如 `ai-architect-governor`、`ai-chief-planner`、`ai-command-executor`、`ai-library-first` 未单列 `## When to Use`），其触发条件取自 frontmatter `description`，已在对应条目中注明。
 3. `ai-5s-delivery-governor` 的 `## Required Closure Statement` 只有 `complete` / `paused` / `blocked` 三个状态；`ai-delivery-contract-governor` 的契约状态机另含 `draft`/`scoped`/`approved`/`implementing`/`safeguarded`/`completed`/`cancelled`。两者不合并使用，均在附录 B 中列出。
 4. 源文件中的项目特定来源代号已在通用化中移除；各 `SKILL.md` 的进化记录与 `SKILL_MANIFEST.json` 的 `source` 字段现在只保留通用表述，本摘要不展开进化记录，以免与正文中文版重复。

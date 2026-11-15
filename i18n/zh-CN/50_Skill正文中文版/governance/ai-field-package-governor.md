@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-field-package-governor/SKILL.md
 > **源版本**：未标注（源文件无版本字段；`## Evolution History` 最新记录为 v1.0.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -41,6 +41,16 @@ description: "Govern field metadata, database-authoritative fields, UI field pac
 4. **Page personalization（页面个性化）** —— 用户级展示偏好（**不是**主字段定义）
 
 前端**应当（SHOULD）**接收 `businessCode` 或 `entityKey`，并从元数据层消费字段——**禁止**在单个页面里硬编码字段名、标签或列定义。
+
+---
+
+## Canonical Glossary | 统一词汇表
+
+本 Skill 拥有下列字段元数据术语的定义。其他 Skill 引用这些定义，不得重新定义。
+
+- **FieldPackage**：面向一个实体或业务对象的集中式字段元数据包——标签、校验规则、排序、可见性与多语言标签。页面消费 FieldPackage，而不是重新声明字段。
+- **`businessCode` / `entityKey`**：前端接收、用于查找对应 FieldPackage 的标识符；它们引用元数据层，而不是逐页字段列表。
+- 归其他方所有、此处不重新定义的相关画像：聚合产品画像归 `ai-product-directed-delivery` 所有；编译后的运行时/权限画像归 `ai-foundation-governor` 所有。
 
 ---
 
@@ -163,7 +173,7 @@ Source: 目标数据存储的 schema 检查命令（例如 SQL 方言中的 DESC
 
 ## Maturity | 成熟度
 
-**Stage**：Effective —— 提炼自 111KB 的企业级字段治理系统，采用元数据驱动的组件架构。
+**Stage**：Effective —— 由一套企业级字段治理系统通用化而来，采用元数据驱动的组件架构。
 
 ## Evolution History | 进化记录
 

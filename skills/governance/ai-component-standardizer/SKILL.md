@@ -97,7 +97,7 @@ The Host is a composition surface, not a business service. A Host can show a com
 | Pagination | `Pagination` | `current`, `total`, `pageSize`, `onChange` |
 
 ### Backend Contract
-```java
+```json
 // Every list page endpoint returns this exact shape:
 {
   "data": [...],        // Array of records
@@ -164,7 +164,7 @@ The Host is a composition surface, not a business service. A Host can show a com
 │  │            [Chart / Table Content]           │    │  ← Main Content
 │  └─────────────────────────────────────────────┘    │
 ├─────────────────────────────────────────────────────┤
-│  This report generated: 2026-06-17 14:30             │  ← Footer
+│  This report generated: <generated-at>              │  ← Footer
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -288,7 +288,7 @@ Templates are MANDATORY for AI-Native and Enterprise projects. They are OPTIONAL
 
 ## Maturity | 成熟度
 
-**Stage**: New — Extracted from enterprise ERP where 50+ pages had inconsistent layouts across the same page types.
+**Stage**: New — Extracted from enterprise admin layout-consistency problems across repeated page types.
 
 ## Evolution History | 进化记录
 

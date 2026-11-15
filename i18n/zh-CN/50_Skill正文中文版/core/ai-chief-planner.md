@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-chief-planner/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -134,7 +134,7 @@ description: "Plan end-to-end project execution, task lines, batch sequencing, a
 
 ## Maturity | 成熟度
 
-**Stage**：Effective —— 提炼自企业级 ERP 项目规划实践，含 12+ 条核心规划原则。
+**Stage**：Effective —— 通用化自企业级系统项目规划实践。
 
 ## Evolution History | 进化记录
 

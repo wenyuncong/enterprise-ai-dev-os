@@ -52,27 +52,29 @@
 
 | 层级 | 数量 | 路径 |
 |---|---:|---|
-| 核心引擎（Core Engine） | 16 | `skills/core/` |
-| 治理（Governance） | 13 | `skills/governance/` |
+| 核心引擎（Core Engine） | 18 | `skills/core/` |
+| 治理（Governance） | 14 | `skills/governance/` |
 | 技术栈（Tech Stack） | 20 | `skills/tech/` |
-| 平台（Platform） | 0 | `skills/platform/` 当前为空 |
-| **合计** | **49** | `skills/` |
+| 平台（Platform） | 0 | `skills/platform/`（无正式 Skill，未列入 `counts.official`） |
+| **合计** | **52** | `skills/`（以 `skills/SKILL_MANIFEST.json` 的 `counts.official` 为准） |
 
 ### 核心引擎 | Core Engine
 
 | Skill | 路径 |
 |---|---|
+| ai-5s-delivery-governor | `skills/core/ai-5s-delivery-governor/` |
 | ai-architect-governor | `skills/core/ai-architect-governor/` |
+| ai-architecture-knowledge-and-delivery | `skills/core/ai-architecture-knowledge-and-delivery/` |
 | ai-atomic-architect | `skills/core/ai-atomic-architect/` |
 | ai-chief-planner | `skills/core/ai-chief-planner/` |
 | ai-command-executor | `skills/core/ai-command-executor/` |
-| ai-5s-delivery-governor | `skills/core/ai-5s-delivery-governor/` |
 | ai-delivery-contract-governor | `skills/core/ai-delivery-contract-governor/` |
 | ai-foundation-governor | `skills/core/ai-foundation-governor/` |
 | ai-library-first | `skills/core/ai-library-first/` |
 | ai-multi-agent-orchestration | `skills/core/ai-multi-agent-orchestration/` |
-| ai-project-classifier | `skills/core/ai-project-classifier/` |
 | ai-product-directed-delivery | `skills/core/ai-product-directed-delivery/` |
+| ai-project-classifier | `skills/core/ai-project-classifier/` |
+| ai-project-onboarding-and-skill-integration | `skills/core/ai-project-onboarding-and-skill-integration/` |
 | ai-rule-dispatcher | `skills/core/ai-rule-dispatcher/` |
 | ai-skill-evolver | `skills/core/ai-skill-evolver/` |
 | ai-skill-governor | `skills/core/ai-skill-governor/` |
@@ -83,11 +85,13 @@
 
 | Skill | 路径 |
 |---|---|
+| ai-atomic-governance | `skills/governance/ai-atomic-governance/` |
 | ai-brownfield-analyzer | `skills/governance/ai-brownfield-analyzer/` |
 | ai-competitor-analyst | `skills/governance/ai-competitor-analyst/` |
 | ai-component-standardizer | `skills/governance/ai-component-standardizer/` |
 | ai-cross-project-audit | `skills/governance/ai-cross-project-audit/` |
 | ai-domain-boundary-mapper | `skills/governance/ai-domain-boundary-mapper/` |
+| ai-evidence-metrics | `skills/governance/ai-evidence-metrics/` |
 | ai-field-package-governor | `skills/governance/ai-field-package-governor/` |
 | ai-flow-closure-audit | `skills/governance/ai-flow-closure-audit/` |
 | ai-frontend-audit | `skills/governance/ai-frontend-audit/` |
@@ -196,21 +200,21 @@ py scripts/py/score_ai_development_readiness.py --project-root .
 
 ### 2. 索引路径核对结果（逐条比对仓库实际文件系统）
 
-- 源文件 `MASTER_INDEX.md` 中全部索引路径均存在，**未发现指向不存在路径的索引项**。已核对范围包括：`methodology/00...10` 共 11 个方法论文档；`docs/全项目总控/` 下的 `AI_NATIVE_DELIVERY_LOOP.md`、`AI_NATIVE_CANDIDATE_CAPABILITY_PROTOCOL.md`、`AUTOPILOT_DELIVERY_PROTOCOL.md`、`schemas/governance/delivery-contract.schema.json`；`docs/_templates/` 下 5 个模板目录；`docs/公开材料/` 下 7 个披露边界文档；`scripts/py/` 下 7 个验证脚本与 `tools/deploy.ps1`；以及第 3 节列出的全部 Skill 目录（源文件 48 个，补齐缺行后 49 个）。`skills/platform/` 目录存在，但**并非空目录**（见第 3 节过时信息第 3 项），源文件「当前为空」的表述与磁盘现状不符。
-- **源文件遗漏的表行（保留原样，未补）**：源文件第 3 节合计表将 Governance 记为 13，但紧随其后的 Governance 表只列出 12 个 Skill，缺少 `ai-atomic-governance`。该 Skill 实际存在于 `skills/governance/ai-atomic-governance/`，且属于术语表第 12.2 节所列 49 个正式 Skill 之一。**为保持「中英逐行可对表、译文不增删语义」的口径，译文未补入该行**，仅在此处登记，供源仓库修正。
+- 源文件 `MASTER_INDEX.md` 中全部索引路径均存在，**未发现指向不存在路径的索引项**。已核对范围包括：`methodology/00...10` 共 11 个方法论文档；`docs/全项目总控/` 下的 `AI_NATIVE_DELIVERY_LOOP.md`、`AI_NATIVE_CANDIDATE_CAPABILITY_PROTOCOL.md`、`AUTOPILOT_DELIVERY_PROTOCOL.md`、`schemas/governance/delivery-contract.schema.json`；`docs/_templates/` 下 5 个模板目录；`docs/公开材料/` 下 7 个披露边界文档；`scripts/py/` 下 7 个验证脚本与 `tools/deploy.ps1`；以及第 3 节列出的全部 Skill 目录（core 18 + governance 14 + tech 20，合计 52，以 `counts.official` 为准）。`skills/platform/` 目录下存在未计入正式 Skill 的 rawOnly 集成目录（见第 3 节过时信息第 3 项），源文件已改为「无正式 Skill，未列入 `counts.official`」。
+- **表行对齐（本轮已同步）**：源文件第 3 节原合计表将 Governance 记为 13、合计 51，且 Governance 表缺 `ai-atomic-governance`，Core 表缺 `ai-project-onboarding-and-skill-integration` 与 `ai-architecture-knowledge-and-delivery`。本轮已在白名单内按 `skills/SKILL_MANIFEST.json` 补齐表行并改为 18/14/20/0/52，译文同步补齐，不再保留旧的缺行登记。
 
 ### 3. 源文件中发现的过时信息
 
 | # | 位置 | 源文件表述 | 与现状的差异 |
 |---|---|---|---|
-| 1 | 第 3 节 Governance 表 | 只列 12 个 Skill（合计表记为 13） | 缺 `ai-atomic-governance`；该目录已存在于 `skills/governance/`，且计入 49 个正式 Skill |
+| 1 | 第 3 节 Governance 表 | ~~只列 12 个 Skill（合计表记为 13）~~ | **本轮已修正**：补入 `ai-atomic-governance`、`ai-evidence-metrics`，计数改为 14，合计 52，与 manifest 对齐 |
 | 2 | 文末 | `**上次更新**: 2026-08-21` | 索引日期早于规则文件的 `Last updated: 2026-08-24`；此后新增的总控资产未反映到本索引 |
 | 3 | 第 3 节合计表 | Platform 行写「`skills/platform/` 当前为空」 | 该目录下实际存在 `cnb-api`、`cnb-code-commit`、`cnb-code-review`、`cnb-pipeline` 4 个平台集成 Skill 目录；`skills/SKILL_MANIFEST.json` 的 `counts.byLayer.platform` 记为 0，并将它们列入 `rawOnlySkills`（未计为正式 Skill）。准确表述应为「Platform 层当前无正式 Skill」，而非「目录为空」 |
 | 4 | 第 5 节披露边界表 | 只登记 7 个 `docs/公开材料/` 文档 | 未登记已存在且已被 `docs/公开材料/OPEN_SOURCE_PACKAGE.md` 列为公开内容的 `docs/公开材料/CUSTOMER_INVESTOR_VALUE.md` |
 | 5 | 第 2 节方法论文档表 | 只登记 `methodology/00...10` 与 4 项 `docs/全项目总控/` 交付资产 | 未登记仓库中已存在的总控资产：`docs/全项目总控/CONSTITUTION.md`、`docs/全项目总控/TASK_BACKLOG.md`、`docs/全项目总控/AI_DELIVERY_SKILL_RESPONSIBILITY_MATRIX.md`、`docs/全项目总控/pattern_ledger.json`；`docs/公开材料/` 下的 `FULL_AI_NATIVE_DEVELOPMENT_STANDARD_CN.md`、`FULL_AI_NATIVE_DEVELOPMENT_STANDARD_EN.md`、`FULL_AI_NATIVE_DEVELOPMENT_WHITEPAPER_CN.md`、`FULL_AI_NATIVE_DEVELOPMENT_WHITEPAPER_EN.md` 亦未登记 |
 | 6 | 第 6 节验证与门禁表 | 未登记 `scripts/py/audit_reference_links.py`、`scripts/py/tool_registry.py` | 两个脚本均存在于 `scripts/py/`（其中 `audit_reference_links.py` 已被 `docs/公开材料/OPEN_SOURCE_PACKAGE.md` 列为公开内容） |
 
-> 说明：第 1–3 项属内容与标注陈旧，第 4–6 项属索引覆盖缺口（路径本身有效）。本译文只如实翻译并在此登记，未改动源文件 `docs/全项目总控/MASTER_INDEX.md`。
+> 说明：第 1 项（计数与缺行）已在本轮白名单内随源文件一并修正；第 2、3 项属内容与标注陈旧，第 4–6 项属索引覆盖缺口（路径本身有效），仍登记待源仓库后续处理。
 
 ### 4. 保留英文的项
 

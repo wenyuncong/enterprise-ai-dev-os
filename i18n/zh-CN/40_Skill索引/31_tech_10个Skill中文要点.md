@@ -74,7 +74,7 @@
   - 示例基础镜像 `node:18-alpine` 与 `gcr.io/distroless/nodejs18-debian11` 指向已到生命周期的 Node 18 线；Rule 第 3 条要求锁定版本，但全部示例都使用浮动标签，规则与示例自相矛盾。
   - `npm ci --only=production` 的 `--only` 在 npm 7+ 已废弃，现应使用 `npm ci --omit=dev`。
   - 安全示例末尾的 `# Drop capabilities, set read-only root filesystem` 只是注释，没有对应的 `--cap-drop`、`read_only: true` 或 `security_opt` 写法；Rule 与检查清单要求的能力限制缺少可执行落点。
-  - 转交目标 `kubernetes-expert` 在正文里被标注为 future，与 `github-actions-expert`、`devops-expert`、`database-expert` 一道都不在本仓库 49 个正式 Skill 名单内，交接话术会指向不存在的 Skill。
+  - 转交目标 `kubernetes-expert` 在正文里被标注为 future，与 `github-actions-expert`、`devops-expert`、`database-expert` 一道都不在 manifest `officialSkills` 登记的正式 Skill 名单内，交接话术会指向不存在的 Skill。
 - **上游维护提示**：正文与 references 保留英文；本要点为中文提炼。上游更新后需复核：Compose 命令与 `version` 字段口径、Node 基础镜像版本线、`npm ci` 参数，以及转交专家清单是否已在本仓库落地。
 
 ---
@@ -175,7 +175,7 @@
 - **源文件核查发现（过时/矛盾）**：
   - 唯一的状态管理代码示例使用 `StateNotifierProvider` 与 `StateNotifier`，这在新版 Riverpod 中已是旧写法（官方推荐迁移到 `NotifierProvider` / `Notifier`），而 `references/riverpod-state.md` 是唯一的 Riverpod 细节来源，示例与参考可能存在版本口径差异。
   - 描述写「Flutter 3+ / Dart」，但 `const CounterView({super.key})`、`required this.child` 等写法属较新的 Dart 空安全与 super 参数语法，源文件未标注最低 Flutter / Dart 版本。
-  - frontmatter 声明了 `related-skills: react-native-expert, test-master, fullstack-guardian`，这三个名字都不在本仓库 49 个正式 Skill 名单内，跨 Skill 引用无法解析。
+  - frontmatter 声明了 `related-skills: react-native-expert, test-master, fullstack-guardian`，这三个名字都不在 manifest `officialSkills` 登记的正式 Skill 名单内，跨 Skill 引用无法解析。
   - 故障表里的 `flutter pub upgrade --major-versions` 是真实存在的子命令，但会一次跨大版本升级全部依赖，源文件未提示它带来的破坏性影响与回滚方式。
 - **上游维护提示**：正文与 references 保留英文；本要点为中文提炼。上游更新后需复核：Riverpod 示例是否已迁到 `NotifierProvider`、最低 Flutter / Dart 版本声明、以及 `related-skills` 是否对齐本仓库 Skill 名单。
 

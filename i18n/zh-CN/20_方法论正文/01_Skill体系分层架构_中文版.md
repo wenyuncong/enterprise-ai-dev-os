@@ -30,7 +30,7 @@
 在项目启动时按四个维度对每个项目分类：
 - **来源（Origin）**：老项目（Brownfield，存量）vs 新项目（Greenfield，全新）
 - **质量目标（Quality Target）**：快速原型（Rapid Prototype）vs AI 原生（AI-Native）vs 企业级（Enterprise）
-- **部署目标（Deploy Targets）**：Web / Mobile / WeChat / MCP / 全平台
+- **部署目标（Deploy Targets）**：Web / Mobile / Mini-Program / MCP / 全平台
 - **规模（Scale）**：单体（Monolith）vs 原子服务（atomic service）vs 微服务（Microservices）
 
 ### 为什么单独成层 | Why It's Separate

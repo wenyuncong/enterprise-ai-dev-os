@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-competitor-analyst/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -164,7 +164,7 @@ description: "Research competitors, market references, product positioning, benc
 
 ## Maturity | 成熟度
 
-**阶段**：有效（Effective）—— 提炼自企业级 ERP 竞品分析工作流。
+**阶段**：有效（Effective）—— 提炼自企业系统竞品分析工作流。
 
 ## Evolution History | 进化记录
 

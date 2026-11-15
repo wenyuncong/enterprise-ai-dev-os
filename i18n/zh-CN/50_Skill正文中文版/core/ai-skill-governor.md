@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-skill-governor/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -26,7 +26,7 @@ description: "Audit the health of a skill ecosystem for contradictions, overlap,
 
 主动审计、去重并维护 Skill 体系。与 `ai-skill-evolver`（对已完成任务作出反应）不同，本 Skill 对整个 Skill 库执行**周期性的健康检查**——检测腐蚀、矛盾、冗余与有效性缺口。
 
-**它解决的问题**：49 个正式 Skill（且仍在增长）需要持续的质量控制。Skill 可能出现以下问题：
+**它解决的问题**：登记在 `skills/SKILL_MANIFEST.json` 中的正式 Skill 集合需要持续的质量控制。Skill 可能出现以下问题：
 - 相互矛盾（两个 Skill 说的正好相反）
 - 重叠（两个 Skill 以不同方式覆盖同一领域）
 - 腐蚀（模式过时、库已变更、最佳实践演进）
@@ -113,11 +113,13 @@ ai-frontend-audit §Error States: "Loading state, empty state, error state"
 
 引用了过时模式、已废弃库或陈旧实践的 Skill。
 
-**检测方法**：
+**检测方法**（单一来源：`scripts/py/audit_skill_health.py`）：
 
 ```
-1. Check last modified date of each SKILL.md
-2. Flag skills not updated in > 3 months
+1. Read the internal updated/date recorded in each SKILL.md frontmatter.
+   Evidence time follows the document-internal date, not the file-system mtime.
+2. Flag skills whose frontmatter date is older than STALE_DAYS = 180 days
+   (constant in audit_skill_health.py; a skill with no date key is not flagged).
 3. For each flagged skill, verify:
    - Libraries mentioned: still current versions?
    - Patterns described: still best practice?
@@ -126,11 +128,13 @@ ai-frontend-audit §Error States: "Loading state, empty state, error state"
 
 **中文对照**：
 
-1. 检查每个 SKILL.md 的最后修改日期。
-2. 标出超过 3 个月未更新的 Skill。
+1. 读取每个 SKILL.md frontmatter 中记录的内部 updated/date。证据时间以文档内部日期为准，不以文件系统 mtime 为准。
+2. 标出 frontmatter 日期早于 STALE_DAYS = 180 天的 Skill（常量在 audit_skill_health.py 中；无日期键的 Skill 不被标记）。
 3. 对每个被标记的 Skill 核实：提到的库是否仍为当前版本；描述的模式是否仍是最佳实践；防护规则是否仍可执行。
 
 ### Dimension 4: 有效性评分 | Effectiveness Scoring
+
+> **坐标（Coordinate）**：本 0–10 分是方法论 Skill 的 **治理有效性评级**（Skill 在多大程度上能阻止真实问题）。它与 Skill 资产生命周期阶段（`ai-skill-evolver`）、业务/能力运行时成熟度链（`ai-atomic-architect`）是不同坐标；禁止把一套量表换算成另一套。下方权重是治理启发式规则，不是实测比例。
 
 每个 Skill 在阻止真实问题上的有效程度如何？
 
@@ -193,10 +197,10 @@ Where:
 ### Health Summary
 | Metric | Value |
 |---|---|
-| Total official skills | 42 |
+| Total official skills | per `skills/SKILL_MANIFEST.json` (`counts.official`) |
 | Contradictions found | [N] |
 | Overlaps found | [N] |
-| Rotting skills (>3 months) | [N] |
+| Rotting skills (frontmatter date older than 180 days) | [N] |
 | Orphan skills (never used) | [N] |
 | Average effectiveness score | [N.N] |
 
@@ -214,7 +218,7 @@ Where:
 ### Rotting Skills
 | Skill | Last Updated | Issues Found | Action |
 |---|---|---|---|
-| ai-competitor-analyst | 2026-03-15 | Benchmark framework still valid | Minor update: add AI tools to research methods |
+| ai-competitor-analyst | [YYYY-MM-DD] | Benchmark framework still valid | Minor update: add AI tools to research methods |
 
 ### Effectiveness Ratings
 | Skill | Score | Rating |
@@ -234,10 +238,10 @@ Where:
 |---|---|
 | `## Skill Governance Audit — [YYYY-MM-DD]` | Skill 治理审计报告（日期） |
 | `### Health Summary` | 健康度摘要 |
-| `Total official skills` | 正式 Skill 总数 |
+| `Total official skills` | 正式 Skill 总数（取值以 `skills/SKILL_MANIFEST.json` 的 `counts.official` 为准） |
 | `Contradictions found` | 发现的矛盾数 |
 | `Overlaps found` | 发现的重叠数 |
-| `Rotting skills (>3 months)` | 腐蚀中的 Skill 数（超过 3 个月未更新） |
+| `Rotting skills (frontmatter date older than 180 days)` | 腐蚀中的 Skill 数（frontmatter 日期早于 180 天） |
 | `Orphan skills (never used)` | 孤儿 Skill 数（从未被使用） |
 | `Average effectiveness score` | 平均有效性得分 |
 | `### Contradictions`（Skill A / Skill B / Conflict / Resolution） | 矛盾清单（Skill A / Skill B / 冲突点 / 处置结论） |
@@ -321,7 +325,7 @@ POST-MAJOR-UPDATE (Triggered):
 
 - 源文件 frontmatter 未标注版本号；`skills/SKILL_MANIFEST.json` 中该 Skill 的 `maturity` 为 `verified`，正文 `## Maturity` 自述 Stage 为 `New`，两者口径不同，本译文如实保留原文。
 - `## Audit Output` 的审计报告模板为 fenced 代码块，按翻译口径原样复制不译；其后补「模板字段中文对照」表以满足全量对照要求。
-- 模板内 `Total official skills | 42` 与当前 `skills/SKILL_MANIFEST.json` 的 `counts.official = 49` 不一致（源文件为示例值，未随 Skill 数量增长同步）；本译文照抄示例，未改写为 49。`Purpose` 小节自述为 49 个正式 Skill。
+- 模板内 `Total official skills` 取值改为以 `skills/SKILL_MANIFEST.json` 的 `counts.official` 为准，不再写死示例数字；`Purpose` 小节也不再给出固定 Skill 数量，改为指向清单登记的正式 Skill 集合。
 - 五个审计维度的标题按术语口径统一为「中文 | English」并列写法：矛盾检测 | Contradiction Detection、重叠检测 | Overlap Detection、腐蚀检测 | Rot Detection、有效性评分 | Effectiveness Scoring、孤儿检测 | Orphan Detection。
 - 源文件 H1 前先有 `## Rule`；本译文保持源文件的章节顺序。
 - `ai-frontend-availability-audit` 为源文件示例中的历史 Skill 名，当前 `skills/` 下不存在该目录（现名为 `ai-frontend-audit`），本译文按源文件原样保留。

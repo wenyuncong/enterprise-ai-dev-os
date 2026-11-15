@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-command-executor/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -139,7 +139,7 @@ description: "Standardize command execution, environment checks, tool discovery,
 
 ## Maturity | 成熟度
 
-**Stage**：Effective（有效）—— 从 28KB 的企业级命令执行工作流中提炼，含环境特定诊断。
+**Stage**：Effective —— 通用化自企业级命令执行工作流，含环境特定诊断。
 
 ## Integration with ai-tool-bootstrapper | 与 ai-tool-bootstrapper 的集成
 

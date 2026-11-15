@@ -10,21 +10,26 @@ Usage:
     python scripts/py/tool_registry.py --json             # JSON output
 """
 
+import argparse
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 REGISTRY_PATH = Path(__file__).parent.parent.parent / "tools" / "tool-registry.json"
 
-def load():
-    if REGISTRY_PATH.exists():
-        with open(REGISTRY_PATH, 'r', encoding='utf-8') as f:
+
+def load(path=REGISTRY_PATH):
+    if Path(path).exists():
+        with open(path, 'r', encoding='utf-8') as f:
             return json.load(f)
     return {"tools": {}, "_schema": "1.0"}
 
-def save(registry):
-    with open(REGISTRY_PATH, 'w', encoding='utf-8') as f:
+
+def save(registry, path=REGISTRY_PATH):
+    with open(path, 'w', encoding='utf-8') as f:
         json.dump(registry, f, indent=2, ensure_ascii=False)
+
 
 def cmd_list(registry, json_out=False):
     if json_out:
@@ -37,6 +42,7 @@ def cmd_list(registry, json_out=False):
         ver = info.get("version", "-")[:13]
         print(f"{name:<20} {path:<60} {ver:<15}")
 
+
 def cmd_get(registry, name, json_out=False):
     tool = registry["tools"].get(name, {})
     if json_out:
@@ -47,8 +53,9 @@ def cmd_get(registry, name, json_out=False):
         sys.exit(1)
     print(tool["path"])
 
+
 def cmd_set(registry, name, path, version):
-    today = __import__('datetime').datetime.now().strftime("%Y-%m-%d")
+    today = datetime.now().strftime("%Y-%m-%d")
     registry["tools"][name] = {
         "path": path,
         "version": version,
@@ -58,8 +65,9 @@ def cmd_set(registry, name, path, version):
     save(registry)
     print(f"✅ Registered: {name} → {path} (v{version})")
 
+
 def cmd_missing(registry, json_out=False):
-    missing = {name: info for name, info in registry["tools"].items() 
+    missing = {name: info for name, info in registry["tools"].items()
                if not info.get("path") or not info.get("verified")}
     if json_out:
         print(json.dumps(missing, indent=2))
@@ -72,29 +80,37 @@ def cmd_missing(registry, json_out=False):
         note = info.get("_note", "")
         print(f"   {name}: {note or 'not installed'}")
 
-def main():
-    if len(sys.argv) < 2:
-        print(__doc__)
-        sys.exit(1)
-    
-    json_out = "--json" in sys.argv
-    args = [a for a in sys.argv[1:] if a != "--json"]
-    if not args:
-        print(__doc__)
-        sys.exit(1)
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="tool_registry.py",
+                                     description="Query and manage the local tool registry.")
+    parser.add_argument("--json", action="store_true")
+    sub = parser.add_subparsers(dest="command")
+    sub.add_parser("list", help="List all registered tools")
+    p_get = sub.add_parser("get", help="Get path for a specific tool")
+    p_get.add_argument("name")
+    p_set = sub.add_parser("set", help="Register a tool")
+    p_set.add_argument("name")
+    p_set.add_argument("path")
+    p_set.add_argument("version")
+    sub.add_parser("missing", help="List tools missing a path or verification")
+
+    args = parser.parse_args(argv)
+    if not args.command:
+        parser.print_help()
+        return 2
+
     registry = load()
-    
-    cmd = args[0]
-    if cmd == "list":
-        cmd_list(registry, json_out)
-    elif cmd == "get" and len(args) >= 2:
-        cmd_get(registry, args[1], json_out)
-    elif cmd == "set" and len(args) >= 4:
-        cmd_set(registry, args[1], args[2], args[3])
-    elif cmd == "missing":
-        cmd_missing(registry, json_out)
-    else:
-        print(__doc__)
+    if args.command == "list":
+        cmd_list(registry, args.json)
+    elif args.command == "get":
+        cmd_get(registry, args.name, args.json)
+    elif args.command == "set":
+        cmd_set(registry, args.name, args.path, args.version)
+    elif args.command == "missing":
+        cmd_missing(registry, args.json)
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

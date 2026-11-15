@@ -45,3 +45,17 @@ test('cli usage prints GitHub-direct note', () => {
   assert.match(out, /enterprise-ai-dev-os/);
   assert.match(out, /Until the npm package is published/);
 });
+
+test('cli unknown command exits non-zero instead of silent success', () => {
+  assert.throws(
+    () => execFileSync(process.execPath, [CLI, 'definitely-not-a-command'], { encoding: 'utf8' }),
+    (err) => err.status === 2
+  );
+});
+
+test('cli sync stub exits non-zero without claiming success', () => {
+  assert.throws(
+    () => execFileSync(process.execPath, [CLI, 'sync'], { encoding: 'utf8' }),
+    (err) => err.status === 2
+  );
+});

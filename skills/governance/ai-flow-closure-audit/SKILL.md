@@ -78,7 +78,7 @@ For each node, collect concrete evidence:
 - **Report**: Query report output, compare with source data freshness
 - **Product acceptance**: Execute the owner-defined business-flow test and record accept/reject/revise feedback
 
-### Step 2b: Write-back Consistency Cross-check | 写回一致性交叉校验
+### Step 2a: Write-back Consistency Cross-check | 写回一致性交叉校验
 
 A writeback is only closed when the numbers reconcile across layers. For any flow that moves quantities, amounts, balances, or status, add a **consistency cross-check** that scans for mismatches instead of trusting a single sample row:
 
@@ -97,7 +97,7 @@ Generic example: one receipt updates a quantity balance and an amount balance
 
 This step is stack- and domain-neutral: the pattern is "reconcile every writeback with a cross-check, not a sample", whatever the business numbers are.
 
-### Step 2a: Review Two Independent Axes
+### Step 2b: Review Two Independent Axes
 
 Before calling a non-trivial flow ready, keep these findings separate:
 

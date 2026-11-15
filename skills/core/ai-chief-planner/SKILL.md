@@ -122,7 +122,7 @@ Before marking any task batch as closed, verify:
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Extracted from enterprise ERP project planning with 12+ core planning principles.
+**Stage**: Effective — Generalized from enterprise system project planning practice.
 
 ## Evolution History | 进化记录
 

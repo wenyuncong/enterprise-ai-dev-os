@@ -121,7 +121,7 @@ Every business capability must distinguish:
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Extracted from enterprise ERP architecture governance with cross-domain boundary mapping patterns.
+**Stage**: Effective — Extracted from enterprise system architecture governance with cross-domain boundary mapping patterns.
 
 ## Evolution History | 进化记录
 

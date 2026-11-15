@@ -32,11 +32,20 @@ def _is_methodology_path(d):
     return cur == root or cur.startswith(root + os.sep)
 
 
-SKILL_ROOTS = [
-    r"C:\Users\Administrator\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills",
-    r"C:\Users\Administrator\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills",
-    METHODOLOGY_SKILLS_ROOT,
-]
+def derive_workspace_roots(localappdata=None):
+    """User Doubao workspace roots derived from LOCALAPPDATA.
+
+    Returns [] when LOCALAPPDATA is unset so a foreign host never probes a
+    fixed Administrator profile.
+    """
+    local = localappdata if localappdata is not None else os.environ.get("LOCALAPPDATA", "")
+    if not local:
+        return []
+    base = os.path.join(local, "Doubao", "User Data", "Default", ".doubao", "agent_mode", "workspace")
+    return [os.path.join(base, ".skills"), os.path.join(base, ".user_skills")]
+
+
+SKILL_ROOTS = derive_workspace_roots() + [METHODOLOGY_SKILLS_ROOT]
 
 # 命令 -> (真实命令, 是否仅平台差异)
 CMD_ALIAS = {
@@ -49,37 +58,34 @@ CMD_ALIAS = {
 # PATH 外探测表：工具已安装但未加入 PATH 时的常见安装位置。
 # 命中这些位置说明工具"已安装（可用/部分可用）"，不应判为缺失。
 # 维护方法：本机实测安装位置 + 各工具官方默认安装目录。
-KNOWN_INSTALL_LOCATIONS = {
-    "codex": [
-        r"C:\Users\Administrator\AppData\Local\OpenAI\Codex\bin\247581e40ee272fb\codex.exe",
-        r"C:\Users\Administrator\.codex",
-        # 通用：%LOCALAPPDATA%\OpenAI\Codex\bin\*\codex.exe（见 probe_dir）
-    ],
-    "flutter": [
-        r"D:\flutter\bin\flutter.bat",
-        r"G:\DevTools\flutter\bin\flutter.bat",
-        r"C:\flutter\bin\flutter.bat",
-    ],
-    "playwright": [
-        r"C:\Users\Administrator\AppData\Local\ms-playwright",
-    ],
-    "docker": [
-        r"C:\Program Files\Docker\Docker\resources\bin\docker.exe",
-        r"C:\Program Files\Docker\Docker\Docker Desktop.exe",
-        # 注意：C:\ProgramData\DockerDesktop 仅含安装日志（残留），不是可用安装，不作为命中。
-    ],
-    "code": [
-        r"C:\Program Files\Microsoft VS Code\bin\code.cmd",
-        r"C:\Users\Administrator\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd",
-    ],
-    "mysql": [
-        r"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe",
-    ],
-    "go": [r"C:\Program Files\Go\bin\go.exe", r"C:\Go\bin\go.exe"],
-    "psql": [r"C:\Program Files\PostgreSQL\*\bin\psql.exe"],
-    "soffice": [r"C:\Program Files\LibreOffice\program\soffice.exe"],
-    "codex_extra": [],  # placeholder
-}
+def derive_install_locations(localappdata=None, userprofile=None):
+    """Env-derived install candidates. User-scoped paths read LOCALAPPDATA /
+    USERPROFILE; non-default drive roots (D:\\, G:\\) are not retained."""
+    local = localappdata if localappdata is not None else os.environ.get("LOCALAPPDATA", "")
+    user = userprofile if userprofile is not None else os.environ.get("USERPROFILE", "")
+    return {
+        "codex": (
+            [os.path.join(local, "OpenAI", "Codex", "bin", "*", "codex.exe")] if local else []
+        ) + ([os.path.join(user, ".codex")] if user else []),
+        "flutter": [r"C:\flutter\bin\flutter.bat"],
+        "playwright": [os.path.join(local, "ms-playwright")] if local else [],
+        "docker": [
+            r"C:\Program Files\Docker\Docker\resources\bin\docker.exe",
+            r"C:\Program Files\Docker\Docker\Docker Desktop.exe",
+            # 注意：C:\ProgramData\DockerDesktop 仅含安装日志（残留），不是可用安装，不作为命中。
+        ],
+        "code": [r"C:\Program Files\Microsoft VS Code\bin\code.cmd"] + (
+            [os.path.join(local, "Programs", "Microsoft VS Code", "bin", "code.cmd")] if local else []
+        ),
+        "mysql": [r"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"],
+        "go": [r"C:\Program Files\Go\bin\go.exe", r"C:\Go\bin\go.exe"],
+        "psql": [r"C:\Program Files\PostgreSQL\*\bin\psql.exe"],
+        "soffice": [r"C:\Program Files\LibreOffice\program\soffice.exe"],
+        "codex_extra": [],  # placeholder
+    }
+
+
+KNOWN_INSTALL_LOCATIONS = derive_install_locations()
 
 def _probe_install_location(cmd):
     """在 PATH 外探测已知安装位置；命中返回 True。"""

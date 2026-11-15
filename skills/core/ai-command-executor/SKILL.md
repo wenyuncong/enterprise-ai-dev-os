@@ -122,7 +122,7 @@ Before starting a new task and before committing a completed task, verify the wo
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Extracted from 28KB of enterprise command execution workflows with environment-specific diagnostics.
+**Stage**: Effective — Generalized from enterprise command execution workflows with environment-specific diagnostics.
 
 
 ## Integration with ai-tool-bootstrapper | 工具自动引导集成

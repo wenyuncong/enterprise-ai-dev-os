@@ -50,13 +50,7 @@ def check_rules_declare(text: str, terms: list[str]) -> bool:
     return any(t.lower() in text for t in terms)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Check the project constitution.")
-    parser.add_argument("--project-root", default=".")
-    parser.add_argument("--json", action="store_true")
-    args = parser.parse_args()
-
-    root = Path(args.project_root).resolve()
+def evaluate(root: Path) -> dict:
     text = rules_text(root)
     constitution_exists = (root / "docs" / "全项目总控" / "CONSTITUTION.md").exists()
     aci_exists = (root / "tools" / "aci_commands.json").exists()
@@ -83,16 +77,29 @@ def main() -> int:
         results.append({"id": m["id"], "name": m["name"], "declared": declared,
                         "executable": executable, "passed": passed})
 
-    failed = [r for r in results if not r["passed"]]
-    out = {"projectRoot": str(root), "constitution": constitution_exists,
-           "aci": aci_exists, "passed": not failed,
-           "failed": [r["id"] for r in failed], "musts": results}
+    failed = [r["id"] for r in results if not r["passed"]]
+    if not constitution_exists:
+        failed.append("CONSTITUTION_MISSING")
+
+    return {"projectRoot": str(root), "constitution": constitution_exists,
+            "aci": aci_exists, "passed": not failed,
+            "failed": failed, "musts": results}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Check the project constitution.")
+    parser.add_argument("--project-root", default=".")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+
+    root = Path(args.project_root).resolve()
+    out = evaluate(root)
 
     if args.json:
         print(json.dumps(out, ensure_ascii=False, indent=2))
     else:
-        print(f"Constitution: {'PASS' if out['passed'] else 'FAIL'} ({len(failed)} violated)")
-        for r in results:
+        print(f"Constitution: {'PASS' if out['passed'] else 'FAIL'} ({len(out['failed'])} violated)")
+        for r in out["musts"]:
             print(f"  {r['id']} {r['name']}: {'PASS' if r['passed'] else 'FAIL'}")
     return 0 if out["passed"] else 1
 

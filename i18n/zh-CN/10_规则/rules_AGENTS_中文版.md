@@ -1,7 +1,7 @@
 # 企业级 AI 辅助开发方法论 | Enterprise-Grade AI-Assisted Development Methodology
 
 > **源文件**：rules/AGENTS.md
-> **源版本**：2.5.0（源文末标注：`Methodology version: 2.5.0 | Last updated: 2026-08-24`）
+> **源版本**：2.7.0（源文末标注：`Methodology version: 2.7.0 | Last updated: 2026-11-15`）
 > **译文日期**：2026-09-14
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应，不删章节；英文标识符、命令、代码块、门禁代号原样保留。
@@ -54,6 +54,20 @@
 2. 运行：`py scripts/py/tool_registry.py get {tool_name}`
 3. 若已登记 → 直接用现有路径。禁止重复安装。
 4. 若为新增安装 → 登记路径：`py scripts/py/tool_registry.py set {name} "{path}" "{version}"`
+
+### 0.4a 项目接入与技能融合 | Project Onboarding and Skill Integration
+
+在把方法论资产复制进某个项目、导入外部 Skill 或搭建项目知识库之前：
+
+1. 阅读 `skills/core/ai-project-onboarding-and-skill-integration/SKILL.md`。
+2. 发现目标项目既有脚本，并用 `py scripts/py/project_onboarding.py inspect --project-root <target>` 生成技术画像。
+3. 用 `project_onboarding.py preflight` 生成不改动目标的复制计划。默认只新增；目标已有资产属于冲突，不构成覆盖它的许可。
+4. 依据探测到的语言、框架、数据库、包管理器与项目模式选择技术栈 Skill。不得仅因为出现某个语言标记就批量导入 GitHub Skill。
+5. GitHub 来源只允许暂存到 `skills/candidates/` 下，并登记仓库、锁定 ref、解析后的 commit、许可决策、校验和/锁记录、兼容性评审与明确的负责人决策。候选与隔离材料永远不可调用。
+6. 获批集成后，运行候选治理、方法论审计与 Skill 健康审计。素材来源/依赖/Skill/脚本变更后增量刷新知识索引；索引是发现证据，不是运行时授权、数据库真相或业务收口。
+7. 对存量项目，接入后运行 `py scripts/py/architecture_delivery.py`，生成语言中立的 Architecture IR、适用的 13 步交付计划、依赖 DAG 与有界静态知识中心。动态路由、运行时权限、数据库状态、业务验收与发布证据必须明确排除在所生成的图之外。
+
+禁止用 `-Force`、递归删除或盲目复制来解决安装冲突。在经过评审的文件级合并与回滚路径存在之前，保留项目自有的规则、脚本、Skill 与历史。
 
 ### 0.5 5S 交付接管 | 5S Delivery Takeover
 
@@ -168,7 +182,7 @@ Host 页面（`host page`）与传输适配器只负责加载、渲染、收集�
 |---|---|---|
 | **来源** | 老项目（brownfield，存量）/ 新项目（greenfield，全新） | 先读 vs 脚手架 |
 | **质量目标** | Rapid Prototype / AI-Native / Enterprise | 加载哪些 Skill、哪种架构 |
-| **部署目标** | Web / Mobile / WeChat / MCP / All | 接口设计策略 |
+| **部署目标** | Web / Mobile / Mini-Program / MCP / All | 接口设计策略 |
 | **规模** | Monolith / Atomic Services / Microservices | 服务拆分粒度 |
 
 **规则**：不明确时默认 AI-Native。降级比升级容易。
@@ -257,9 +271,10 @@ Host 页面（`host page`）与传输适配器只负责加载、渲染、收集�
 
 Skills 目录结构：
 - skills/core/ —— 引擎 Skill（分类、路由、分解、计划、执行、自举、库优先、进化）
-- skills/governance/ —— 治理 Skill（single-truth、component-standardizer、frontend-audit、runtime-verify、ui-ux、flow-closure、domain-boundary、field-package、competitor-analyst）
+- skills/governance/ —— 治理 Skill（single-truth、component-standardizer、frontend-audit、runtime-verify、ui-ux、flow-closure、domain-boundary、field-package、competitor-analyst、atomic-governance、cross-project-audit、evidence-metrics）
 - skills/tech/ —— 技术栈 Skill（Vue、Spring Boot、Flutter、Docker、Tailwind、MySQL 等）
-- skills/platform/ —— 平台集成 Skill（CNB API、流水线、代码提交、代码评审）
+
+权威分层清单与 Skill 计数以 `skills/SKILL_MANIFEST.json` 为准；某分层在登记正式 Skill 之前，不得在此补目录条目。当前 `byLayer.platform` 为 0，仓库中不存在 `skills/platform/` 目录。
 
 ---
 
@@ -322,7 +337,7 @@ QUICK CHECK (15 rules, always active):
 □ Missing tool → auto-install, never ask user.
 □ Every page handles 4 states: loading, empty, error, edge.
 □ Brownfield: audit before code, match existing style.
-□ No business logic in Vue computed() or React useMemo().
+□ No business logic in frontend reactive derived values (such as a computed property or memoized hook).
 □ Single truth: never compute same value in two places.
 □ Versioned delivery: record 5S state and select an L0-L3 gate.
 □ Product owner owns business acceptance; AI owns evidence-backed engineering execution.
@@ -356,7 +371,7 @@ QUICK CHECK (15 rules, always active):
 ### 代码质量
 | # | 规则 | 强制方 |
 |---|---|---|
-| 8 | **库优先**。写自定义代码前先查 npm/pip/maven。从零手写浪费 96%+ token。 | ai-library-first |
+| 8 | **库优先**。写自定义代码前先检查采用项目的包生态。重写成熟库行为会增加可避免的开发与维护成本；任何声称的节省都须通过 `ai-evidence-metrics` 量化。 | ai-library-first |
 | 9 | **无静默失败**。每个错误都必须按正确严重级呈现给用户。 | ai-single-truth-enforcer |
 | 10 | **P0 破坏性操作 = 模态框确认**。删除/不可逆操作必须确认，禁止用 Toast。 | ai-single-truth-enforcer |
 
@@ -407,11 +422,13 @@ QUICK CHECK (15 rules, always active):
 
 ## 7. 完整 Skill 索引 | Complete Skill Index
 
-### 核心引擎（skills/core/）—— 16 个 Skill
+### 核心引擎（skills/core/）—— 18 个 Skill
 
 | Skill | 用途 | 何时加载 |
 |---|---|---|
 | ai-project-classifier | 给项目分类（brownfield/greenfield、质量、规模、部署目标） | 项目开始时永远第一个加载 |
+| ai-project-onboarding-and-skill-integration | 探测技术栈、安全采用方法论、治理外部 Skill 候选并构建有界知识索引 | 复制方法论资产、导入 Skill 或搭建知识库之前 |
+| ai-architecture-knowledge-and-delivery | 扫描项目架构，生成适用的 13 步交付计划与任务 DAG，并发布有界知识中心证据 | 项目接入之后、项目级实现规划之前 |
 | ai-product-directed-delivery | 产品负责人/AI 职责边界、十二步交付地图、后端/前端 Host 链 | 产品主导的 AI 原生交付 |
 | ai-rule-dispatcher | 把任务路由到正确的 Skill 并加载必需文档 | 每个新任务 |
 | ai-task-decomposer | 把复杂工作拆成安全的可执行批次 | 多模块或跨端任务 |
@@ -428,7 +445,7 @@ QUICK CHECK (15 rules, always active):
 | ai-skill-evolver | 复盘已完成工作、更新 Skill、归档模式 | 任务收口之后 |
 | ai-skill-governor | 主动 Skill 健康审计：矛盾、重叠、腐化、孤儿检测 | 每周 / 每月 / 按需 |
 
-### 治理（skills/governance/）—— 13 个 Skill
+### 治理（skills/governance/）—— 14 个 Skill
 
 | Skill | 用途 | 何时加载 |
 |---|---|---|
@@ -445,6 +462,7 @@ QUICK CHECK (15 rules, always active):
 | ai-brownfield-analyzer | 分析遗留项目、提炼模式、分类干预级别 | 任何存量项目（永远第一个加载） |
 | ai-atomic-governance | 原子系统架构治理：声明/执行器分离、分层、治理集成、反模式检测 | 原子架构工作 |
 | ai-cross-project-audit | 跨项目治理审计流水线：消费审计数据、编排 L3 领域原子、产出 L5 证据 + 索引 + 报告 | 跨项目审计 |
+| ai-evidence-metrics | 证据门测量即代码：Wilson/Jeffreys 区间、样本量/功效、分级、数据时钟裁决、成本/缓存构造 | 报告任何比例或成本数字之前 |
 
 ### 技术栈（skills/tech/）—— 20 个 Skill
 
@@ -471,7 +489,7 @@ QUICK CHECK (15 rules, always active):
 | tailwind-design-system | 设计令牌、组件库 |
 | javascript-typescript-jest | Jest 测试模式、mock |
 
-**合计**：49 个官方可调用 Skill。只有 `skills/SKILL_MANIFEST.json` 中列出的 Skill 才算官方发布 Skill。
+**合计**：以 `skills/SKILL_MANIFEST.json` 的 `counts.official` 与 `byLayer` 为权威现行计数。只有 `skills/SKILL_MANIFEST.json` 中列出的 Skill 才算官方发布 Skill。
 
 ---
 
@@ -587,8 +605,8 @@ ACT   -> Extract lessons, update skills, close the loop
 
 ---
 
-*方法论版本：2.5.0 | 最后更新：2026-08-24*
-*Skills：49 | 提炼自企业级交付证据*
+*方法论版本：2.7.0 | 最后更新：2026-11-15*
+*官方 Skill 计数：`skills/SKILL_MANIFEST.json` | 提炼自企业级交付证据*
 
 ---
 

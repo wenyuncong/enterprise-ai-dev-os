@@ -302,9 +302,10 @@ Before any development work, classify the project. See skills/core/ai-project-cl
 
 Skills directory structure:
 - skills/core/ — Engine skills (classification, routing, decomposition, planning, execution, bootstrapping, library-first, evolution)
-- skills/governance/ — Governance skills (single-truth, component-standardizer, frontend-audit, runtime-verify, ui-ux, flow-closure, domain-boundary, field-package, competitor-analyst)
+- skills/governance/ — Governance skills (single-truth, component-standardizer, frontend-audit, runtime-verify, ui-ux, flow-closure, domain-boundary, field-package, competitor-analyst, atomic-governance, cross-project-audit, evidence-metrics)
 - skills/tech/ — Technology stack skills (Vue, Spring Boot, Flutter, Docker, Tailwind, MySQL, etc.)
-- skills/platform/ — Platform integration skills (CNB API, pipeline, code commit, code review)
+
+The authoritative layer list and skill counts live in `skills/SKILL_MANIFEST.json`; do not add a directory entry here until that layer has registered official skills.
 
 ---
 
@@ -402,7 +403,7 @@ These rules are enforced by governance skills. Violating any of them means the t
 ### Code Quality
 | # | Rule | Enforced By |
 |---|---|---|
-| 8 | **Library first**. Check npm/pip/maven before writing custom code. Writing from scratch wastes 96%+ tokens. | ai-library-first |
+| 8 | **Library first**. Check the adopting project's package ecosystem before writing custom code. Reimplementing mature library behavior adds avoidable development and maintenance cost; quantify any claimed savings through `ai-evidence-metrics`. | ai-library-first |
 | 9 | **No silent failures**. Every error surfaces to user at correct severity level. | ai-single-truth-enforcer |
 | 10 | **P0 destructive actions = modal confirmation**. Delete/irreversible actions must confirm, never toast. | ai-single-truth-enforcer |
 
@@ -520,7 +521,7 @@ Executable implementation (skill-as-code): `scripts/py/evidence_metrics.py` and 
 | tailwind-design-system | Design tokens, component libraries |
 | javascript-typescript-jest | Jest testing patterns, mocking |
 
-**Total**: 51 official callable skills. Only skills listed in `skills/SKILL_MANIFEST.json` count as official release skills.
+**Total**: See `skills/SKILL_MANIFEST.json` (`counts.official` and `byLayer`) for the authoritative current count. Only skills listed in `skills/SKILL_MANIFEST.json` count as official release skills.
 
 ---
 
@@ -647,5 +648,5 @@ For a new or existing project, initialize the methodology by:
 
 ---
 
-*Methodology version: 2.7.0 | Last updated: 2026-11-08*
-*Skills: 52 | Derived from enterprise delivery evidence*
+*Methodology version: 2.7.0 | Last updated: 2026-11-15*
+*Official skill counts: `skills/SKILL_MANIFEST.json` | Derived from enterprise delivery evidence*

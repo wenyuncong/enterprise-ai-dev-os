@@ -31,9 +31,9 @@ Examples:
   npx enterprise-ai-dev-os validate
 `;
 
-function usage() {
+function usage(exitCode = 0) {
   console.log(USAGE);
-  process.exit(0);
+  process.exit(exitCode);
 }
 
 function copyDir(src, dest) {
@@ -193,8 +193,10 @@ function cmdValidate(targetPath) {
 // ── sync ──────────────────────────────────────────────
 function cmdSync(targetPath) {
   const target = resolve(targetPath || '.');
-  console.log(`\n  Sync is not yet implemented.`);
-  console.log(`  To update your skills, re-run: npx enterprise-ai-dev-os init .\n`);
+  console.error('\n  Sync is not yet implemented.');
+  console.error(`  Target: ${target}`);
+  console.error('  To update your skills, re-run: npx enterprise-ai-dev-os init .\n');
+  process.exit(2);
 }
 
 // ── main ──────────────────────────────────────────────
@@ -219,5 +221,5 @@ switch (cmd) {
     break;
   default:
     console.error(`  Unknown command: ${cmd}`);
-    usage();
+    usage(2);
 }

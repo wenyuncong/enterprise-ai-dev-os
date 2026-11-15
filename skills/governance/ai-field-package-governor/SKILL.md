@@ -35,6 +35,16 @@ The frontend should receive a `businessCode` or `entityKey` and consume fields f
 
 ---
 
+## Canonical Glossary | 统一词汇表
+
+This skill owns the field-metadata terms below. Other skills reference these definitions and do not redefine them.
+
+- **FieldPackage**: the centralized field metadata package for one entity or business object — labels, validation rules, ordering, visibility, and multilingual labels. Pages consume the FieldPackage rather than redeclaring fields.
+- **`businessCode` / `entityKey`**: identifiers the frontend receives to look up the right FieldPackage; they reference the metadata layer, not a per-page field list.
+- Related profiles owned elsewhere (not redefined here): the aggregate product profile is owned by `ai-product-directed-delivery`; the compiled runtime/permission profile is owned by `ai-foundation-governor`.
+
+---
+
 ## Field Truth Source Hierarchy | 字段真相源层次
 
 | Layer | Responsibility | Example |
@@ -145,7 +155,7 @@ When one physical entity (table) represents multiple business identities:
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Extracted from 111KB enterprise field governance system with metadata-driven component architecture.
+**Stage**: Effective — Generalized from an enterprise field governance system with metadata-driven component architecture.
 
 ## Evolution History | 进化记录
 

@@ -10,7 +10,7 @@ metadata:
 
 ## Rule
 
-No governed task may advance because an agent says it is ready. It advances only when its delivery contract permits the next state and the required evidence is present. The contract is fail-closed.
+No governed task may advance because an agent says it is ready. It advances only when its delivery contract permits the next state and the required evidence is present. The contract is fail-closed. The contract discipline is language-neutral; the `scripts/py/validate_delivery_contract.py` validator below is the shipped Python reference implementation.
 
 # ai-delivery-contract-governor - Executable Delivery Contract
 

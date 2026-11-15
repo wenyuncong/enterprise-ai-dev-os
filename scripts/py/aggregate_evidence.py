@@ -49,12 +49,12 @@ def live_check(root: Path, gate: dict) -> dict:
     return {"status": "pass" if proc.returncode == 0 else "fail", "exit": proc.returncode}
 
 
-def main() -> int:
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Aggregate L0-L3 gates into one verdict.")
     parser.add_argument("--project-root", default=".")
     parser.add_argument("--live", action="store_true", help="Re-run gates instead of reading cached evidence.")
     parser.add_argument("--json", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     root = Path(args.project_root).resolve()
     cached = latest_evidence(root)

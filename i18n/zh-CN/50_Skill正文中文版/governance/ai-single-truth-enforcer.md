@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-single-truth-enforcer/SKILL.md
 > **源版本**：未标注（源文件 `## Evolution History` 最新记录为 v1.0.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -109,47 +109,19 @@ Level 3: FRONTEND STATE ← Display copy only, never the authority
 
 ## Rule 3: Notification Severity Policy | 通知分级策略
 
-**这就是你要问的那条规则**：通知必须匹配其严重度。不能再出现「需要确认 → 闪一个轻提示就没了」。
+**职责划分（单一真相）：**
 
-**分级速记**：`P0=Modal`、`P1=Banner`、`P2=Toast`、`P3=Console`。
+- **本 Skill 拥有后端侧职责**：每一次破坏性操作、失败、成功与调试事件都携带严重度级别（P0/P1/P2/P3），且任何错误都不得被静默丢弃。
+- **权威的严重度 → UI 通知映射**（模态框 / 常驻横幅 / 轻提示 / 控制台、自动消失时机、模式）仅在 `ai-ui-ux-governor`（Notification Severity Policy）中定义。本 Skill 不保留第二份映射表；前端按该责任方定义渲染每个级别。
 
-### Severity → Notification Type | 严重度 → 通知类型
+### Backend Severity Duty | 后端严重度职责
 
-| 级别 | 名称 | 通知形式 | 示例 | 用户动作 |
-|---|---|---|---|---|
-| **P0** | Critical / Destructive（关键／破坏性） | 带标题 + 正文 + 确认/取消按钮的 **Modal dialog** | 删除全部数据、变更套餐、不可逆操作 | 显式确认或取消 |
-| **P1** | Important / Actionable（重要／需处理） | 带操作按钮的 **Persistent banner** 或 **Modal** | 支付失败、会话过期、权限被拒 | 用户必须确认或处理 |
-| **P2** | Informational / Success（信息／成功） | 带可选撤销的 **Toast**（4-6 秒自动消失） | 保存成功、文件已上传、设置已更新 | 可选：超时前撤销 |
-| **P3** | Debug / Transient（调试／瞬时） | **Console log only** 或静默 | API 调用成功、缓存已更新 | 无需动作 |
+- **P0** —— 破坏性 / 不可逆操作与关键失败：以 P0 发出；P0 的 UI 模式归 `ai-ui-ux-governor` 管。
+- **P1** —— 需处理的失败、权限或会话错误：以 P1 发出；P1 的 UI 模式归 `ai-ui-ux-governor` 管。
+- **P2** —— 信息 / 成功事件：以 P2 发出；P2 的 UI 模式归 `ai-ui-ux-governor` 管。
+- **P3** —— 调试 / 瞬时事件：以 P3 发出；按 `ai-ui-ux-governor` 仅走控制台。
 
-### Anti-Patterns (Seen in Your Project) | 反模式（在你的项目中出现过）
-
-| ❌ 错误 | ✅ 正确 |
-|---|---|
-| 删除确认做成一闪就没的轻提示 | 删除确认做成带显式「Delete」按钮的模态框 |
-| 保存错误只闪一下 | 保存错误做成带「Retry」的常驻横幅 |
-| 保存成功用模态框挡住整屏 | 保存成功用轻提示并自动消失 |
-| 表单每个字段一变就弹「确定吗？」 | 只对破坏性或高代价操作做确认 |
-
-### Implementation Check | 实现检查
-
-```text
-// ❌ WRONG: 关键动作用瞬时轻提示
-on deleteAll:
-  await api.deleteAll()
-  showToast('Deleted!')   // 几秒后消失；用户从未确认
-
-// ✅ CORRECT: 关键动作用模态确认
-on deleteAll:
-  confirmed = await showModal(
-    title: 'Delete All Records',
-    body: 'This action is irreversible. All data will be permanently deleted.',
-    confirmText: 'Delete All', danger style,
-    cancelText: 'Cancel')
-  if not confirmed: return
-  await api.deleteAll()
-  showToast('All records deleted')
-```
+这里要防止的反模式是：破坏性或高代价操作以瞬时、可关闭事件的形式到达用户；每个级别的具体 UI 控件由 UI 责任方 Skill 定义。
 
 ---
 
@@ -162,9 +134,9 @@ on deleteAll:
 - [ ] 所有校验调用都走后端 API，而不是本地函数
 - [ ] 所有数据变换都在后端完成后再发给前端
 - [ ] 权限检查使用服务端返回的权限，而不是本地角色字符串
-- [ ] 删除/破坏性操作使用模态框确认，绝不使用轻提示
-- [ ] 保存错误使用常驻通知，绝不使用一闪而过的提示
-- [ ] 成功事件使用轻提示（P2），不使用模态框
+- [ ] 破坏性 / 不可逆操作以 P0 发出，并路由到 `ai-ui-ux-governor` 定义的 P0 UI 模式
+- [ ] 需处理的失败以 P1 发出，并路由到 `ai-ui-ux-governor` 定义的 P1 UI 模式
+- [ ] 成功事件以 P2 发出；P2 的 UI 模式遵循 `ai-ui-ux-governor`
 
 ---
 
@@ -183,7 +155,7 @@ on deleteAll:
 
 - **能在后端做的，必须（MUST）在后端做**
 - **前端状态是缓存，永远不是权威**
-- **通知匹配严重度：关键用模态框、信息用轻提示、调试用控制台**
+- **通知携带正确的严重度级别；每个级别的 UI 模式遵循 `ai-ui-ux-governor`**
 - **`no silent failures`（无静默失败）：每个错误都必须以正确的严重度暴露给用户**
 - **一个概念一个真相：禁止在两地重复计算同一个业务取值**
 
@@ -200,6 +172,6 @@ on deleteAll:
 ## 译注
 
 1. **源版本未标注**：源文件头部只有 `name` 与 `description` 两个 frontmatter 字段，无版本号或日期，故「源版本」记为「未标注」，并以 `## Evolution History` 最新记录作为参考。
-2. **通知分级速记**：源文件的四行表格本身未写成 `P0=Modal` 形式，为对齐 `AGENTS.md` 第 6 节第 6 条的固定写法，译文在 `## Rule 3` 开头补一行速记 `P0=Modal`、`P1=Banner`、`P2=Toast`、`P3=Console`；表格内容逐行照译，未改变语义。
+2. **通知分级职责划分**：源文件本轮将 Rule 3 改为职责划分——本 Skill 只拥有后端侧的严重度职责；权威的严重度 → UI 通知映射仅在 `ai-ui-ux-governor` 中定义，本 Skill 不保留第二份映射表。旧译中的分级速记、通知类型表、反模式表与实现检查代码块均随源文件移除，未在译文中保留。
 3. **未做颜色字面量改写**：源文件不含颜色字面量，无示例需要改写。
-4. 代码块（含 `The Prime Directive` 的 ASCII 框与两段 `javascript` 示例）按原文原样复制，仅在其后补中文对照说明。
+4. 代码块（含 `The Prime Directive` 的 ASCII 框、Rule 1 的 `text` 伪代码块与 Rule 2 的层级框）按原文原样复制，仅在其后补中文对照说明。

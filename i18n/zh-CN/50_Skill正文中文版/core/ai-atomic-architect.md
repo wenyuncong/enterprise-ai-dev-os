@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-atomic-architect/SKILL.md
 > **源版本**：未标注（源文件 frontmatter 无版本字段；进化记录最新条目为 v1.2.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -18,7 +18,7 @@ description: "Design AI-native atomic services, atomic orchestration, aggregate 
 
 ## Rule | 规则
 
-DECLARATION = 仅契约（schema、meta、relations）。EXECUTOR = 全部业务逻辑（可测试、可替换）。GOVERNANCE = 每个 EXECUTOR 上的必填参数。**禁止**在 DeclarationAtom 上编写 `run()`。**必须**为每个 atom 拆分独立的 executor 文件。
+声明/执行器/治理分离规则（declaration = 仅契约；executor = 全部业务逻辑；governance = 每个 executor 上的必填项）归 `ai-atomic-governor` Rule 1 所有；本 Skill 把该规则应用于服务拆分与接口设计，不保留该指令的第二份副本。
 
 ---
 
@@ -218,7 +218,9 @@ command gateway 是可复用业务写入的**唯一**可执行入口。派发之
 
 ### Capability Execution Maturity | 能力执行成熟度
 
-对 Atom、Skill、工具、AI 任务、插件与业务能力，统一使用同一条成熟度链：
+> **Coordinate（坐标）**：这条链评定的是**业务/能力运行时成熟度**——一项已声明操作从注册到业务闭环推进了多远。它与方法论的 Skill 资产生命周期（`ai-skill-evolver` 评级）和治理有效性评分（`ai-skill-governor`）是不同坐标；禁止把一种标尺换算成另一种。
+
+对 atoms、工具、AI 任务、插件与业务能力（面向运行时的 Skill/工具条目作为能力一并计入），统一使用同一条运行时成熟度链：
 
 ```text
 registered
@@ -361,7 +363,8 @@ paths:
    - `api/task-service.openapi.yaml`、`atomic-service/`：源文件中的模板/示例路径，仓库内不存在，属可套用的示意结构，非缺失文件。
    - 源文件原本引用的历史项目代号已在通用化中移除，当前矩阵只保留通用客户端类型，不包含任何本仓库之外的项目路径。
    - `ai-project-classifier`：以 Skill 名引用，正式源位于 `skills/core/ai-project-classifier/SKILL.md`（存在）。
+   - `ai-atomic-governor`、`ai-skill-evolver`、`ai-skill-governor`：以 Skill 名引用，均为正式 core/governance Skill。
    - 全文未引用任何脚本或命令，故无脚本存在性风险。
 3. **代码块处理**：源文件 7 个代码块（Three Pillars 图示、`atomic-service/` 目录结构、单体 vs AI 原生对照、传输适配器图示、交付主干、能力成熟度链、OpenAPI YAML）按口径原样复制，图示内的英文标签未改写；为便于阅读，在每个图示后补了中文对照说明。
-4. **术语保留自检**：本译文保留了 `atomic service`、`atomic orchestration`、`aggregate interface`、`command gateway`、`Host`、`DeclarationAtom`、`ExecutorAtom`、`Provider`/`handler` 等英文标识符；`fail-closed`、`FieldPackage`、`BusinessProfile`、`L0`–`L5`、`Q0`–`Q3`、`P0`–`P3` 未在本源文件出现，本译文不引入源文件没有的概念，仅在术语表中保持其英文写法。
+4. **术语保留自检**：本译文保留了 `atomic service`、`atomic orchestration`、`aggregate interface`、`command gateway`、`Host`、`ai-atomic-governor`、`ai-skill-evolver`、`ai-skill-governor`、`Provider`/`handler` 等英文标识符；`DeclarationAtom`、`ExecutorAtom`、`fail-closed`、`FieldPackage`、`BusinessProfile`、`L0`–`L5`、`Q0`–`Q3`、`P0`–`P3` 未在本源文件出现，本译文不引入源文件没有的概念，仅在术语表中保持其英文写法。
 5. **语义强度**：源文件的 `Never`/`Always`/`MUST`（含 `must not`）分别译为「禁止」/「必须」，`MAY` 译为「可以」，未弱化任何禁令。

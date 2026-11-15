@@ -271,7 +271,7 @@ Full details: methodology/09_老项目改造方法论.md §5b
 
 ## Maturity | 成熟度
 
-**Stage**: New — Extracted from real brownfield ERP project analysis patterns.
+**Stage**: New — Extracted from real brownfield enterprise-system analysis patterns.
 
 ## Evolution History | 进化记录
 

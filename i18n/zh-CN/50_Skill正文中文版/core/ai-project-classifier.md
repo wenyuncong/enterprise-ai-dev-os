@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-project-classifier/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -184,7 +184,7 @@ description: "Classify projects by origin, quality target, deployment targets, a
 | **Web + MCP Server** | 在 REST 之外并行提供 MCP Tools 协议 |
 | **All platforms** | 统一接口层，每个传输通道各自的适配器（adapter） |
 
-**规则**：始终按“Web + 1 个额外目标平台”设计。前期多花 10% 成本，后期省下 90% 重写成本。
+**规则**：当产品很快会触达另一个目标平台时，在设计 Web 层时把一个额外目标平台纳入考量。预先规划第二个目标平台通常能降低后期重写风险；任何前期投入/重写成本比例都必须按 `ai-evidence-metrics` 实测，不得凭假设给出。
 
 ---
 

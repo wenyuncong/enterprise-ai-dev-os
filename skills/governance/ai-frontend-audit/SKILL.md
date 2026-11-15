@@ -23,6 +23,8 @@ Systematically audit frontend module quality across all critical dimensions:
 - **Performance**: Load time, rendering issues, blocking operations
 - **Error States**: Loading, empty, error, and edge cases handled
 - **Accessibility**: Keyboard navigation, screen reader, contrast
+- **Responsive**: Layout reflows at the project's declared breakpoints without overflow
+- **Visual Baseline**: Rendering matches the design-system reference baseline
 
 This skill is for **frontend quality audit**, not feature implementation or code review alone.
 
@@ -75,6 +77,19 @@ Basic accessibility should be maintained.
 - [ ] Color contrast meets WCAG AA minimum
 - [ ] Focus indicators visible
 
+### 7. Responsive Breakpoints (P1)
+The layout must hold at every breakpoint declared for the project's targets.
+- [ ] Render checked at each declared breakpoint (e.g., desktop / tablet / mobile where applicable)
+- [ ] No horizontal overflow, clipped controls, or overlapping content at any breakpoint
+- [ ] Tables reflow or scroll within their viewport; filters and toolbar remain reachable
+- [ ] Evidence: render result (screenshot or DOM/viewport check) at each breakpoint, with console free of errors
+
+### 8. Visual Baseline Comparison (P1)
+Pages are compared against the design-system reference baseline, not subjective impression.
+- [ ] Spacing, typography, color, density, and component variants match baseline tokens
+- [ ] Deviations from the reference page are logged as findings with severity
+- [ ] Evidence: reference baseline artifact and the audited page render side by side (or token diff)
+
 ---
 
 ## Audit Output Format | 审计输出格式
@@ -88,9 +103,9 @@ Basic accessibility should be maintained.
 | [N] | [N] | [N] | [N] | [N] | [N] | [N] |
 
 ### Page-Level Results
-| Page | Route | Availability | Completeness | Consistency | Performance | Error States | Accessibility |
-|---|---|---|---|---|---|---|---|
-| [Name] | [Route] | ✅ | ✅ | ⚠️ | ✅ | ❌ | ⚠️ |
+| Page | Route | Availability | Completeness | Consistency | Performance | Error States | Accessibility | Responsive | Baseline |
+|---|---|---|---|---|---|---|---|---|---|
+| [Name] | [Route] | ✅ | ✅ | ⚠️ | ✅ | ❌ | ⚠️ | ✅ | ⚠️ |
 
 ### Issue Details
 | # | Page | Severity | Dimension | Description | Fix Recommendation |
@@ -106,9 +121,10 @@ Basic accessibility should be maintained.
 1. **Inventory**: List all pages/routes in scope
 2. **Crawl**: Open each page in browser, verify render
 3. **Inspect**: Check console for errors, network for performance
-4. **Compare**: Check consistency against design system reference pages
-5. **Score**: Assign severity (P0/P1/P2) to each finding
-6. **Report**: Produce structured audit report with fix recommendations
+4. **Responsive**: Render at each declared breakpoint; check overflow, reflow, and reachable controls
+5. **Compare**: Check consistency and visual baseline against design-system reference pages
+6. **Score**: Assign severity (P0/P1/P2) to each finding
+7. **Report**: Produce structured audit report with fix recommendations
 
 ---
 
@@ -122,7 +138,7 @@ Basic accessibility should be maintained.
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Validated on enterprise ERP frontend audits across 50+ page types with 6 audit dimensions.
+**Stage**: Effective — Generalized from enterprise system frontend audit practice across eight audit dimensions.
 
 ## Evolution History | 进化记录
 

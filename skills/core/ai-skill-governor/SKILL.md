@@ -17,7 +17,7 @@ Every skill must: 1) Have valid frontmatter (name, description), 2) Follow namin
 
 Proactively audit, deduplicate, and maintain the skill system. Unlike `ai-skill-evolver` (which reacts to completed tasks), this skill performs **scheduled health checks** on the entire skill library — detecting rot, contradictions, redundancy, and effectiveness gaps.
 
-**Problem it solves**: 49 official skills (and growing) need continuous quality control. Skills can:
+**Problem it solves**: the official skill set registered in `skills/SKILL_MANIFEST.json` needs continuous quality control. Skills can:
 - Contradict each other (two skills say opposite things)
 - Overlap (two skills cover the same ground differently)
 - Rot (patterns become outdated, libraries change, best practices evolve)
@@ -84,10 +84,12 @@ ai-frontend-audit §Error States: "Loading state, empty state, error state"
 
 Skills that reference outdated patterns, deprecated libraries, or obsolete practices.
 
-**Detection method**:
+**Detection method** (single source: `scripts/py/audit_skill_health.py`):
 ```
-1. Check last modified date of each SKILL.md
-2. Flag skills not updated in > 3 months
+1. Read the internal updated/date recorded in each SKILL.md frontmatter.
+   Evidence time follows the document-internal date, not the file-system mtime.
+2. Flag skills whose frontmatter date is older than STALE_DAYS = 180 days
+   (constant in audit_skill_health.py; a skill with no date key is not flagged).
 3. For each flagged skill, verify:
    - Libraries mentioned: still current versions?
    - Patterns described: still best practice?
@@ -95,6 +97,8 @@ Skills that reference outdated patterns, deprecated libraries, or obsolete pract
 ```
 
 ### Dimension 4: Effectiveness Scoring | 有效性评分
+
+> **Coordinate**: this 0–10 score is a **governance effectiveness rating** for methodology skills (how well a skill prevents real problems). It is a different coordinate from the skill-asset lifecycle stages (`ai-skill-evolver`) and the business/capability runtime maturity chain (`ai-atomic-architect`); do not convert one scale into another. The weights below are a governance heuristic, not a measured proportion.
 
 How effective is each skill at preventing real problems?
 
@@ -137,10 +141,10 @@ Skills that exist but are never triggered.
 ### Health Summary
 | Metric | Value |
 |---|---|
-| Total official skills | 42 |
+| Total official skills | per `skills/SKILL_MANIFEST.json` (`counts.official`) |
 | Contradictions found | [N] |
 | Overlaps found | [N] |
-| Rotting skills (>3 months) | [N] |
+| Rotting skills (frontmatter date older than 180 days) | [N] |
 | Orphan skills (never used) | [N] |
 | Average effectiveness score | [N.N] |
 
@@ -158,7 +162,7 @@ Skills that exist but are never triggered.
 ### Rotting Skills
 | Skill | Last Updated | Issues Found | Action |
 |---|---|---|---|
-| ai-competitor-analyst | 2026-03-15 | Benchmark framework still valid | Minor update: add AI tools to research methods |
+| ai-competitor-analyst | [YYYY-MM-DD] | Benchmark framework still valid | Minor update: add AI tools to research methods |
 
 ### Effectiveness Ratings
 | Skill | Score | Rating |

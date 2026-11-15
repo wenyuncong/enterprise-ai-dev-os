@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-flow-closure-audit/SKILL.md
 > **源版本**：未标注（源文件无版本字段；`## Evolution History` 最新记录为 v1.2.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -91,7 +91,7 @@ description: "Audit whether a business flow is closed across page, API, database
 - **Report**：查询报表输出，并与源数据新鲜度比对
 - **Product acceptance**：执行 product owner 定义好的 business-flow 测试，并记录 accept/reject/revise 反馈
 
-### Step 2b: Write-back Consistency Cross-check | 回写一致性交叉校验
+### Step 2a: Write-back Consistency Cross-check | 回写一致性交叉校验
 
 只有当数字在各层之间对账一致时，一次 `writeback` 才算闭环。对于任何会移动数量、金额、余额或状态的流程，都要增加**一致性交叉校验（consistency cross-check）**：扫描不匹配项，而不是只信一行采样：
 
@@ -110,7 +110,7 @@ description: "Audit whether a business flow is closed across page, API, database
 
 这一步与技术栈、业务领域无关：模式就是「每一次 `writeback` 都要用交叉校验来对账，而不是抽样」，无论业务数字是什么。
 
-### Step 2a: Review Two Independent Axes | 第 2a 步：独立审查 two independent axes
+### Step 2b: Review Two Independent Axes | 第 2b 步：独立审查 two independent axes
 
 在宣布一条非平凡流程就绪之前，把这些发现分开保留：
 

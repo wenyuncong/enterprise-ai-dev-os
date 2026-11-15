@@ -19,14 +19,14 @@ Orchestrate governance audits across independent projects using an atomic govern
 
 ## The Pipeline
 
-`
+```text
 Existing Audit Data (gaps.json, result.json)
         │
         ▼
 ┌───────────────────────────────────┐
 │  L3 Domain Atoms                  │
 │  domain_code_audit                │
-│  domain_erp_field_check           │
+│  domain_field_check               │
 │  domain_sql_validate              │
 │  domain_api_test                  │
 │  domain_config_diff               │
@@ -35,7 +35,7 @@ Existing Audit Data (gaps.json, result.json)
         ▼
 ┌───────────────────────────────────┐
 │  L5 Governance Orchestrator       │
-│  app_governance_orchestrator      │
+│  host project's L5 orchestrator    │
 │  audit → evidence → index → report│
 └───────────────────────────────────┘
         │
@@ -46,7 +46,7 @@ Existing Audit Data (gaps.json, result.json)
 │  knowledge_index.json (searchable)│
 │  report.md      (human readable)  │
 └───────────────────────────────────┘
-`
+```
 
 ---
 
@@ -67,13 +67,13 @@ When auditing another project, default to **read-only mode**:
 
 Before generating new audit data, search for existing audit outputs in the evidence directory:
 
-`
+```text
 evidence/{target_project}/
   {audit_name}/
     gaps.json        ← code audit findings
     result.json      ← field/rule audit results
-    casepack.json    ← review queue / recommendations
-`
+    review_queue.json ← review queue / recommendations
+```
 
 Existing data can be directly consumed by L3 atoms without re-scanning the target project. This saves computation and ensures audit consistency.
 
@@ -102,11 +102,12 @@ Consumes gaps.json with findings like:
 
 Produces: module-grouped finding groups, risk scores, remediation recommendations.
 
-### Field Audit (domain_erp_field_check)
+### Field / Metadata Audit (domain_field_check)
 
-Consumes result.json from field_package_truth_audit rulepack.
+Consumes result.json from the field-metadata truth-audit rulepack (owned by
+`ai-field-package-governor`; this skill does not redefine the field model).
 
-Produces: field pattern violations, FieldPackage gaps, frontend duplicate field definitions.
+Produces: field pattern violations, field-package gaps, frontend duplicate field definitions.
 
 ### SQL Audit (domain_sql_validate)
 
@@ -130,31 +131,35 @@ Produces: environment drift, missing tenant configs, hardcoded values.
 
 ## Governance Orchestrator Usage
 
-`python
-from atoms.application.governance_orchestrator_executor import GovernanceOrchestratorExecutor
-from runtime.governance import RiskActionMatrixService
+> The orchestrator and risk-matrix names below are illustrative external
+> application modules, not packages shipped in this methodology repository. The
+> host project supplies its own orchestrator and risk matrix implementation.
 
-gov = RiskActionMatrixService()
-orch = GovernanceOrchestratorExecutor()
+```python
+from <host_package>.orchestrator import OrchestratorExecutor
+from <host_package>.governance import RiskMatrixService
+
+gov = RiskMatrixService()
+orch = OrchestratorExecutor()
 
 result = orch.execute(
-    project_root="/path/to/ai-os",
-    gaps_path="/path/to/evidence/target_project/audit/gaps.json",
-    audit_types=["code", "erp_field"],
-    output_dir="/path/to/evidence/target_project/cross_project_audit",
+    project_root="/path/to/<target-project>",
+    gaps_path="/path/to/evidence/<target-project>/audit/gaps.json",
+    audit_types=["code", "field"],
+    output_dir="/path/to/evidence/<target-project>/cross_project_audit",
     tag="cross_project_audit_cycle",
     governance=gov,
 )
 
 # result = {
-#     "cycle_id": "gov_20260705_163740",
+#     "cycle_id": "<cycle-id>",
 #     "stages_completed": ["code_audit", "evidence_writeback", "knowledge_index", "report_generated"],
-#     "total_findings": 623,
+#     "total_findings": "<findings-count>",
 #     "evidence_path": "...",
 #     "report_path": "...",
-#     "index_entries": 34,
+#     "index_entries": "<entries-count>",
 # }
-`
+```
 
 ---
 
@@ -162,7 +167,7 @@ result = orch.execute(
 
 Every cross-project audit report must include:
 
-`markdown
+```markdown
 # {Target Project} 跨项目治理审计报告
 
 ## 执行摘要
@@ -172,9 +177,9 @@ Every cross-project audit report must include:
 - Per-module breakdown with risk levels
 - Top affected files
 
-## 2. 字段封装审计
+## 2. 字段 / 元数据审计
 - Field pattern violations
-- FieldPackage gaps
+- Field-package gaps (see `ai-field-package-governor`)
 
 ## 3. 修复路线图
 - P0: Immediate fixes (architecture violations)
@@ -184,7 +189,7 @@ Every cross-project audit report must include:
 ## 4. 方法论洞察
 - Cross-project governance patterns validated
 - Comparison with other audited projects
-`
+```
 
 ---
 

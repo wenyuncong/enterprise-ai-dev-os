@@ -3,8 +3,8 @@
 """生成中文版离线网站：site/index.html（自包含，双击即可用，无需服务器）。
 
 特性：
-  1. 自动加载全部内容：导读 / 规则 / 上手 / 方法论正文 / 模板 / Skill 索引 / 49 个 Skill 正文与配套 references / 校验结论。
-  2. 49 个 Skill 由 skills/SKILL_MANIFEST.json 自动枚举（core 16 + governance 13 有正文，tech 20 用中文摘要），不漏不重。
+  1. 自动加载全部内容：导读 / 规则 / 上手 / 方法论正文 / 模板 / Skill 索引 / manifest 登记的 Skill 正文与配套 references / 校验结论。
+  2. Skill 由 `skills/SKILL_MANIFEST.json` 自动枚举（core/governance 有正文对照，tech 用中文要点/摘要），分层计数随 manifest 派生，不漏不重。
   3. 中英对照：每篇都可切换「中文 / English / 并排对照」三种视图；英文侧直接取头部声明的源文件。
   4. 同步状态：用 90_校验/source_hash_baseline.txt 与源文件当前哈希比对，给出「已同步 / 源已变更 / 无需对照」，并统计中英章节数。
   5. 默认首页 = 核心方法论白皮书；另有「同步总览」页集中展示全量对照状态。
@@ -39,7 +39,7 @@ GROUP_ORDER = [
     ("method", "方法论正文"),
     ("tpl", "文档模板"),
     ("idx", "Skill 索引"),
-    ("skill", "Skill 正文（49 个）"),
+    ("skill", "Skill 正文"),
     ("check", "校验与结论"),
 ]
 
@@ -245,7 +245,7 @@ def build_docs(source_root: Path | None) -> list[dict]:
     for p in sorted((EDITION / "40_Skill索引").glob("*.md")):
         add("idx", p.relative_to(EDITION).as_posix())
 
-    # 7. 49 个 Skill（由清单自动枚举）
+    # 7. Skill 正文与 references（由 manifest 清单自动枚举）
     manifest_path = (source_root / "skills/SKILL_MANIFEST.json") if source_root else None
     manifest = {}
     if manifest_path and manifest_path.exists():

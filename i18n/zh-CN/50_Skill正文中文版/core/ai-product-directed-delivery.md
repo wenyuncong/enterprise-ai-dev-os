@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-product-directed-delivery/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -137,7 +137,7 @@ Database and domain facts
 前端有自己的复用架构，但它绝不成为第二个业务引擎：
 
 ```text
-Backend runtime / FieldPackage / aggregate profile
+Backend runtime / FieldPackage (see `ai-field-package-governor`) / aggregate profile
   -> UI atom
   -> UI orchestration
   -> standard page template
@@ -258,7 +258,7 @@ Business symptom or requested result
   -> controller or transport adapter
   -> command gateway / aggregate interface
   -> orchestration / atomic service
-  -> domain fact, FieldPackage / BusinessProfile / permission
+  -> domain fact, FieldPackage (see `ai-field-package-governor`) / aggregate profile / permission
   -> mapper / database / migration history
   -> focused tests, runtime gate, release gate
 ```
@@ -359,4 +359,4 @@ Verification path:
 | 17 | `fresh evidence` | `## Testable Seams and Fresh Evidence 可测试边界与新鲜证据` |
 | 18 | `two independent axes` | `## Standard Workflow 标准工作流`（第 10 条） |
 
-**专有标识符保留核对**：`Host`、`FieldPackage`、`BusinessProfile`、`L0-L3`（`## Major Project Autopilot 重大项目自动驾驶`）在正文中原样保留；`DeliveryContract`、`Q0`–`Q3`、`P0`–`P3` 在本 Skill 源文件中未出现，故本译文不注入其语义，仅在需要时按术语表口径保持英文形态。Skill 名（`ai-chief-planner`、`ai-competitor-analyst`、`ai-atomic-architect`、`ai-single-truth-enforcer`、`ai-component-standardizer`、`ai-flow-closure-audit`、`ai-5s-delivery-governor`）、路径（`skills/core/ai-product-directed-delivery/SKILL.md`、`docs/`）与命令（`git reset --hard`、`git clean -fdx`）均按原样保留。
+**专有标识符保留核对**：`Host`、`FieldPackage`、`aggregate profile`、`L0-L3`（`## Major Project Autopilot 重大项目自动驾驶`）在正文中原样保留；`BusinessProfile` 在当前源文件中已不再出现，本译文不保留其语义；`DeliveryContract`、`Q0`–`Q3`、`P0`–`P3` 在本 Skill 源文件中未出现，故本译文不注入其语义，仅在需要时按术语表口径保持英文形态。Skill 名（`ai-chief-planner`、`ai-competitor-analyst`、`ai-atomic-architect`、`ai-single-truth-enforcer`、`ai-component-standardizer`、`ai-flow-closure-audit`、`ai-5s-delivery-governor`、`ai-field-package-governor`）、路径（`skills/core/ai-product-directed-delivery/SKILL.md`、`docs/`）与命令（`git reset --hard`、`git clean -fdx`）均按原样保留。

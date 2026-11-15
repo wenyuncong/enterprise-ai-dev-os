@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-cross-project-audit/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -26,14 +26,14 @@ description: "Cross-project governance audit pipeline: consume existing audit da
 
 ## The Pipeline | 流水线
 
-```
+```text
 既有审计数据（gaps.json, result.json）
         │
         ▼
 ┌───────────────────────────────────┐
 │  L3 领域原子（Domain Atoms）      │
 │  domain_code_audit                │
-│  domain_erp_field_check           │
+│  domain_field_check               │
 │  domain_sql_validate              │
 │  domain_api_test                  │
 │  domain_config_diff               │
@@ -42,7 +42,7 @@ description: "Cross-project governance audit pipeline: consume existing audit da
         ▼
 ┌───────────────────────────────────┐
 │  L5 治理编排器（Orchestrator）    │
-│  app_governance_orchestrator      │
+│  host project's L5 orchestrator    │
 │  audit → evidence → index → report│
 └───────────────────────────────────┘
         │
@@ -74,12 +74,12 @@ description: "Cross-project governance audit pipeline: consume existing audit da
 
 在生成新的审计数据之前，先在证据目录中查找既有审计产出：
 
-```
+```text
 evidence/{target_project}/
   {audit_name}/
     gaps.json        ← 代码审计发现
     result.json      ← 字段 / 规则审计结果
-    casepack.json    ← 复核队列 / 建议
+    review_queue.json ← 复核队列 / 建议
 ```
 
 既有数据可以被 L3 原子直接消费，无需重新扫描目标项目。这既能省算力，也能保证审计一致性。
@@ -110,11 +110,11 @@ evidence/{target_project}/
 
 产出：按模块分组的发现组、风险评分、整改建议。
 
-### Field Audit (domain_erp_field_check) | 字段审计（domain_erp_field_check）
+### Field / Metadata Audit (domain_field_check) | 字段 / 元数据审计（domain_field_check）
 
-消费来自 field_package_truth_audit 规则包（rulepack）的 result.json。
+消费来自字段元数据真相审计规则包（rulepack）的 result.json（归 `ai-field-package-governor` 所有；本 Skill 不重新定义字段模型）。
 
-产出：字段模式违规、FieldPackage 缺口、前端重复字段定义。
+产出：字段模式违规、字段包缺口、前端重复字段定义。
 
 ### SQL Audit (domain_sql_validate) | SQL 审计（domain_sql_validate）
 
@@ -138,29 +138,31 @@ evidence/{target_project}/
 
 ## Governance Orchestrator Usage | 治理编排器用法
 
-```python
-from atoms.application.governance_orchestrator_executor import GovernanceOrchestratorExecutor
-from runtime.governance import RiskActionMatrixService
+> 下文的编排器与风险矩阵名称仅为示意性外部应用模块，并非本方法论仓库自带的包。宿主项目提供自己的编排器与风险矩阵实现。
 
-gov = RiskActionMatrixService()
-orch = GovernanceOrchestratorExecutor()
+```python
+from <host_package>.orchestrator import OrchestratorExecutor
+from <host_package>.governance import RiskMatrixService
+
+gov = RiskMatrixService()
+orch = OrchestratorExecutor()
 
 result = orch.execute(
-    project_root="/path/to/ai-os",
-    gaps_path="/path/to/evidence/target_project/audit/gaps.json",
-    audit_types=["code", "erp_field"],
-    output_dir="/path/to/evidence/target_project/cross_project_audit",
+    project_root="/path/to/<target-project>",
+    gaps_path="/path/to/evidence/<target-project>/audit/gaps.json",
+    audit_types=["code", "field"],
+    output_dir="/path/to/evidence/<target-project>/cross_project_audit",
     tag="cross_project_audit_cycle",
     governance=gov,
 )
 
 # result = {
-#     "cycle_id": "gov_20260705_163740",
+#     "cycle_id": "<cycle-id>",
 #     "stages_completed": ["code_audit", "evidence_writeback", "knowledge_index", "report_generated"],
-#     "total_findings": 623,
+#     "total_findings": "<findings-count>",
 #     "evidence_path": "...",
 #     "report_path": "...",
-#     "index_entries": 34,
+#     "index_entries": "<entries-count>",
 # }
 ```
 
@@ -180,9 +182,9 @@ result = orch.execute(
 - 逐模块拆解，附风险等级
 - 受影响最严重的文件
 
-## 2. 字段封装审计
+## 2. 字段 / 元数据审计
 - 字段模式违规
-- FieldPackage 缺口
+- 字段包缺口（见 `ai-field-package-governor`）
 
 ## 3. 修复路线图
 - P0：立即修复（架构违规）
@@ -239,8 +241,8 @@ result = orch.execute(
 
 ## 译注
 
-- 「源版本」源文件未标注版本号；案例日期为 2026-07-05。
-- 审计类型标识符 `domain_code_audit`、`domain_erp_field_check`、`domain_sql_validate`、`domain_api_test`、`domain_config_diff`，以及 `app_governance_orchestrator`、`gaps.json`、`result.json`、`casepack.json`、`knowledge_index.json` 一律保持英文原样。
+- 「源版本」源文件未标注版本号。
+- 审计类型标识符 `domain_code_audit`、`domain_field_check`、`domain_sql_validate`、`domain_api_test`、`domain_config_diff`，以及 `gaps.json`、`result.json`、`review_queue.json`、`knowledge_index.json` 一律保持英文原样；编排器与风险矩阵名称以 `<host_package>` 占位模块表示。
 - `## Rule 1/2/3` 的分级标注 `(P0)`、`(P1)`、`(P0)` 原样保留。
-- `## Governance Orchestrator Usage` 的 Python 代码块（含标注为 `#` 的结果示例）整体原样复制，未作翻译；其中的 `/path/to/...` 为源文件自带的占位路径。
+- `## Governance Orchestrator Usage` 的 Python 代码块（含标注为 `#` 的结果示例）整体原样复制，未作翻译；其中的 `/path/to/<target-project>/...` 与 `<host_package>` 为源文件自带的占位符。
 - 源文件 `## Report Structure Template` 中的示例报告标题原本即为中文，译文保持其原有措辞。

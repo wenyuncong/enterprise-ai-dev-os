@@ -155,7 +155,7 @@ Classify every project at inception across four critical dimensions. This determ
 | **Web + MCP Server** | MCP Tools protocol alongside REST |
 | **All platforms** | Unified interface layer, transport adapters for each |
 
-**Rule**: Always design for web + 1 extra target. It costs 10% more upfront but saves 90% of rewrite cost later.
+**Rule**: When the product will reach another target soon, design the web layer with one extra target in mind. Designing a second target up front usually reduces later rewrite risk; any upfront/rewrite cost ratio must be measured per `ai-evidence-metrics`, not assumed.
 
 ---
 

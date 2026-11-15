@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-foundation-governor/SKILL.md
 > **源版本**：未标注（源文件 frontmatter 无版本字段；进化记录最新条目为 v1.2.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -55,7 +55,7 @@ description: "Govern stable project foundations including version control, permi
 | 业务参数 | 领域专用参数表 | 检查参数模板与校验 |
 | 报表 | 报表服务、事实表（fact tables） | 核实报表查询与数据新鲜度 |
 | 数据库模式（schema） | 迁移文件、schema 基线 | 检查正式脚本、租户 schema |
-| 运行时 profile | 编译后的 AccessProfile、运行时策略 | 核实 profile 快照 |
+| 运行时 profile | 编译后的运行时 profile、运行时策略 | 核实 profile 快照 |
 | 审计/证据 | 审计日志、发布证据文档 | 检查审计轨迹完整性 |
 
 **若一个任务无法分类，禁止写代码。先查文档、数据库与现有代码。**
@@ -161,14 +161,14 @@ description: "Govern stable project foundations including version control, permi
 
 ## Maturity | 成熟度
 
-**Stage**：Effective —— 提炼自企业级 ERP 治理，含 65KB 已验证模式与发布门禁流程。
+**Stage**：Effective —— 通用化自企业级系统治理模式与发布门禁流程。
 
 ## Evolution History | 进化记录
 
 - v1.0.0：提炼自真实企业基座治理证据并通用化
 - v1.1.0：通用化为普适的企业级基座模式
 - v1.2.0：加入失败即阻断（fail-closed）的跨环境迁移一致性门禁，覆盖清单、校验和、执行历史、迁移后检查与恢复证据
-- 来源：12 个月以上的企业级 ERP 基座治理实践
+- 来源：企业级系统基座治理实践
 
 ---
 
@@ -182,4 +182,4 @@ description: "Govern stable project foundations including version control, permi
    - 全文未引用任何脚本或命令，故无脚本存在性风险。
 3. **术语统一**：源文件小节标题自带中文「发布闸门」，按术语表（gate = 门禁，不译作「闸门」）统一为「发布门禁」，语义未变；`fail-closed` 按术语表统一为「失败即阻断（fail-closed）」并保留英文。
 4. **强制语气**：`## 3. Backend Truth Rule` 的强制表述未弱化 —— 「业务真相**必须**存在于后端服务」「**验收检查**：……**必须**产生完全一致的校验、持久化结果、回写行为与审计事实」「**禁止**把入口层当作真相源」均按原强度译出；迁移门禁的「**失败即阻断（fail-closed）**」「成功的部署作业**不能**替代这些检查」同样保持原强度。
-5. **术语保留自检**：本译文保留了 `atomic service`、`RBAC`、`SSO`、`AccessProfile`、`fail-closed`、`schema`、`seed`、`patch`、`templates`、`DB Gate`、`Core Flow Gate` 等英文标识符；源文件未出现 `atomic orchestration`、`aggregate interface`、`command gateway`、`Host`、`DeclarationAtom`、`ExecutorAtom`、`FieldPackage`、`BusinessProfile`、`L0`–`L5`、`Q0`–`Q3`、`P0`–`P3`，本译文不引入源文件没有的概念，这些标识符在术语表中仍保持英文写法。
+5. **术语保留自检**：本译文保留了 `atomic service`、`RBAC`、`SSO`、`fail-closed`、`schema`、`seed`、`patch`、`templates`、`DB Gate`、`Core Flow Gate` 等英文标识符；源文件未出现 `AccessProfile`、`atomic orchestration`、`aggregate interface`、`command gateway`、`Host`、`DeclarationAtom`、`ExecutorAtom`、`FieldPackage`、`BusinessProfile`、`L0`–`L5`、`Q0`–`Q3`、`P0`–`P3`，本译文不引入源文件没有的概念，这些标识符在术语表中仍保持英文写法。

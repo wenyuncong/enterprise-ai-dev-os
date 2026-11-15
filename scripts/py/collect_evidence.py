@@ -28,6 +28,7 @@ from pathlib import Path
 CHECKS = [
     {"key": "audit_methodology", "name": "方法论审计", "script": "scripts/py/audit_methodology.py", "args": []},
     {"key": "methodology_scenarios", "name": "方法论场景回归", "script": "scripts/py/test_methodology_scenarios.py", "args": []},
+    {"key": "skill_health", "name": "技能健康", "script": "scripts/py/audit_skill_health.py", "args": []},
     {"key": "open_source_boundary", "name": "开源边界", "script": "scripts/py/check_open_source_boundary.py", "args": []},
     {"key": "readiness_score", "name": "就绪评分", "script": "scripts/py/score_ai_development_readiness.py", "args": ["--json"]},
     {"key": "rule_lint", "name": "规则 Lint", "script": "scripts/py/rule_lint.py", "args": ["--json"]},

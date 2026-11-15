@@ -27,7 +27,9 @@ description: its operational implementation is versioned code.
 
 **Executable implementation (single source of truth):**
 `scripts/py/evidence_metrics.py` — Python standard library only, runs offline on
-a fresh clone. Tests: `scripts/py/test_evidence_metrics.py`.
+a fresh clone. Tests: `scripts/py/test_evidence_metrics.py`. The measurement
+discipline is language-neutral; the Python module is the reference implementation,
+not a language-specific rule.
 
 ## Trigger
 
@@ -96,9 +98,22 @@ n = em.required_sample_size(0.05)          # power-based sample size
 
 ## Anchored Real Figures (no fabricated numbers)
 
-- 37 of 655 blocked: point 0.0565, Wilson [0.0413, 0.0769], Jeffreys
-  [0.0407, 0.0762].
-- 127 of 148 end-to-end success: 0.8581 (21 timeout placeholders included).
-- 69 of 71 self-recovery: 0.9718.
+All proportions below are reproduced by `evidence_metrics.py --demo`; the grade
+records how the number was produced, and the adjudication states whether the
+data clock supports an effect claim. The two dimensions are independent: an E1
+proportion can still be Underpowered.
+
+- **37 of 655 blocked** — point 0.0565, Wilson [0.0413, 0.0769], Jeffreys
+  [0.0407, 0.0762]. Grade **E1**; adjudication **Measured** (33-day window,
+  655 events; meets the 28-day / 200-event clock).
+- **127 of 148 end-to-end success** — point 0.8581, Wilson [0.7928, 0.9053],
+  Jeffreys [0.7952, 0.9072]. Grade **E1** for the recorded proportion;
+  adjudication **Underpowered** (4-day window, 148 events; below the data
+  clock, descriptive only, not an effect claim). The 21 timeout placeholders are
+  counted in the denominator.
+- **69 of 71 self-recovery** — point 0.9718, Wilson [0.9030, 0.9922],
+  Jeffreys [0.9127, 0.9941]. Grade **E1** for the recorded proportion;
+  adjudication **Underpowered** (n=71 < 200 events; window not recorded,
+  descriptive only).
 - Sample size: margin 0.05 gives ceil 385 (paper: "about 384"); margin 0.03 gives
   ceil 1068 (paper: "about 1067").

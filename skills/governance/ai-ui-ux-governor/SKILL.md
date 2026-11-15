@@ -135,6 +135,8 @@ Usability includes runtime smoothness:
 
 ## Notification Severity Policy | 通知分级策略
 
+> **Single-truth owner**: this section is the authoritative severity → UI notification mapping in the methodology (per `rules/AGENTS.md` rule 6). Other skills must reference it, not keep a second mapping table.
+
 Every user-facing notification MUST match its severity level. Wrong severity destroys trust and causes data loss.
 
 | Level | Name | UX Pattern | Auto-Dismiss | Example |
@@ -155,7 +157,7 @@ Every user-facing notification MUST match its severity level. Wrong severity des
 
 ### Implementation Contract
 
-`	ypescript
+```typescript
 // Every notification system must expose these:
 interface NotificationAPI {
   modal(config: ModalConfig): Promise<boolean>;     // P0: returns user choice
@@ -163,7 +165,7 @@ interface NotificationAPI {
   toast(config: ToastConfig): void;                  // P2: auto-dismiss
   debug(message: string): void;                       // P3: console only
 }
-`
+```
 
 
 ---
@@ -189,10 +191,10 @@ interface NotificationAPI {
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Extracted from 19KB enterprise ERP UI/UX governance with layout taxonomy and density standards.
+**Stage**: Effective — Generalized from enterprise admin-system UI/UX governance with layout taxonomy and density standards.
 
 ## Evolution History | 进化记录
 
 - v1.0.0: Generalized from real enterprise UI/UX governance evidence (project-specific names removed)
-- Source: enterprise UI/UX governance across 50+ page types
+- Source: enterprise UI/UX governance practice across repeated page types
 

@@ -73,14 +73,23 @@ def validate(contract: dict[str, Any], changed_files: list[str], check_freshness
         issues.append(Issue("CONTRACT_GATE", "delivery.gate must be L0, L1, L2, or L3."))
     if not isinstance(product, dict) or not product.get("outcome") or not product.get("acceptance_steps") or not product.get("non_goals"):
         issues.append(Issue("CONTRACT_PRODUCT", "product outcome, acceptance_steps, and non_goals are required."))
-    if not isinstance(scope, dict) or not scope.get("write_allowlist") or not scope.get("out_of_scope"):
+    if not isinstance(scope, dict) or "write_allowlist" not in scope \
+            or "out_of_scope" not in scope or not scope.get("out_of_scope"):
         issues.append(Issue("CONTRACT_SCOPE", "write_allowlist and out_of_scope are required."))
         return issues
 
     allowlist = scope["write_allowlist"]
     forbidden = scope.get("forbidden_paths", [])
-    if not isinstance(allowlist, list) or not all(isinstance(item, str) and item.strip() for item in allowlist):
+
+    if allowlist is None:
+        issues.append(Issue("CONTRACT_SCOPE", "scope.write_allowlist must be a list of path patterns; got null."))
+        allowlist = []
+    elif not isinstance(allowlist, list):
+        issues.append(Issue("CONTRACT_SCOPE", f"scope.write_allowlist must be a list of path patterns, got {type(allowlist).__name__}."))
+        allowlist = []
+    elif not all(isinstance(item, str) and item.strip() for item in allowlist):
         issues.append(Issue("CONTRACT_ALLOWLIST", "scope.write_allowlist must contain non-empty path patterns."))
+
     if any(pattern.strip() in {"*", "**", "/**"} for pattern in allowlist if isinstance(pattern, str)):
         issues.append(Issue("CONTRACT_ALLOWLIST_BROAD", "write_allowlist must not contain an unrestricted repository-wide pattern."))
     if scope.get("destructive_classification") not in {"none", "review_required", "explicit_owner_confirmation"}:

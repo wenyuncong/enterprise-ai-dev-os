@@ -10,7 +10,7 @@ metadata:
 
 ## Rule
 
-External skills, scripts, and references are untrusted until their source, license, revision, compatibility, and structure are recorded and reviewed. Never overwrite an existing project asset by default, never activate a candidate directly from GitHub, and never treat a knowledge index as runtime business truth.
+External skills, scripts, and references are untrusted until their source, license, revision, compatibility, and structure are recorded and reviewed. Never overwrite an existing project asset by default, never activate a candidate directly from GitHub, and never treat a knowledge index as runtime business truth. The adoption workflow is language-neutral; the `py scripts/py/...` commands below are the shipped Python reference implementation.
 
 # ai-project-onboarding-and-skill-integration - Controlled Methodology Adoption
 

@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-library-first/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -26,7 +26,7 @@ description: "Enforce library-first development by checking mature packages, bui
 
 强制这条规则：**在写下第一行自研代码之前，先核查成熟开源库是否已经实现了它。** 本 Skill 阻断 AI 辅助开发中 Token 浪费与代码不稳定的第一大成因——重新发明 npm/pip/maven 中早已存在的组件。
 
-**它解决的问题**：AI 习惯性地从零手写日期选择器、表格组件、表单校验器、图表渲染器，甚至状态管理。这会浪费数千个 Token，产出有缺陷的代码，并留下可维护性极差的自研实现——而成熟可靠的库多年前就已解决同类问题。
+**它解决的问题**：AI 习惯性地从零手写日期选择器、表格组件、表单校验器、图表渲染器，甚至状态管理。这会消耗 Token 与精力，产出有缺陷的代码，并留下可维护性极差的自研实现——而成熟可靠的库多年前就已解决同类问题。
 
 ---
 
@@ -38,7 +38,7 @@ description: "Enforce library-first development by checking mature packages, bui
 │   NEVER WRITE FROM SCRATCH WHAT A LIBRARY ALREADY DOES   │
 │                                                          │
 │   Check → Choose → Install → Configure → Use             │
-│   (10 tokens)  vs  Rewrite from scratch (5000+ tokens)   │
+│   Reuse a library  vs  Rewrite from scratch               │
 │                                                          │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -123,21 +123,11 @@ IT    BETTER   CUSTOM    HARDER
 
 ---
 
-## Token Cost Analysis | Token 成本分析
+## Cost Trade-off | 成本权衡
 
-自研 vs 使用库：
+从零自研通常比采用受维护的库付出更多实现成本；受维护的库通常还带来稳定性、文档与维护责任归属。
 
-| 组件 | 自研实现 | 使用库 | Token 节省 |
-|---|---|---|---|
-| 带排序/筛选/分页的数据表格 | ~8000 tokens | ~200 tokens（import + 配置） | **97.5%** |
-| 日期选择器 | ~5000 tokens | ~150 tokens | **97%** |
-| 表单校验 | ~3000 tokens | ~100 tokens | **96.7%** |
-| 图表（柱/线/饼） | ~7000 tokens | ~250 tokens | **96.4%** |
-| 拖拽 | ~4000 tokens | ~150 tokens | **96.3%** |
-| 富文本编辑器 | ~15000 tokens | ~300 tokens | **98%** |
-| 认证系统 | ~10000 tokens | ~500 tokens | **95%** |
-
-**平均节省**：Token 减少约 96%，且库版本更稳定、还有文档。
+任何具体的 Token 节省百分比、Token 数量或成本数字，都必须通过 `ai-evidence-metrics` 度量模块产出，并附带分母、区间与证据等级。常见 UI 组件的粗略工程估算不是实测结果，不得作为效果结论引用。
 
 ---
 

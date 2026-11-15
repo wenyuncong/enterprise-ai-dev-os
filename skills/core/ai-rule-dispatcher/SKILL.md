@@ -57,11 +57,11 @@ Determine which project line the task belongs to:
 | Architecture/design | ai-architect-governor |
 | Project planning | ai-chief-planner |
 | Command execution | ai-command-executor |
-| Frontend development | {stack}-frontend-dev (e.g., vue) |
-| Backend development | {stack}-backend-dev (e.g., java-springboot) |
-| Database changes | mysql-best-practices (or equivalent) |
+| Frontend development | The matching tech-layer skill for the detected frontend stack (see the `tech` entries in `skills/SKILL_MANIFEST.json`) |
+| Backend development | The matching tech-layer skill for the detected backend stack (see the `tech` entries in `skills/SKILL_MANIFEST.json`) |
+| Database changes | The matching data-store skill for the detected database (see the `tech` entries in `skills/SKILL_MANIFEST.json`) |
 | Quality audit | ai-flow-closure-audit or ai-frontend-audit |
-| Research | ai-competitor-analyst or ai-market-researcher |
+| Research | ai-competitor-analyst or ai-reference-researcher |
 | Skill improvement | ai-skill-evolver |
 
 ### Step 3: Select First Documents | 选择首要文档
@@ -69,7 +69,7 @@ Determine which project line the task belongs to:
 Before execution, identify the authoritative documents:
 
 1. rules/AGENTS.md — Always first
-2. rules/project_rules.md — Project-specific rules (if exists)
+2. Project-specific rules file, if the target project defines one (for example, a project-level rules/project_rules.md or the project's own adapter rules)
 3. Relevant skill's SKILL.md
 4. Relevant docs/ category documents
 
@@ -87,7 +87,7 @@ Before writing any code, verify:
 
 ### Step 5: Produce Routing Result | 输出路由结果
 
-`markdown
+```markdown
 ## Task Routing Result
 
 **Task Line**: [mainline / governance / audit / research / release]
@@ -108,13 +108,13 @@ Before writing any code, verify:
 
 **Boundary Warnings**:
 - [warning-1]
-`
+```
 
 
 ## Mid-Task Re-Enforcement | 任务中强制重读
 
 ### Problem: Context Decay
-In long sessions (>100 messages), skills loaded at session start may no longer be in active context. The dispatcher must counteract this.
+In long sessions (>50 messages since the last governance re-read), skills loaded at session start may no longer be in active context. The dispatcher must counteract this.
 
 ### Re-Enforcement Triggers
 The dispatcher should instruct the AI to re-read governance skills at these points:
@@ -122,7 +122,7 @@ The dispatcher should instruct the AI to re-read governance skills at these poin
 | Trigger | Re-Read |
 |---|---|
 | Switching from backend to frontend work | ai-single-truth-enforcer, ai-library-first, ai-component-standardizer |
-| After 50+ messages in same domain | Relevant governance skills for that domain |
+| After >50 messages in the same domain | Relevant governance skills for that domain |
 | Before writing code to a new file | Domain governance skills |
 | Before marking any task "complete" | ai-runtime-verify, ai-single-truth-enforcer |
 | After a tool error or unexpected result | ai-tool-bootstrapper, relevant tech skill |
@@ -147,7 +147,7 @@ Re-reading: ai-single-truth-enforcer, ai-library-first
 
 ## Maturity | 成熟度
 
-**Stage**: effective — Battle-tested in real enterprise delivery across 2000+ task dispatches.
+**Stage**: effective — Generalized from real enterprise routing and dispatch practice.
 
 ## Evolution History | 进化记录
 

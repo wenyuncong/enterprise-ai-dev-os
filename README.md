@@ -202,7 +202,7 @@ The architecture documents describe what an adopted project may implement. They 
 
 - Methodology scenario regression: passing
 - AI-native governance audit: passing
-- Skill health audit: passing; 49 skills, average `100.0/100` structural health score
+- Skill health audit: passing; the official skill count is the `counts.official` value in `skills/SKILL_MANIFEST.json`, and the structural health score is produced at audit time by `scripts/py/audit_skill_health.py`
 - L2 delivery contract for the latest methodology upgrade: passing
 - Full methodology audit: passing with no failures or warnings
 - Token cost telemetry (2026-09-01 to 10-12; 1,028 sessions, 26,369 calls): 99.6% of tokens on the input/context side; prompt-cache hit 85.6% overall and 98.7%-99.3% in recent weeks; the median session size fell by about two orders of magnitude as the workflow matured. These are descriptive observations without a control group; see [Token Cost Model & Industry Benchmark](docs/公开材料/TOKEN_COST_BENCHMARK_V1.md)
@@ -312,7 +312,7 @@ iwr -UseBasicParsing https://raw.githubusercontent.com/wenyuncong/enterprise-ai-
 
 - 方法论场景回归：通过
 - AI 原生治理审计：通过
-- Skill 健康审计：通过，49 个 Skill，平均 `100.0/100`，这是结构健康度自检分
+- Skill 健康审计：通过；官方 Skill 数量以 `skills/SKILL_MANIFEST.json` 的 `counts.official` 为准，结构健康度分数由 `scripts/py/audit_skill_health.py` 在审计时生成
 - 最新方法论升级的 L2 交付契约：通过
 - 总方法论审计：通过，失败项和警告项均为 0
 - Token 成本实测（2026-09-01~10-12，1,028 会话、26,369 次调用）：99.6% 的 token 发生在输入/上下文侧；提示缓存命中全局 85.6%、近期 98.7%-99.3%；随工作流成熟，会话中位规模下降约两个数量级。以上为描述性观测、无对照组，详见 [Token 成本模型与行业对标](docs/公开材料/TOKEN_COST_BENCHMARK_V1.md)

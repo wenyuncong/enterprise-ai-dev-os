@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-ui-ux-governor/SKILL.md
 > **源版本**：未标注（源文件 `## Evolution History` 最新记录为 v1.0.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -143,6 +143,8 @@ description: "Govern enterprise UI/UX density, zero-fluff wording, action semant
 
 ## Notification Severity Policy | 通知分级策略
 
+> **单一真相责任方**：本节是方法论中权威的严重度 → UI 通知映射（依据 `rules/AGENTS.md` 第 6 条）。其他 Skill 必须引用本节，不得保留第二份映射表。
+
 每个面向用户的通知**必须**匹配其严重度级别。分级错误会摧毁信任并造成数据丢失。
 
 **分级速记**：`P0=Modal`、`P1=Banner`、`P2=Toast`、`P3=Console`。
@@ -200,19 +202,19 @@ interface NotificationAPI {
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — 提炼自 19KB 的企业级 ERP UI/UX 治理，含布局分类与密度标准。
+**Stage**: Effective —— 由企业级管理系统 UI/UX 治理通用化而来，含布局分类与密度标准。
 
 ## Evolution History | 进化记录
 
 - v1.0.0: 提炼自真实企业 UI/UX 治理证据并通用化
-- Source: 覆盖 50+ 页面类型的企业级 ERP UI/UX 治理
+- Source: 跨重复页面类型的企业级 UI/UX 治理实践
 
 ---
 
 ## 译注
 
 1. **源版本未标注**：源文件头部只有 `name` 与 `description` 两个 frontmatter 字段，无版本号或日期，故「源版本」记为「未标注」，并以 `## Evolution History` 最新记录 v1.0.0 作为参考。
-2. **代码围栏修复（1 处）**：`### Implementation Contract` 的代码块在源文件中围栏损坏——起始是单反引号加制表符再加 `ypescript`（本应写作 `typescript` 语言标注），结束为一枚孤立反引号。译文改为标准 ```typescript 围栏。这是排版修复，接口名、方法签名与注释一字未改。
-3. **通知分级速记**：为对齐 `AGENTS.md` 第 6 节第 6 条的固定写法，译文在 `## Notification Severity Policy` 开头补一行速记 `P0=Modal`、`P1=Banner`、`P2=Toast`、`P3=Console`；表格逐行照译，未改变语义。
+2. **代码围栏**：`### Implementation Contract` 的代码块在源文件中已为标准 ```typescript 围栏；译文照原样保留，接口名、方法签名与注释一字未改。
+3. **通知分级速记**：本节是通知分级的单一真相责任方。为对齐 `AGENTS.md` 第 6 节第 6 条的固定写法，译文在 `## Notification Severity Policy` 开头补一行速记 `P0=Modal`、`P1=Banner`、`P2=Toast`、`P3=Console`；表格逐行照译，未改变语义。
 4. **未做颜色字面量改写**：源文件不含颜色字面量，`## Theme Governance` 中的滚动条与主题颜色要求以「主题令牌」表述译出，无示例需要改写。
 5. 反模式表中的代码片段（`showToast(...)`、`ElMessage.error(...)`、`ElMessageBox.confirm(...)`、模态框与横幅文案）保持英文标识符与英文提示语原样。

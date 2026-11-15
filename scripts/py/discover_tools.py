@@ -12,6 +12,7 @@ Usage:
     py scripts/py/discover_tools.py . --by-purpose       # Group by inferred purpose
 """
 
+import argparse
 import json
 import os
 import sys
@@ -96,15 +97,21 @@ def summarize(scripts):
         "by_directory": dict(sorted(by_dir.items(), key=lambda x: -x[1])[:20])
     }
 
-def main():
-    target = sys.argv[1] if len(sys.argv) > 1 else "."
-    json_out = "--json" in sys.argv
-    by_purpose = "--by-purpose" in sys.argv
-    
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Discover scripts and tools in a project.")
+    parser.add_argument("target", nargs="?", default=".", help="Project directory to scan.")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--by-purpose", action="store_true")
+    args = parser.parse_args(argv)
+
+    target = args.target
+    json_out = args.json
+    by_purpose = args.by_purpose
+
     root = Path(target).resolve()
     if not root.exists():
         print(f"Error: {target} not found")
-        sys.exit(1)
+        return 1
     
     scripts = scan_directory(str(root))
     summary = summarize(scripts)
@@ -125,7 +132,7 @@ def main():
                     output["by_purpose"][s["purpose"]] = []
                 output["by_purpose"][s["purpose"]].append(s["path"])
         print(json.dumps(output, indent=2, ensure_ascii=False))
-        return
+        return 0
     
     print(f"Project: {root}")
     print(f"Scripts found: {summary['total']}")
@@ -142,7 +149,7 @@ def main():
                 print(f"    {p}")
             if len(paths) > 5:
                 print(f"    ... and {len(paths)-5} more")
-        return
+        return 0
     
     print("=== By Purpose ===")
     for purpose, count in sorted(summary["by_purpose"].items()):
@@ -156,6 +163,8 @@ def main():
     print(f"\n=== Top Directories ===")
     for directory, count in sorted(summary["by_directory"].items(), key=lambda x: -x[1])[:10]:
         print(f"  {directory:<40} {count:>4}")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

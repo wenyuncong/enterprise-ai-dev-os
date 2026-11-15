@@ -200,6 +200,50 @@ def load_manifest(source_root: Path) -> dict:
     return json.loads(read_text(p))
 
 
+def manifest_layer_counts(manifest: dict) -> dict[str, int]:
+    """按 manifest `officialSkills` 分层计数；无 manifest 时返回空 dict。"""
+    counts: dict[str, int] = {}
+    for item in manifest.get("officialSkills", []):
+        layer = item.get("layer", "")
+        counts[layer] = counts.get(layer, 0) + 1
+    return counts
+
+
+# 层 → 对应中文索引文件；无 manifest 时从索引一览表反推该层 Skill 名集合
+INDEX_BY_LAYER = {
+    "core": "40_Skill索引/10_core_18个Skill详解.md",
+    "governance": "40_Skill索引/20_governance_14个Skill详解.md",
+    "tech": "40_Skill索引/30_tech_20个Skill摘要.md",
+}
+BACKTICK_ID = re.compile(r"`([a-z0-9][a-z0-9\-]+)`")
+
+
+def index_skill_names(edition: Path, layer: str) -> set[str]:
+    """无 manifest 时，从对应中文索引的「一览表」表格首列反推该层 Skill 名集合。
+
+    只解析 `## 0. 一览表` 小节，避免把正文小节里其他反引号标识符（命令、对象名）误算为 Skill。
+    """
+    rel = INDEX_BY_LAYER.get(layer)
+    if not rel:
+        return set()
+    text = read_text(edition / rel)
+    head = re.search(r"(?ms)^##\s+0\..*?$", text)
+    if head:
+        rest = text[head.end():]
+        nxt = re.search(r"(?m)^##\s+", rest)
+        table = rest[:nxt.start()] if nxt else rest
+    else:
+        table = text
+    names: set[str] = set()
+    for line in table.splitlines():
+        if not line.startswith("|"):
+            continue
+        mm = BACKTICK_ID.search(line)
+        if mm:
+            names.add(mm.group(1))
+    return names
+
+
 def edition_files(edition: Path) -> list[Path]:
     if not edition.exists():
         return []
@@ -270,9 +314,10 @@ def check_skill_bodies(source: Path | None, edition: Path, manifest: dict, rep: 
         body_root = edition / "50_Skill正文中文版"
         for layer in ("core", "governance"):
             bodies = sorted((body_root / layer).glob("*.md")) if (body_root / layer).exists() else []
-            if len(bodies) < (16 if layer == "core" else 13):
+            expected = index_skill_names(edition, layer)
+            if len(bodies) < len(expected):
                 rep.add("FAIL", "SKILL_BODY_COUNT",
-                        f"50_Skill正文中文版/{layer} 只有 {len(bodies)} 篇（应为 {'16' if layer == 'core' else '13'} 篇）")
+                        f"50_Skill正文中文版/{layer} 只有 {len(bodies)} 篇（索引登记 {len(expected)} 篇）")
             for b in bodies:
                 if b.stem not in index_all:
                     rep.add("FAIL", "INDEX_SKILL_MISSING", f"Skill `{b.stem}` 未出现在中文索引中")
@@ -514,7 +559,7 @@ def check_links(source: Path | None, edition: Path, rep: Report) -> None:
         rep.add("PASS", "LINK_OK", f"{checked} 条相对链接全部可在中文版或英文源中解析")
 
 
-def check_site(edition: Path, rep: Report) -> None:
+def check_site(edition: Path, rep: Report, manifest: dict | None = None) -> None:
     """离线网站：payload 可解析、文档数与 Skill 页数达标、默认首页是白皮书。"""
     p = edition / "site" / "index.html"
     if not p.exists():
@@ -535,8 +580,27 @@ def check_site(edition: Path, rep: Report) -> None:
     skills = [d for d in docs if d.get("group") == "skill"]
     if counts.get("docs") != len(docs) or len(docs) < 90:
         rep.add("FAIL", "SITE_COUNT", f"站点文档数与预期不符：payload={counts.get('docs')}，实际 {len(docs)}")
-    if len(skills) < 62:
-        rep.add("FAIL", "SITE_SKILLS", f"站点 Skill 相关页 {len(skills)} 篇，少于 62 篇（29 正文 + 20 tech 摘要 + 13 references）")
+
+    # Skill 相关页预期 = core/governance 正文 + tech 摘要/要点 + references；
+    # 优先从 manifest 分层计数派生，无 manifest 时退回中文索引与磁盘 references 反推，避免硬编码腐烂。
+    layer_counts = manifest_layer_counts(manifest or {})
+    body_root = edition / "50_Skill正文中文版"
+    ref_count = 0
+    for layer in ("core", "governance"):
+        ref_dir = body_root / layer / "references"
+        if ref_dir.exists():
+            ref_count += len(list(ref_dir.glob("*.md")))
+    if layer_counts:
+        body_expected = layer_counts.get("core", 0) + layer_counts.get("governance", 0)
+        tech_expected = layer_counts.get("tech", 0)
+    else:
+        body_expected = len(index_skill_names(edition, "core")) + len(index_skill_names(edition, "governance"))
+        tech_expected = len(index_skill_names(edition, "tech"))
+    expected_skill_pages = body_expected + tech_expected + ref_count
+    if len(skills) < expected_skill_pages:
+        rep.add("FAIL", "SITE_SKILLS",
+                f"站点 Skill 相关页 {len(skills)} 篇，少于动态预期 {expected_skill_pages} 篇"
+                f"（正文 {body_expected} + tech {tech_expected} + references {ref_count}）")
     if not any("核心方法论白皮书" in d.get("id", "") for d in docs):
         rep.add("FAIL", "SITE_HOME", "站点缺少白皮书页面")
     if not any(d.get("id") == "__overview__" for d in []) and not payload.get("overview", {}).get("rows"):
@@ -571,7 +635,7 @@ def main() -> int:
     check_leaks(edition, rep)
     check_links(source, edition, rep)
     check_source_headers(source, edition, rep)
-    check_site(edition, rep)
+    check_site(edition, rep, manifest)
     check_source_integrity(source, edition, rep, baseline)
 
     fails = rep.count("FAIL")
@@ -607,7 +671,7 @@ def main() -> int:
             "| 检查项 | 方法 | 判定 |",
             "|---|---|---|",
             "| 覆盖度 | 逐条比对源文件与中文版文件的映射表，缺文件/过薄即 FAIL | " + ("通过" if fails == 0 else "见下表") + " |",
-            "| 标识符完整性 | 52 个 Skill 名必须出现在中文索引；core/governance 正文必须保留自身英文名 | 通过 |",
+            "| 标识符完整性 | manifest `officialSkills` 登记的 Skill 名必须出现在中文索引；core/governance 正文必须保留自身英文名 | 通过 |",
             "| 英文断言保留 | 以英文源为准：源中含 `audit_methodology.py` 的 FAIL 级英文短语时，译文必须保留英文原样 | " + ("通过" if fails == 0 else "见下表") + " |",
             "| 禁译项泄露 | 全量扫描盘符路径与十六进制颜色字面量，必须为 0 | " + ("通过" if not any(c == "LEAK_DRIVE_PATH" or c == "LEAK_HEX_COLOR" for _, c, _ in rep.items if _ == "FAIL") else "见下表") + " |",
             "| 中文充分性 | 按源文件规模自适应阈值（短源 60 字，长源 200 字）+ 中文/英文比例 | " + ("通过" if warns == 0 else "见下表") + " |",
@@ -639,7 +703,7 @@ def main() -> int:
             "## 4. 已知限制",
             "",
             "1. 断言检查是「关键词级」而非「语义级」：它保证英文门槛短语未丢失，但最终语义正确性由逐节结构比对与人工抽检确认。",
-            "2. tech 层 20 个 Skill 只做中文摘要，正文保持英文，故不在「Skill 正文」覆盖统计内。",
+            "2. tech 层 Skill 只做中文摘要，正文保持英文，故不在「Skill 正文」覆盖统计内。",
             "3. 英文源的语言政策是「机器认英文、人读中文」：本中文版即使全部保留英文门槛词，也**不得**直接覆盖 `skills/`、`rules/` 下的英文正式源。",
             "4. `audit_skill_health.py` 的中文反模式正则会误判合规的中文禁令（例如「前端不得计算金额」）；本中文版置于 `skills/` 之外，不受该扫描影响，但若被复制进 `skills/`，结构健康分会被扣。",
             "",

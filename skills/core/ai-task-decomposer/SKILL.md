@@ -98,7 +98,7 @@ Use blocker-first ordering:
 
 ## Required Output Structure | 必需输出结构
 
-`markdown
+```markdown
 ## Task Decomposition: [Task Name]
 
 ### 1. Scope & Verified Inputs
@@ -134,7 +134,7 @@ Use blocker-first ordering:
 
 ### 6. Output Form
 [Internal / External / Handoff]
-`
+```
 
 ## Guardrails | 防护规则
 
@@ -146,9 +146,9 @@ Use blocker-first ordering:
 
 ## Maturity | 成熟度
 
-**Stage**: effective — Battle-tested in real enterprise delivery across 100+ decompositions.
+**Stage**: effective — Generalized from real enterprise decomposition practice.
 
 ## Evolution History | 进化记录
 
 - v1.0.0: Generalized from real decomposition evidence, universalized for portable use
-- Source: PDCA-driven decomposition in real enterprise deliveryr
+- Source: PDCA-driven decomposition in real enterprise delivery

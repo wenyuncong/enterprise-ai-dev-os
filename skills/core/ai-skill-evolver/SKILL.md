@@ -105,6 +105,8 @@ Convert evolution result into:
 
 ## Maturity Rating System | 成熟度评级
 
+> **Coordinate**: this column rates the **skill asset lifecycle** — the adoption and use state of a methodology skill itself. It is a different coordinate from business/capability runtime maturity (`ai-atomic-architect` chain) and governance effectiveness scores (`ai-skill-governor`); stages here must not be converted into, compared with, or mapped onto those other scales.
+
 | Stage | Meaning |
 |---|---|
 | declared | SKILL.md exists but never used |
@@ -129,7 +131,7 @@ Convert evolution result into:
 ### Auto-Trigger
 ai-skill-evolver should automatically invoke ai-skill-governor when it detects:
 - 2+ skills with overlapping Purpose lines
-- A skill not updated in > 3 months
+- A skill whose frontmatter date is older than STALE_DAYS = 180 days (see `scripts/py/audit_skill_health.py`)
 - A skill that was loaded 0 times in the last 50 tasks
 
 ### Executable Writeback Driver | 可执行回流驱动

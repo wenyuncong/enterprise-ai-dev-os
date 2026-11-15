@@ -24,11 +24,16 @@ import os, re, sys, json, argparse
 _HERE = os.path.dirname(os.path.abspath(__file__))
 METHODOLOGY_SKILLS_ROOT = os.path.normpath(os.path.join(_HERE, "..", "..", "skills"))
 
-DEFAULT_ROOTS = [
-    r"C:\Users\Administrator\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills",
-    r"C:\Users\Administrator\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills",
-    METHODOLOGY_SKILLS_ROOT,
-]
+def derive_workspace_roots(localappdata=None):
+    """User Doubao workspace roots derived from LOCALAPPDATA; [] when unset."""
+    local = localappdata if localappdata is not None else os.environ.get("LOCALAPPDATA", "")
+    if not local:
+        return []
+    base = os.path.join(local, "Doubao", "User Data", "Default", ".doubao", "agent_mode", "workspace")
+    return [os.path.join(base, ".skills"), os.path.join(base, ".user_skills")]
+
+
+DEFAULT_ROOTS = derive_workspace_roots() + [METHODOLOGY_SKILLS_ROOT]
 DECLARED_BY = "enterprise-ai-dev-os"
 MARK_RE = re.compile(r"(?m)^[ \t]+declared-by:\s*" + re.escape(DECLARED_BY) + r"\s*$")
 

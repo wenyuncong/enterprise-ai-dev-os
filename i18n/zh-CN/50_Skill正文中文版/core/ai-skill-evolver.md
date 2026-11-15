@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-skill-evolver/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -114,6 +114,8 @@ description: "Improve the skill system from concrete evidence by updating existi
 
 ## Maturity Rating System | 成熟度评级
 
+> **坐标（Coordinate）**：本列评价的是 **Skill 资产生命周期**——方法论 Skill 自身的采用与使用状态。它与业务/能力运行时成熟度（`ai-atomic-architect` 链）、治理有效性评分（`ai-skill-governor`）是不同坐标；此处的阶段不得换算、比较或映射到其他两套量表。
+
 | Stage | 含义 |
 |---|---|
 | declared | SKILL.md 存在，但从未被使用过 |
@@ -140,7 +142,7 @@ description: "Improve the skill system from concrete evidence by updating existi
 
 ai-skill-evolver 在检测到以下情况时，应当自动调用 ai-skill-governor：
 - 2 个以上 Skill 的 Purpose 行内容重叠
-- 某个 Skill 超过 3 个月未更新
+- 某个 Skill 的 frontmatter 日期早于 STALE_DAYS = 180 天（见 `scripts/py/audit_skill_health.py`）
 - 某个 Skill 在最近 50 个任务中被加载 0 次
 
 ### Executable Writeback Driver | 可执行回流驱动
@@ -184,4 +186,4 @@ py scripts/py/reconcile_writeback.py mark-resolved --practice-root <practice-pro
 
 - 源文件 frontmatter 未标注版本号；`skills/SKILL_MANIFEST.json` 中该 Skill 的 `maturity` 为 `verified`，正文 `## Maturity` 自述 Stage 为 `effective`（小写），两者口径不同，本译文如实保留原文。
 - 源文件 `## Maturity Rating System` 使用 `declared` / `callable` / `effective` / `in-closure` / `evolving` 五级，与 `skills/SKILL_MANIFEST.json` 的 `maturityLevels`（`raw` / `generalized` / `callable` / `verified` / `deprecated`）不一致；按术语口径，成熟度等级名一律保留英文原样，不做对齐改写。
-- 源文件 `Source` 行以 `validatedr` 结尾（第 148 行尾多余字符 `r`），属源文件笔误；本译文照抄英文原文，源文件未被改动。
+- 源文件 `Source` 行为「continuous Repair-To-Skill loop validated in real enterprise delivery」，当前源文无拼写笔误。

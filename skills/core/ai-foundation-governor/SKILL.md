@@ -48,7 +48,7 @@ Before modifying any foundation component, classify its authoritative source:
 | Business parameters | Domain-specific parameter tables | Check parameter templates, validation |
 | Reports | Report service, fact tables | Verify report queries, data freshness |
 | Database schema | Migration files, schema baselines | Check formal scripts, tenant schemas |
-| Runtime profiles | Compiled AccessProfile, runtime policy | Verify profile snapshots |
+| Runtime profiles | Compiled runtime profile, runtime policy | Verify profile snapshots |
 | Audit/evidence | Audit logs, release evidence docs | Check audit trail completeness |
 
 **If a task cannot be classified, do not write code. Inspect docs, database, and existing code first.**
@@ -157,7 +157,7 @@ Before merging any foundation change, verify:
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Extracted from enterprise ERP governance with 65KB of validated patterns and release gate procedures.
+**Stage**: Effective — Generalized from enterprise system governance patterns and release gate procedures.
 
 ## Evolution History | 进化记录
 
@@ -166,4 +166,4 @@ Before merging any foundation change, verify:
 - v1.2.0: Added a fail-closed cross-environment migration consistency gate,
   including manifest, checksum, execution history, post-migration checks, and
   recovery evidence.
-- Source: 12+ months of enterprise ERP foundation governance
+- Source: enterprise system foundation governance practice

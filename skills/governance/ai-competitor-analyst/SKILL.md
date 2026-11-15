@@ -149,7 +149,7 @@ Rating:
 
 ## Maturity | 成熟度
 
-**Stage**: Effective — Extracted from enterprise ERP competitive analysis workflows.
+**Stage**: Effective — Extracted from enterprise system competitive analysis workflows.
 
 ## Evolution History | 进化记录
 

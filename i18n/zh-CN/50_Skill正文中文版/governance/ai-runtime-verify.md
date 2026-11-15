@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-runtime-verify/SKILL.md
 > **源版本**：未标注（源文件无版本字段；`## Evolution History` 最新记录为 v1.1.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -19,6 +19,8 @@ description: "Verify runtime behavior with browser/API checks, console inspectio
 ## Rule | 规则
 
 运行时验证必须：1) 执行真实代码路径；2) 捕获输出/错误/日志；3) 对照预期行为校验；4) 检查副作用（DB、文件、API）；5) 记录证据。**禁止**在没有运行时证明的情况下声称可用。
+
+验证纪律与语言、工具无关；随附的 Node `verify.js` 仅为参考运行器（reference runner）。项目可以替换为等价的浏览器或 API 工具，只要能产出同样的新鲜证据（fresh evidence）。本说明不放宽任何既有要求：控制台错误、DOM 渲染、API 行为、加载状态移除、截图/日志以及业务回归证据仍然是强制项。
 
 ## Purpose | 目的
 

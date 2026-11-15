@@ -19,14 +19,14 @@ Enforce atomic system discipline: every atom is a pure declaration, every execut
 
 ## The Prime Directive
 
-`
+```text
 DECLARATION = CONTRACT ONLY (schema, meta, relations)
 EXECUTOR    = ALL BUSINESS LOGIC (testable, replaceable)
 GOVERNANCE  = MANDATORY PARAMETER ON EVERY EXECUTOR
 
-Never: write run() on a DeclarationAtom
-Always: separate executor file per atom
-`
+Never: write an entry method on a declaration atom
+Always: keep one executor per atom
+```
 
 ---
 
@@ -47,14 +47,16 @@ Always: separate executor file per atom
 
 ### What a DeclarationAtom MUST NOT contain
 
-- run() method with business logic
+- An executable entry method carrying business logic
 - Direct imports of services, stores, or external APIs
-- __post_init__ that constructs business objects
-- @dataclass decorator (use standard class inheritance)
+- A constructor/initializer that constructs business objects
+- A data-binding decorator that mixes business state into the declaration
 
 ### Standard Declaration Pattern
 
-`python
+> The `atoms.declarative_base` / `atoms.AtomMeta` names below are illustrative external application modules, not packages shipped in this methodology repository. Map them to the host project's own base class and meta types. The code shown is a Python reference implementation; the separation rule itself is language-neutral.
+
+```python
 from atoms.declarative_base import DeclarationAtom
 from atoms import AtomMeta
 
@@ -68,11 +70,11 @@ class MyAtom(DeclarationAtom):
     input_schema = {"field": "str"}
     output_schema = {"result": "dict", "evidence_id": "str"}
     provider = "domain"; category = "audit"
-`
+```
 
 ### Standard Executor Pattern
 
-`python
+```python
 from uuid import uuid4
 
 class MyExecutor:
@@ -84,7 +86,7 @@ class MyExecutor:
                         "error": "Governance denied"}
         # business logic here
         return {"result": {}, "evidence_id": f"ev_{uuid4().hex[:12]}"}
-`
+```
 
 ---
 
@@ -98,7 +100,7 @@ Every executor MUST:
 
 ### Governance Guard Template
 
-`python
+```python
 def execute(self, ..., governance=None):
     if governance:
         result = governance.classify(action="atomic_execute")
@@ -106,7 +108,7 @@ def execute(self, ..., governance=None):
             return {"evidence_id": f"ev_{uuid4().hex[:12]}",
                     "error": "Governance denied"}
     # ... normal execution
-`
+```
 
 ---
 
@@ -114,12 +116,12 @@ def execute(self, ..., governance=None):
 
 | Level | Name | Pattern | Example |
 |-------|------|---------|---------|
-| L0 | Base Atom | Pure function, zero external deps | comparator, drive_homeostasis |
-| L1 | Operator | External API/lib call | llm_chat, metacognitive_gate |
-| L2 | Composite | Orchestrates L0/L1 atoms | orch_sequential, duty_delegation |
-| L3 | Domain App | Full business scenario | domain_code_audit, debate_consensus |
-| L4 | Terminal | External-world side effects | file_write, draft_email |
-| L5 | Application | Composes L3+L4 into workflows | governance_orchestrator, release_pipeline |
+| L0 | Base Atom | Pure function, zero external deps | comparator, validator |
+| L1 | Operator | External API/lib call | external-API caller, library adapter |
+| L2 | Composite | Orchestrates L0/L1 atoms | sequence orchestrator, delegation atom |
+| L3 | Domain App | Full business scenario | domain audit, domain decision |
+| L4 | Terminal | External-world side effects | persistence write, outbound message |
+| L5 | Application | Composes L3+L4 into workflows | governance orchestrator, release pipeline |
 
 **Key rule**: Higher layers compose lower layers through executor delegation, never by copying logic.
 
@@ -129,25 +131,25 @@ def execute(self, ..., governance=None):
 
 ### AP1: Layered Decay
 
-**Symptom**: L0 atoms follow the pattern perfectly, but L2/L3 atoms have run() methods on declarations, skip governance, and use inconsistent patterns.
+**Symptom**: L0 atoms follow the pattern perfectly, but L2/L3 atoms carry business logic in their entry methods on declarations, skip governance, and use inconsistent patterns.
 
 **Cause**: Initial development focused on bottom layers; upper layers added later without governance review.
 
-**Detection**: Run app_governance_orchestrator with audit_types=["code"] — it will detect atoms with run() methods and missing governance.
+**Detection**: Run the host project's L5 governance orchestrator in code-audit mode — it detects atoms with entry methods on declarations and missing governance.
 
-**Fix**: Extract run() into separate executor, add governance=None parameter, add evidence_id to returns.
+**Fix**: Extract the entry method into a separate executor, add the governance parameter, and return an evidence id on every path.
 
 ### AP2: Monolithic Executor File
 
-**Symptom**: 18+ executor classes in a single 500+ line file.
+**Symptom**: many executor classes packed into one oversized executor file.
 
 **Fix**: One executor per atom file. Use AST-based bulk governance injection for existing monoliths before splitting.
 
 ### AP3: Governance Gap
 
-**Symptom**: Executors work correctly but cannot be integrated into L5 governance orchestration because they lack governance= parameter.
+**Symptom**: Executors work correctly but cannot be integrated into L5 governance orchestration because they lack the governance parameter.
 
-**Fix**: AST-based governance injection.
+**Fix**: Bulk governance injection via the language's own AST/tooling.
 
 ---
 
@@ -157,7 +159,7 @@ def execute(self, ..., governance=None):
 
 When a monolithic executor file has many classes without governance, use an AST transformation in the language's own tooling (shown here with generic Python-style AST pseudocode):
 
-`python
+```python
 import ast
 
 class GovernanceInjector(ast.NodeTransformer):
@@ -177,7 +179,7 @@ if governance is not None:
 
 new_tree = GovernanceInjector().visit(ast.parse(source))
 new_source = ast.unparse(new_tree)
-`
+```
 
 ---
 
@@ -185,29 +187,31 @@ new_source = ast.unparse(new_tree)
 
 Before declaring an atomic system "governed":
 
-- [ ] All DeclarationAtom classes are pure (no run(), no business imports)
-- [ ] Every executor has governance=None parameter
-- [ ] Every executor returns evidence_id
+- [ ] All declaration atoms are pure (no entry method on the declaration, no business imports)
+- [ ] Every executor has the governance parameter
+- [ ] Every executor returns an evidence id
 - [ ] All atoms match their declared level (L0-L5)
-- [ ] No @dataclass on DeclarationAtom subclasses
+- [ ] No data-binding decorator on declaration subclasses
 - [ ] No dead files in atom directories
 - [ ] Full test coverage including governance integration tests
-- [ ] L5 app_governance_orchestrator can consume all atoms
+- [ ] The L5 host orchestrator can consume all atoms
 
 ---
 
 ## Case Studies
 
-### Digital Life Governance Remediation (2026-07-05)
+> Evidence grade for both records below: **E2** (first-party historical records). The atom/executor/test counts are project-specific anecdotal figures, not 6B-measured effect results; they must not be cited as a success rate, quality guarantee, or maturity conclusion.
 
-**Before**: 21 atoms across drive/attention/selfmodel/metacognitive + debate/multi-agent. L0 clean, L2/L3 had run() on declarations, zero governance integration.
+### Internal Governance Remediation Case (E2)
 
-**After**: Extracted 3 executors from declarations, AST-injected governance into 18 executors, 15 new governance tests. 151 total tests, 0 failures.
+**Before**: 21 atoms across several L0-L3 domains. L0 clean, L2/L3 carried entry methods on declarations, zero governance integration.
 
-**Key metric**: 0 → 21 atoms with governance integration in one session.
+**After**: Extracted 3 executors from declarations, tooling-injected governance into 18 executors, 15 new governance tests; 151 total tests reported, 0 failures reported.
+
+**Key record**: governance integration was brought from 0 to the above atom count in one session. These counts are project-specific anecdotal figures under the E2 caveat above.
 
 ### Cross-Project Audit on a Large Enterprise System
 
-**Before**: hundreds of code audit findings plus field audit findings in a large enterprise system, with no governance pipeline.
+**Before**: a large number of code audit findings plus field audit findings in a large enterprise system, with no governance pipeline.
 
 **After**: an L5 governance orchestrator consumed L3 domain code and field checks, produced evidence + index + report. Read-only mode, with no modification to the target system.

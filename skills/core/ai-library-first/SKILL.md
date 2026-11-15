@@ -17,7 +17,7 @@ Before creating anything new: 1) Search existing libraries/components, 2) Check 
 
 Enforce the rule: **before writing a single line of custom code, check if a mature open-source library already does it.** This skill prevents the #1 cause of token waste and unstable code in AI-assisted development — reinventing components that already exist in npm/pip/maven.
 
-**Problem it solves**: AI routinely writes custom date pickers, table components, form validators, chart renderers, and even state management from scratch. This wastes thousands of tokens, produces buggy code, and creates unmaintainable custom implementations that a proven library solved years ago.
+**Problem it solves**: AI routinely writes custom date pickers, table components, form validators, chart renderers, and even state management from scratch. This wastes tokens and effort, produces buggy code, and creates unmaintainable custom implementations that a proven library solved years ago.
 
 ---
 
@@ -29,7 +29,7 @@ Enforce the rule: **before writing a single line of custom code, check if a matu
 │   NEVER WRITE FROM SCRATCH WHAT A LIBRARY ALREADY DOES   │
 │                                                          │
 │   Check → Choose → Install → Configure → Use             │
-│   (10 tokens)  vs  Rewrite from scratch (5000+ tokens)   │
+│   Reuse a library  vs  Rewrite from scratch               │
 │                                                          │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -114,21 +114,11 @@ The exact library follows the project's language and framework. For each need, u
 
 ---
 
-## Token Cost Analysis | Token成本分析
+## Cost Trade-off | 成本权衡
 
-Writing from scratch vs using a library:
+Writing from scratch usually costs more implementation effort than adopting a maintained library, and a maintained library typically brings stability, documentation, and maintenance ownership.
 
-| Component | Custom Implementation | Using Library | Token Savings |
-|---|---|---|---|
-| Data table with sort/filter/page | ~8000 tokens | ~200 tokens (import + config) | **97.5%** |
-| Date picker | ~5000 tokens | ~150 tokens | **97%** |
-| Form validation | ~3000 tokens | ~100 tokens | **96.7%** |
-| Chart (bar/line/pie) | ~7000 tokens | ~250 tokens | **96.4%** |
-| Drag and drop | ~4000 tokens | ~150 tokens | **96.3%** |
-| Rich text editor | ~15000 tokens | ~300 tokens | **98%** |
-| Auth system | ~10000 tokens | ~500 tokens | **95%** |
-
-**Average savings**: ~96% fewer tokens, and the library version is more stable and has documentation.
+Any concrete token-saving percentage, token count, or cost figure must be produced through the `ai-evidence-metrics` measurement module with a denominator, interval, and evidence grade. Rough engineering estimates for common UI components are not measured results and must not be cited as an effect conclusion.
 
 ---
 

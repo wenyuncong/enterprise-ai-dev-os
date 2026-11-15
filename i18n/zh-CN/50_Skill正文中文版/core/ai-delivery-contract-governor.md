@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-delivery-contract-governor/SKILL.md
 > **源版本**：未标注（源文件 frontmatter 只有 `name` 与 `description`；`## Evolution History` 最新条目为 v1.0.0）
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -18,7 +18,7 @@ description: "Create and enforce machine-readable delivery contracts that bound 
 
 ## Rule | 规则
 
-任何受治理的任务都不得因为某个智能体声称「已就绪」而推进。只有当其交付契约允许进入下一状态、且必需证据齐备时，任务才允许推进。契约是失败即阻断（fail-closed）的。
+任何受治理的任务都不得因为某个智能体声称「已就绪」而推进。只有当其交付契约允许进入下一状态、且必需证据齐备时，任务才允许推进。契约是失败即阻断（fail-closed）的。契约纪律是语言中立的；下方 `scripts/py/validate_delivery_contract.py` 校验器是随包交付的 Python 参考实现。
 
 ## 标题说明 | Title（源文件 H1）
 

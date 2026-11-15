@@ -14,7 +14,9 @@ metadata:
 
 Architecture discovery is read-only evidence. It must preserve source ownership,
 show confidence and limitations, and never substitute for runtime, database,
-authorization, business-flow, or release evidence.
+authorization, business-flow, or release evidence. The IR and delivery-plan
+discipline is language-neutral; the `py scripts/py/architecture_delivery.py`
+command below is the shipped Python reference implementation.
 
 ## When to Use
 
@@ -38,7 +40,9 @@ external skills, or project knowledge infrastructure are being introduced.
 
 ## Required outputs
 
-`py scripts/py/architecture_delivery.py --project-root <project> --output knowledge/architecture`
+```text
+py scripts/py/architecture_delivery.py --project-root <project> --output knowledge/architecture
+```
 
 - `architecture-ir.json`: language-neutral nodes and edges with source and confidence.
 - `delivery-plan.json`: all 13 steps marked `applicable`, `not_applicable`, or

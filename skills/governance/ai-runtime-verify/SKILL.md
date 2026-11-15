@@ -12,6 +12,8 @@ metadata:
 
 Runtime verification must: 1) Execute the actual code path, 2) Capture output/errors/logs, 3) Validate against expected behavior, 4) Check side effects (DB, files, API), 5) Record evidence. Never claim working without runtime proof.
 
+The verification discipline is language- and tool-neutral; the shipped Node `verify.js` is only the reference runner. A project may substitute an equivalent browser or API tool that produces the same fresh evidence. This note does not relax any existing requirement: console errors, DOM rendering, API behavior, loading-state removal, screenshots/logs, and business-regression evidence remain mandatory.
+
 # ai-runtime-verify — Browser Runtime Verification
 
 ## Purpose

@@ -9,7 +9,7 @@ metadata:
 
 ## Rule
 
-DECLARATION = CONTRACT ONLY (schema, meta, relations). EXECUTOR = ALL BUSINESS LOGIC (testable, replaceable). GOVERNANCE = MANDATORY PARAMETER ON EVERY EXECUTOR. Never write run() on a DeclarationAtom. Always separate executor file per atom.
+The declaration/executor/governance separation rule (declaration = contract only; executor = all business logic; governance = mandatory on every executor) is owned by `ai-atomic-governor` Rule 1; this skill applies that rule to service decomposition and interface design and does not keep a second copy of the directive.
 
 # ai-atomic-architect — AI-Native Atomic Service Architecture
 
@@ -185,8 +185,10 @@ An action is not executable merely because an adapter or Host renders it. Unsupp
 
 ### Capability Execution Maturity | 能力执行成熟度
 
-Use one shared maturity chain for Atoms, Skills, tools, AI tasks, plugins, and
-business capabilities:
+> **Coordinate**: this chain rates **business/capability runtime maturity** — how far a declared operation progresses from registration to business closure. It is a different coordinate from the methodology skill-asset lifecycle (`ai-skill-evolver` rating) and governance effectiveness scores (`ai-skill-governor`); do not convert one scale into another.
+
+Use one shared runtime maturity chain for atoms, tools, AI tasks, plugins, and
+business capabilities (runtime-facing skill/tool entries included as capabilities):
 
 ```text
 registered

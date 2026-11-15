@@ -2,7 +2,7 @@
 
 > **源文件**：skills/governance/ai-brownfield-analyzer/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -297,7 +297,7 @@ cat pom.xml               # 依赖（Java）
 
 ## Maturity | 成熟度
 
-**阶段**：新（New）—— 提炼自真实的老项目（brownfield）ERP 项目分析模式。
+**阶段**：新（New）—— 提炼自真实的老项目（brownfield）企业系统分析模式。
 
 ## Evolution History | 进化记录
 

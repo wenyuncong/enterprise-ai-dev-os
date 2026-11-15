@@ -128,7 +128,7 @@ Do not expose a command because a button exists. A command is executable only af
 The frontend has its own reuse architecture, but it never becomes a second business engine:
 
 ```text
-Backend runtime / FieldPackage / aggregate profile
+Backend runtime / FieldPackage (see `ai-field-package-governor`) / aggregate profile
   -> UI atom
   -> UI orchestration
   -> standard page template
@@ -249,7 +249,7 @@ Business symptom or requested result
   -> controller or transport adapter
   -> command gateway / aggregate interface
   -> orchestration / atomic service
-  -> domain fact, FieldPackage / BusinessProfile / permission
+  -> domain fact, FieldPackage (see `ai-field-package-governor`) / aggregate profile / permission
   -> mapper / database / migration history
   -> focused tests, runtime gate, release gate
 ```

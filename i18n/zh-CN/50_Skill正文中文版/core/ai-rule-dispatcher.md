@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-rule-dispatcher/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -64,11 +64,11 @@ description: "Route tasks to the correct methodology rules, skills, first checks
 | 架构/设计 | ai-architect-governor |
 | 项目规划 | ai-chief-planner |
 | 命令执行 | ai-command-executor |
-| 前端开发 | {stack}-frontend-dev（例如 vue） |
-| 后端开发 | {stack}-backend-dev（例如 java-springboot） |
-| 数据库变更 | mysql-best-practices（或等价 Skill） |
+| 前端开发 | 与探测到的前端技术栈匹配的 tech 层 Skill（见 `skills/SKILL_MANIFEST.json` 的 `tech` 条目） |
+| 后端开发 | 与探测到的后端技术栈匹配的 tech 层 Skill（见 `skills/SKILL_MANIFEST.json` 的 `tech` 条目） |
+| 数据库变更 | 与探测到的数据库匹配的数据存储 Skill（见 `skills/SKILL_MANIFEST.json` 的 `tech` 条目） |
 | 质量审计 | ai-flow-closure-audit 或 ai-frontend-audit |
-| 调研 | ai-competitor-analyst 或 ai-market-researcher |
+| 调研 | ai-competitor-analyst 或 ai-reference-researcher |
 | Skill 改进 | ai-skill-evolver |
 
 ### Step 3: Select First Documents | 选择首要文档
@@ -76,7 +76,7 @@ description: "Route tasks to the correct methodology rules, skills, first checks
 执行之前，先确定权威文档：
 
 1. rules/AGENTS.md —— 始终第一
-2. rules/project_rules.md —— 项目专属规则（如存在）
+2. 项目专属规则文件，若目标项目定义了该文件（例如项目级 `rules/project_rules.md`，或项目自有的适配器规则）
 3. 相关 Skill 的 SKILL.md
 4. 相关 docs/ 分类文档
 
@@ -133,7 +133,7 @@ description: "Route tasks to the correct methodology rules, skills, first checks
 
 ### Problem: Context Decay | 问题：上下文衰减
 
-在长会话（>100 条消息）中，会话启动时加载的 Skill 可能已不在活跃上下文中。派发器（dispatcher）必须对抗这一衰减。
+在长会话（距上次治理重读 >50 条消息）中，会话启动时加载的 Skill 可能已不在活跃上下文中。派发器（dispatcher）必须对抗这一衰减。
 
 ### Re-Enforcement Triggers | 强制重读触发点
 
@@ -142,7 +142,7 @@ description: "Route tasks to the correct methodology rules, skills, first checks
 | 触发点 | 重读对象 |
 |---|---|
 | 从后端工作切换到前端工作 | ai-single-truth-enforcer、ai-library-first、ai-component-standardizer |
-| 在同一领域累计 50+ 条消息后 | 该领域相关的治理 Skill |
+| 在同一领域累计 >50 条消息后 | 该领域相关的治理 Skill |
 | 向新文件写入代码之前 | 该领域的治理 Skill |
 | 把任何任务标记为“complete”之前 | ai-runtime-verify、ai-single-truth-enforcer |
 | 工具报错或出现意外结果之后 | ai-tool-bootstrapper、相关技术栈 Skill |
@@ -168,7 +168,7 @@ Re-reading: ai-single-truth-enforcer, ai-library-first
 
 ## Maturity | 成熟度
 
-**Stage**：effective —— 在真实企业交付中经 2000+ 次任务派发实战检验。
+**Stage**：effective —— 提炼自真实企业路由与派发实践。
 
 ## Evolution History | 进化记录
 
@@ -179,11 +179,11 @@ Re-reading: ai-single-truth-enforcer, ai-library-first
 
 ## 译注
 
-1. **代码围栏缺陷（内容未改）**：源文件 `## Task Routing Result` 模板使用单个反引号作围栏（`` `markdown `` 开头、`` ` `` 结尾），而非三个反引号。按“路由结果模板必须保留可套用形态”的要求，中文版把围栏改为标准三反引号以便正常渲染，**块内字段与占位符一字未改**（`## Task Routing Result` 及其全部字段名保持英文原样）。`⚠️ Context Decay Warning` 代码块在源文件中已使用三反引号，原样保留未动。
-2. **断链引用：`rules/project_rules.md` 不存在**。源文件 Step 3 要求读 `rules/project_rules.md`（项目专属规则，“如存在”）。仓库 `rules/` 目录下实际只有 `AGENTS.md`、`AGENTS.global.md`、`rules.json`，没有该文件；项目级规则目前落在 `AGENTS.md` 与 `rules/rules.json`。源文件自身已用 “if exists” 做了条件限定，因此不构成硬性断链，但实践者不应期待该文件存在。
-3. **断链引用：`ai-market-researcher` 不存在**。源文件 Step 2 把“调研”路由到 `ai-competitor-analyst` 或 `ai-market-researcher`。仓库中不存在该目录；该来源仅作为原始证据保留在私有本地归档，不计入正式发布。调研类任务当前可用的正式 Skill 是 `ai-competitor-analyst`。
-4. **占位命名不是真实 Skill 名**：Step 2 中的 `{stack}-frontend-dev`、`{stack}-backend-dev` 是模板占位符，仓库中并不存在同名 Skill。实际存在的是 `skills/tech/vue`、`skills/tech/react-frontend` 与 `skills/tech/java-springboot`、`skills/tech/node-backend`、`skills/tech/python-fastapi` 等；调用时必须使用 `skills/SKILL_MANIFEST.json` 中登记的正式名，不得直接使用 `{stack}-frontend-dev` 这类占位串。
-5. **源文件拼写错误**：`## Evolution History` 第二行源文为 “3+ months of daily dispatchesr”，末词 `dispatchesr` 是 `dispatches` 的拼写错误。中文版按语义译为“每日派发”，不复制拼写错误；此处记录原文形态以便对照。
+1. **代码围栏**：源文件 `## Task Routing Result` 模板现使用标准三反引号围栏（围栏语言标注 `markdown`），中文版与之保持一致；**块内字段与占位符一字未改**（`## Task Routing Result` 及其全部字段名保持英文原样）。`⚠️ Context Decay Warning` 代码块在源文件中已使用三反引号，原样保留未动。
+2. **条件性规则文件：`rules/project_rules.md` 不必然存在**。源文件 Step 3 第 2 项为「项目专属规则文件，若目标项目定义了该文件（例如项目级 `rules/project_rules.md`，或项目自有的适配器规则）」。仓库 `rules/` 目录下实际只有 `AGENTS.md`、`AGENTS.global.md`、`rules.json`，没有该文件；项目级规则目前落在 `AGENTS.md` 与 `rules/rules.json`。源文件已用条件表述限定，因此不构成硬性断链，但实践者不应期待该文件存在。
+3. **断链项已修正：`ai-market-researcher` 不再出现**。源文件 Step 2 现把「调研」路由到 `ai-competitor-analyst` 或 `ai-reference-researcher`；仓库中不存在 `ai-market-researcher` 目录，该来源仅作为原始证据保留在私有本地归档，不计入正式发布。
+4. **技术栈 Skill 以清单为准**：Step 2 不再使用 `{stack}-frontend-dev`、`{stack}-backend-dev` 这类模板占位符，改为按探测到的技术栈匹配 `skills/SKILL_MANIFEST.json` 中登记的 `tech` 条目；调用时必须使用清单登记的正式名（如 `vue`、`react-frontend`、`java-springboot`、`node-backend`、`python-fastapi`），不得使用占位串。
+5. **Evolution History 口径**：`## Evolution History` 第二行源文为「Source: multiple months of daily dispatches in real enterprise delivery」，中文版按语义译为“多个月的每日派发实践”；当前源文无拼写错误。
 6. **源版本**：源文件 frontmatter 只有 `name` 与 `description`，无版本号/日期标注，故记「未标注」。Step 1 表列了 5 条项目线（含 `release`），而 Purpose 第 1 问只列举 4 条（mainline、governance、audit、research），源文件两处不一致，中文版各自照实翻译、未做合并。
 7. **门禁代号范围**：源文件未出现 `L0`–`L3`、`Q0`–`Q3`、`P0`–`P3` 代号（仅出现 Skill 名与技术栈名），故译文无对应代号保留项，未补写未出现的代号。
 8. **存在未被引用的配套参考文件**：本 Skill 目录下有 `skills/core/ai-rule-dispatcher/references/routing-map.md`，但 SKILL.md 正文从未提到 `references`，读者从正文无法得知它存在。该参考文件实际承载了修正后的路由映射，与本正文的路由表存在差异，建议英文源在后续版本中补一条指向关系：

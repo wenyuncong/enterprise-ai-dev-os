@@ -46,28 +46,28 @@
 | 层级 | 数量 | 路径 |
 |---|---:|---|
 | Core Engine | 18 | `skills/core/` |
-| Governance | 13 | `skills/governance/` |
+| Governance | 14 | `skills/governance/` |
 | Tech Stack | 20 | `skills/tech/` |
-| Platform | 0 | `skills/platform/` 当前为空 |
-| **合计** | **51** | `skills/` |
+| Platform | 0 | `skills/platform/`（无正式 Skill，未列入 `counts.official`） |
+| **合计** | **52** | `skills/`（以 `skills/SKILL_MANIFEST.json` 的 `counts.official` 为准） |
 
 ### Core Engine
 
-| ai-architecture-knowledge-and-delivery | `skills/core/ai-architecture-knowledge-and-delivery/` |
-
 | Skill | 路径 |
 |---|---|
+| ai-5s-delivery-governor | `skills/core/ai-5s-delivery-governor/` |
 | ai-architect-governor | `skills/core/ai-architect-governor/` |
+| ai-architecture-knowledge-and-delivery | `skills/core/ai-architecture-knowledge-and-delivery/` |
 | ai-atomic-architect | `skills/core/ai-atomic-architect/` |
 | ai-chief-planner | `skills/core/ai-chief-planner/` |
 | ai-command-executor | `skills/core/ai-command-executor/` |
-| ai-5s-delivery-governor | `skills/core/ai-5s-delivery-governor/` |
 | ai-delivery-contract-governor | `skills/core/ai-delivery-contract-governor/` |
 | ai-foundation-governor | `skills/core/ai-foundation-governor/` |
 | ai-library-first | `skills/core/ai-library-first/` |
 | ai-multi-agent-orchestration | `skills/core/ai-multi-agent-orchestration/` |
-| ai-project-classifier | `skills/core/ai-project-classifier/` |
 | ai-product-directed-delivery | `skills/core/ai-product-directed-delivery/` |
+| ai-project-classifier | `skills/core/ai-project-classifier/` |
+| ai-project-onboarding-and-skill-integration | `skills/core/ai-project-onboarding-and-skill-integration/` |
 | ai-rule-dispatcher | `skills/core/ai-rule-dispatcher/` |
 | ai-skill-evolver | `skills/core/ai-skill-evolver/` |
 | ai-skill-governor | `skills/core/ai-skill-governor/` |
@@ -78,11 +78,13 @@
 
 | Skill | 路径 |
 |---|---|
+| ai-atomic-governance | `skills/governance/ai-atomic-governance/` |
 | ai-brownfield-analyzer | `skills/governance/ai-brownfield-analyzer/` |
 | ai-competitor-analyst | `skills/governance/ai-competitor-analyst/` |
 | ai-component-standardizer | `skills/governance/ai-component-standardizer/` |
 | ai-cross-project-audit | `skills/governance/ai-cross-project-audit/` |
 | ai-domain-boundary-mapper | `skills/governance/ai-domain-boundary-mapper/` |
+| ai-evidence-metrics | `skills/governance/ai-evidence-metrics/` |
 | ai-field-package-governor | `skills/governance/ai-field-package-governor/` |
 | ai-flow-closure-audit | `skills/governance/ai-flow-closure-audit/` |
 | ai-frontend-audit | `skills/governance/ai-frontend-audit/` |

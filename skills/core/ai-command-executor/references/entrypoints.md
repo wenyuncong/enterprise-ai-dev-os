@@ -3,59 +3,55 @@
 ## 1. Primary documents to read first
 
 - `{PROJECT_ROOT}/AGENTS.md`
-- `{PROJECT_ROOT}/.trae/rules/project_rules.md`
-- current task pack or execution record under `{PROJECT_ROOT}/docs/全项目总控/` or `{PROJECT_ROOT}/docs/业务流程全案/`
+- The project's own rules file, if it defines one (for example, adapter rules under `.trae/rules/`, `.cursor/rules/`, or a project-level rules/project_rules.md)
+- Current task pack or execution record under the project's own docs category folders
 
 ## 2. Approved entrypoint priority
 
-1. `{PROJECT_ROOT}/scripts/bat/project-command.bat` (the project's unified command entrypoint)
-2. direct batch scripts under `{PROJECT_ROOT}/scripts/bat`
-3. helper scripts under `{PROJECT_ROOT}/scripts/ps1`
-4. custom shell command only when the above do not cover the need
+Discover the project's approved command entrypoints from its tool registry and registered
+scripts before running an ad-hoc shell command:
+
+1. The project's unified command entrypoint (registered in the tool registry)
+2. Existing project scripts grouped by purpose (discovered via tool discovery)
+3. Helper scripts registered for the relevant tool/domain
+4. A custom shell command only when the above do not cover the need
+
+Do not assume a fixed batch/script name; resolve the entrypoint from the target project's
+registry or established conventions.
 
 ## 3. Scenario-to-entrypoint matrix
 
 | Scenario | First entrypoint | First checks | Evidence |
 | --- | --- | --- | --- |
-| Data-store connectivity | `scripts/bat/project-command.bat db test` | data-store host / account / process | command result |
-| Read-only data check | `scripts/bat/project-command.bat db exec <schema> "<inspect-command>;"` | schema / table / field existence | command output |
-| Data write execution | exact change script under `database/` plus matching data-store entrypoint | target schema, backup need, script path | script + execution output |
-| Backend compile | `scripts/bat/project-command.bat build compile [module]` | module path, build manifest, dependency state | compile output |
-| Backend package | `scripts/bat/build-package.bat` | module target, package path | package output |
-| Backend start | `scripts/bat/start-service.bat [service]` | port / process / config / delayed-restart rule | runtime log |
-| Frontend dev | `scripts/bat/frontend-dev.bat [app]` | app path, port, runtime state | dev output |
-| Frontend build | `scripts/bat/frontend-build.bat [app]` | app path, dependency state | build output |
-| Runtime diagnosis | existing script + matching log path | log file existence, first real error | log excerpt summary |
+| Data-store connectivity | The project's registered data-store check entrypoint | data-store host / account / process | command result |
+| Read-only data check | Registered data-store inspection entrypoint | schema / table / field existence | command output |
+| Data write execution | The exact change script under the project's database folder plus the matching data-store entrypoint | target schema, backup need, script path | script + execution output |
+| Backend compile/package | Registered backend build entrypoint | module target, package path, build manifest, dependency state | compile/package output |
+| Frontend dev/build | Registered frontend entrypoint | app path, port, runtime state, dependency state | dev/build output |
+| Runtime diagnosis | Existing script plus matching log path | log file existence, first real error | log excerpt summary |
 
 ## 4. Common direct scripts
 
-- `{PROJECT_ROOT}/scripts/bat/db-test.bat`
-- `{PROJECT_ROOT}/scripts/bat/db-exec.bat`
-- `{PROJECT_ROOT}/scripts/bat/build-compile.bat`
-- `{PROJECT_ROOT}/scripts/bat/build-package.bat`
-- `{PROJECT_ROOT}/scripts/bat/start-service.bat`
-- `{PROJECT_ROOT}/scripts/bat/frontend-dev.bat`
-- `{PROJECT_ROOT}/scripts/bat/frontend-build.bat`
+List the project's direct scripts from its tool registry and scripts tree; do not hard-code
+names. If no approved entrypoint exists for a scenario, record the gap rather than inventing
+a script.
 
 ## 5. Common helper scripts
 
-- `{PROJECT_ROOT}/scripts/ps1/db-functions.ps1`
-- `{PROJECT_ROOT}/scripts/ps1/build-functions.ps1`
-- `{PROJECT_ROOT}/scripts/ps1/frontend-functions.ps1`
+Registered per tool/domain in the project's tool registry; resolve by purpose, not by a fixed
+file name.
 
 ## 6. Common log locations
 
-- `{PROJECT_ROOT}/scripts/bat/logs`
-- `{PROJECT_ROOT}/scripts/bat/logs/error`
-- `{PROJECT_ROOT}/scripts/logs`
-- module-local build or runtime log directories when explicitly configured
+- The project's registered script/log directory
+- Module-local build or runtime log directories when explicitly configured
 
 ## 7. First-check matrix
 
 | Check type | Typical actions |
 | --- | --- |
 | Data | inspect tables/collections, describe structure, row count, schema confirmation |
-| Code | `Test-Path`, `rg`, config read, module path confirmation |
+| Code | file-path existence check, text search, config read, module path confirmation |
 | Runtime | port, process, PID, log file existence |
 | Task boundary | current task pack, delayed restart rule, hot-file conflict |
 
@@ -63,7 +59,7 @@
 
 | Category | Typical symptom | Required next step |
 | --- | --- | --- |
-| Environment issue | command not found, port occupied, missing runtime | fix path / port / process |
+| Environment issue | command not found, port occupied, missing runtime | fix path / port, process, missing runtime |
 | Script issue | approved script path wrong or parameter mismatch | correct script usage or script asset |
 | Dependency issue | package missing, toolchain not ready | restore dependency or environment |
 | Compile issue | compiler error, unresolved symbol | inspect first compile error and target files |
@@ -72,10 +68,10 @@
 
 ## 9. Git path reminder
 
-If `git` is not recognized in PowerShell, check:
+If `git` is not recognized in the current shell, check:
 
-- `where.exe git`
-- registered tool paths in `tools/tool-registry.json`
-- package-manager install records
+- `where.exe git` on Windows / `which git` on POSIX
+- Registered tool paths in `tools/tool-registry.json`
+- Package-manager install records
 
-Do not conclude “Git not installed” before checking path resolution and the local tool registry.
+Do not conclude "Git not installed" before checking path resolution and the local tool registry.

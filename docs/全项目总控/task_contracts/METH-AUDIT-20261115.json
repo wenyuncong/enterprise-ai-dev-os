@@ -1,0 +1,161 @@
+{
+  "contract_id": "dc_methodology_audit_20261115",
+  "schema_version": "1.0",
+  "status": "safeguarded",
+  "project_id": "enterprise-ai-development-os",
+  "delivery": {
+    "change_type": "governance",
+    "target_line": "main",
+    "target_version": "unversioned",
+    "affected_flow": "methodology rules, official skills, governance scripts, audit evidence, and skill evolution design",
+    "gate": "L2"
+  },
+  "product_contract": {
+    "outcome": "A complete semantic and executability audit identifies evidence-backed gaps, directly fixes deterministic issues, and delivers an approvable business SKILL and Host capability design without expanding into business application code.",
+    "acceptance_steps": [
+      "Rule-to-skill-to-script consistency, governance gate truth, methodology self-compliance, portability, and the business SKILL direction are all covered with repository-relative evidence.",
+      "Every claimed fix has before-state evidence and fresh after-state verification, and no skill file or directory is deleted, moved, or renamed.",
+      "The final report gives a clear recommendation, architecture, quantified triggers, gate placement, alternatives, risks, and execution steps for the business SKILL and Host direction.",
+      "Independent standards/truth and product/spec reviews pass before the scoped commit is pushed to origin main."
+    ],
+    "non_goals": [
+      "No changes to cloud ERP, GERP, or any business application repository.",
+      "No deletion, move, rename, or destructive simplification under skills/.",
+      "No unapproved governance gate redesign, new ADR, large-scale refactor, external publication, or deployment.",
+      "No inclusion of _scan.txt or unrelated work in the commit."
+    ]
+  },
+  "truth_owner": "rules/AGENTS.md for portable rules, skills/SKILL_MANIFEST.json and official SKILL.md files for skills, repository-owned scripts and workflows for executable gates, and task-owned audit evidence for conclusions.",
+  "scope": {
+    "write_allowlist": [
+      "rules/AGENTS.md",
+      "AGENTS.md",
+      "README.md",
+      "skills/**",
+      "scripts/py/**",
+      "scripts/js/**",
+      "i18n/zh-CN/**",
+      "docs/全项目总控/TASK_BACKLOG.md",
+      "docs/全项目总控/MASTER_INDEX.md",
+      "lite/**",
+      "docs/全项目总控/task_contracts/METH-AUDIT-20261115.json",
+      "docs/测试验收报告/2026-11_R1_方法论全面审计.md",
+      "docs/每日调研回写/2026-11-15_调研记录.md"
+    ],
+    "forbidden_paths": [
+      "_scan.txt",
+      "database/production/**",
+      "src/**",
+      "backend/**",
+      "frontend/**",
+      "../aios-agent/**"
+    ],
+    "out_of_scope": [
+      "Business application implementation and business-specific rules in the portable methodology.",
+      "External platform changes, release tags, deployment, and public release material.",
+      "Unrelated refactors and destructive cleanup of repository assets."
+    ],
+    "destructive_classification": "none",
+    "rollback_or_recovery": "Revert only task-owned additions and edits from the scoped commit; never restore scope by deleting or moving official skill assets."
+  },
+  "test_strategy": {
+    "mode": "alternative_evidence",
+    "public_seam": "repository-owned audit commands, focused unit/regression tests, Python compilation, and document readback",
+    "rationale": "This is primarily an audit with bounded deterministic corrections. Script behavior changes require focused red-green tests; copy or documentation-only corrections use authoritative readback and methodology regression as justified alternative evidence.",
+    "focused_test_command": "python scripts/py/test_methodology_scenarios.py --project-root ."
+  },
+  "evidence_plan": {
+    "last_relevant_change_at": "2026-11-15T01:04:38Z",
+    "final_proofs": [
+      {
+        "proof_id": "proof_methodology_audit_20261115",
+        "claim": "Portable methodology structure and references pass after all scoped changes.",
+        "command_or_check": "python scripts/py/audit_methodology.py --project-root .",
+        "must_run_after_final_change": true
+      },
+      {
+        "proof_id": "proof_skill_health_20261115",
+        "claim": "All official skills pass the health audit after all scoped changes.",
+        "command_or_check": "python scripts/py/audit_skill_health.py --project-root .",
+        "must_run_after_final_change": true
+      },
+      {
+        "proof_id": "proof_methodology_scenarios_20261115",
+        "claim": "Methodology scenario regressions pass after all scoped changes.",
+        "command_or_check": "python scripts/py/test_methodology_scenarios.py --project-root .",
+        "must_run_after_final_change": true
+      },
+      {
+        "proof_id": "proof_python_compile_20261115",
+        "claim": "Every changed Python script compiles and its focused tests pass after the final relevant change.",
+        "command_or_check": "python -m py_compile <changed-python-files> and each applicable focused test command",
+        "must_run_after_final_change": true
+      },
+      {
+        "proof_id": "proof_bilingual_sync_20261115",
+        "claim": "Every changed protected English source has a section-aligned Chinese translation, the hash baseline is current, and the offline site is rebuilt and verified.",
+        "command_or_check": "python scripts/py/methodology_mcp_server.py --selftest; python i18n/zh-CN/90_校验/verify_cn_edition.py --source-root . --edition-root i18n/zh-CN --write-report; python i18n/zh-CN/site/build_site.py --source-root .",
+        "must_run_after_final_change": true
+      },
+      {
+        "proof_id": "proof_scoped_diff_20261115",
+        "claim": "The scoped diff contains only allowed task files and excludes _scan.txt and unrelated work.",
+        "command_or_check": "git status --short; git diff --check; validate every changed path with validate_delivery_contract.py --changed-file",
+        "must_run_after_final_change": true
+      }
+    ],
+    "evidence_records": [
+      {
+        "proof_id": "proof_methodology_audit_20261115",
+        "status": "passed",
+        "finished_at": "2026-11-15T01:12:41Z",
+        "result": "Methodology audit PASS; failures=0 warnings=0; strict references scanned=1716 missing_asset=0."
+      },
+      {
+        "proof_id": "proof_skill_health_20261115",
+        "status": "passed",
+        "finished_at": "2026-11-15T01:12:41Z",
+        "result": "52 official skills; average=100.0; below60=none; FAIL=none."
+      },
+      {
+        "proof_id": "proof_methodology_scenarios_20261115",
+        "status": "passed",
+        "finished_at": "2026-11-15T01:12:41Z",
+        "result": "13 scenarios passed; live aggregation six gates pass; cached aggregation passed after collect --run."
+      },
+      {
+        "proof_id": "proof_python_compile_20261115",
+        "status": "passed",
+        "finished_at": "2026-11-15T01:12:41Z",
+        "result": "compileall passed; 11 direct-path Python suites total 112 tests OK; runtime assets 9 tests OK; Node CLI 5/5 and syntax checks passed."
+      },
+      {
+        "proof_id": "proof_bilingual_sync_20261115",
+        "status": "passed",
+        "finished_at": "2026-11-15T01:12:41Z",
+        "result": "MCP selftest 6/6 synced=139 stale=0; Chinese verification FAIL=0 WARN=0 PASS=5; site 127 documents; browser runtime 12/12 console errors=0 page issues=0."
+      },
+      {
+        "proof_id": "proof_scoped_diff_20261115",
+        "status": "passed",
+        "finished_at": "2026-11-15T01:12:41Z",
+        "result": "101/101 changed paths allowed; git diff --check passed; delete/rename=0; generated root AGENTS matches rules/AGENTS.md; _scan.txt absent."
+      }
+    ]
+  },
+  "reviews": {
+    "standards_truth": {
+      "status": "passed",
+      "evidence": "Independent read-only review passed; R1-R3 were corrected. Final controller checks pass methodology, rules, constitution, references, runtime assets, live/cached aggregation, MCP 6/6, Chinese verification 0/0, 101/101 scoped paths, and zero delete/rename."
+    },
+    "product_spec": {
+      "status": "passed",
+      "evidence": "Independent review confirmed all four audit dimensions, direct-fix before/after evidence, quantified mandatory skill obligations, Host boundaries, architecture and gate placement, non-goals, and recommendation/alternative/risk/execution coverage for every high-risk item."
+    }
+  },
+  "implementer": "methodology-audit-controller-and-four-domain-agents",
+  "verification_owner": "independent-methodology-audit-reviewer",
+  "owner_confirmation": "not_required",
+  "created_at": "2026-11-14T16:43:28Z",
+  "updated_at": "2026-11-15T01:12:41Z"
+}

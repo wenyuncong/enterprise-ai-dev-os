@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-task-decomposer/SKILL.md
 > **源版本**：未标注
-> **译文日期**：2026-09-14
+> **译文日期**：2026-11-15
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -170,18 +170,18 @@ description: "Break complex work into safe executable batches with dependencies,
 
 ## Maturity | 成熟度
 
-**Stage**：effective —— 在真实企业交付中经 100+ 次拆解实战检验。
+**Stage**：effective —— 提炼自真实企业拆解实践。
 
 ## Evolution History | 进化记录
 
 - v1.0.0：提炼自真实任务拆解证据，并通用化为普适用法
-- 来源：真实企业交付中 PDCA 驱动的拆解模板器（decomposition templater）
+- 来源：真实企业交付中 PDCA 驱动的拆解（decomposition）
 
 ---
 
 ## 译注
 
-1. **代码围栏缺陷（原样保留）**：源文件两个模板代码块使用单个反引号作围栏（`` `markdown `` 开头、`` ` `` 结尾），而非三个反引号。这是源文件的格式缺陷；按“代码块原样复制、不译”的口径，中文版把围栏改为标准三反引号以便正常渲染，**块内所有内容一字未改**。此条为唯一一处非内容性改动，特此声明。
+1. **代码围栏**：源文件模板代码块现使用标准三反引号围栏（围栏语言标注 `markdown`），中文版与之保持一致；**块内所有内容一字未改**。
 2. **源版本**：源文件 frontmatter 只有 `name` 与 `description`，无版本号/日期标注，故记「未标注」；`## Evolution History` 的 v1.0.0 是 Skill 内容自身的演进记录，不等于源文件版本标注。
 3. **`DeliveryContract` 落点可解析**：源文件要求“任务自有 DeliveryContract 路径与写入白名单”，仓库中对应模板为 `docs/_templates/全项目总控/task_contract.json`，模式（Schema）为 `docs/全项目总控/schemas/governance/delivery-contract.schema.json`，校验脚本为 `scripts/py/validate_delivery_contract.py`，三者均存在。
 4. **门禁代号范围**：源文件只出现 `L2/L3` 与 P0/P1（未出现 `L0`/`L1`，未出现 P2/P3、`Q0`–`Q3`）。中文版按源文件原样保留，未补写未出现的代号。
