@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "2.0.0",
+  "windowDays": 90,
+  "thresholds": {
+    "skill": 2,
+    "reinforce": 3,
+    "slaBusinessDays": 5
+  },
+  "signatures": {},
+  "events": []
+}

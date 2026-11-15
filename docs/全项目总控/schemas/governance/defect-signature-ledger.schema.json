@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enterprise-ai-dev-os.local/schemas/governance/defect-signature-ledger.schema.json",
+  "title": "DefectSignatureLedger",
+  "description": "Append-only defect-signature ledger. Counters and obligations are always recomputed from events by scripts/py/signature_ledger.py; never hand-edit counts, statuses or due dates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "windowDays", "thresholds", "signatures", "events"],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "windowDays": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 90,
+      "description": "Rolling window for the threshold denominator."
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "reinforce", "slaBusinessDays"],
+      "properties": {
+        "skill": {
+          "type": "integer",
+          "const": 2,
+          "description": "Attributed independent events that create a skill obligation."
+        },
+        "reinforce": {
+          "type": "integer",
+          "const": 3,
+          "description": "Active events that force reinforcement of a verified skill."
+        },
+        "slaBusinessDays": {
+          "type": "integer",
+          "const": 5,
+          "description": "Business days from first trigger to obligation_due_at."
+        }
+      }
+    },
+    "signatures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["signatureId", "parts", "firstSeenAt", "status"],
+        "properties": {
+          "signatureId": {
+            "type": "string",
+            "pattern": "^sig_[0-9a-f]{16}$"
+          },
+          "parts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule_id", "truth_owner", "atomic_boundary", "host_kind", "defect_class"],
+            "properties": {
+              "rule_id": {"type": "string"},
+              "truth_owner": {"type": "string"},
+              "atomic_boundary": {"type": "string"},
+              "host_kind": {"type": "string"},
+              "defect_class": {"type": "string"}
+            }
+          },
+          "firstSeenAt": {"type": "string", "format": "date-time"},
+          "lastSeenAt": {"type": "string", "format": "date-time"},
+          "status": {
+            "enum": ["observing", "obligation_due", "obligation_open", "closed"]
+          },
+          "obligation": {
+            "enum": ["skill_required", "reinforce_required", null]
+          },
+          "triggeredAt": {"type": ["string", "null"], "format": "date-time"},
+          "obligationDueAt": {"type": ["string", "null"], "format": "date-time"},
+          "skillRef": {"type": ["string", "null"]},
+          "skillMaturity": {"type": ["string", "null"]},
+          "closedAt": {"type": ["string", "null"], "format": "date-time"},
+          "closeAction": {"enum": ["create", "reinforce", null]},
+          "closeNote": {"type": ["string", "null"]},
+          "reopenedAt": {"type": ["string", "null"], "format": "date-time"}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Append-only. Existing entries are never rewritten or deleted.",
+      "items": {
+        "type": "object",
+        "required": ["eventId", "signatureId", "recordedAt", "eventKind", "contractId", "findingSeq", "attribution"],
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "pattern": "^evt_[0-9a-f]{16}$"
+          },
+          "signatureId": {
+            "type": "string",
+            "pattern": "^sig_[0-9a-f]{16}$"
+          },
+          "recordedAt": {"type": "string", "format": "date-time"},
+          "eventKind": {
+            "enum": ["finding", "same_mistake", "rework"]
+          },
+          "contractId": {"type": "string"},
+          "findingSeq": {"type": "integer", "minimum": 0},
+          "sourceRef": {"type": "string"},
+          "attribution": {
+            "enum": ["attributed", "unattributed"],
+            "description": "unattributed events are archived but excluded from every denominator."
+          },
+          "missingAttribution": {
+            "type": "array",
+            "items": {"enum": ["truth_owner", "atomic_boundary"]}
+          },
+          "supersedesEvent": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "closures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["signatureId", "action", "skillRef", "closedAt"],
+        "properties": {
+          "signatureId": {"type": "string"},
+          "action": {"enum": ["create", "reinforce"]},
+          "skillRef": {"type": "string"},
+          "closedAt": {"type": "string", "format": "date-time"},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  }
+}
