@@ -56,9 +56,13 @@ Before writing, record:
 2. change type, target line/version, affected flow, and L0-L3 gate;
 3. authoritative truth owner;
 4. exact write allowlist, forbidden paths, and destructive classification;
-5. focused public test seam or justified alternative evidence;
-6. final proof commands/checks that must run after the last relevant change;
-7. separate standards/truth and product/spec reviews.
+5. `workspace_mode=cow`, committed `base_commit`, task `upper_path`, implementer,
+   and the shared start/write/commit/push policy version;
+6. focused public test seam or justified alternative evidence;
+7. final proof commands/checks that must run after the last relevant change;
+8. separate standards/truth and product/spec reviews;
+9. hashed reintegration package, formal commit/remote readback, delivered-workspace
+   cleanup, and Recycle Bin readback evidence.
 
 For `review_required` or `explicit_owner_confirmation`, do not perform destructive work until the contract records the required decision.
 
@@ -71,7 +75,7 @@ For `review_required` or `explicit_owner_confirmation`, do not perform destructi
 | `approved` | Required owner/destructive decision is recorded | Approved task may write only within allowlist |
 | `implementing` | Scoped work is underway | Changed files remain within allowlist |
 | `safeguarded` | Final proofs are fresh and both reviews pass | Validator passes with `--check-freshness` |
-| `completed` | Project integration/release conditions are also satisfied | 5S closure plus safeguarded contract |
+| `completed` | Project integration/release conditions are also satisfied | 5S closure, safeguarded contract, remote readback, delivered-workspace cleanup and Recycle Bin readback |
 | `blocked` / `cancelled` | Work may not silently continue | Record blocker or cancellation reason in the task pack |
 
 For L2/L3, `verification_owner` must differ from `implementer` before `safeguarded` or `completed`. The independent verifier may use project-owned CI, another agent, or a reviewer, but must review actual evidence rather than the implementer's summary alone.
@@ -100,6 +104,7 @@ py scripts/py/validate_delivery_contract.py --contract <task-contract.json> --ch
 
 ## Guardrails
 
+- Do not allow development in the authoritative main checkout, unapproved full source copies, or task-upper pushes; formal integration is the only commit/push path.
 - Do not use broad allowlists such as `**` to hide unrelated work.
 - Do not put an out-of-scope file into the allowlist after implementation merely to make validation pass; reopen Scope/Specify and record the reason.
 - Do not claim final evidence from a run that predates the final relevant change.

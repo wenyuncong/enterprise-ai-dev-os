@@ -46,6 +46,23 @@ Do not place an unreviewed GitHub clone under an active skill root. Do not merge
 
 ## Workflow
 
+### 0. Install the CoW Boundary Before Feature Work
+
+Every adoption must establish one Ubuntu ext4 CoW root, a read-only committed
+base, and a project-owned `start-cow-task.ps1` (or approved equivalent) before
+feature development. The start/write/commit/push gates must share one workspace
+policy. Verify all of the following with real commands:
+
+- valid task creation/resume leaves initial upper empty and base read-only;
+- main-checkout writes, full source copy/clone/worktree, and task-upper push fail;
+- formal integration accepts only the hashed task package and pushes the sole trunk;
+- host-only work requires unexpired task/reason/allowlist/approver evidence;
+- finish preserves dirty/unmerged work and removes only remotely verified,
+  independently reviewed delivery workspaces, followed by Recycle Bin readback.
+
+Do not treat copying a script or writing an AGENTS rule as completion. Run positive
+and negative tests and record their evidence in the project-owned task pack.
+
 ### 1. Detect and Discover
 
 Run the existing project tool discovery first, then generate the technology profile and index:
@@ -120,6 +137,7 @@ The index supports discovery: it is not authorization, a database readback, a co
 
 Before declaring adoption ready:
 
+- [ ] Ubuntu CoW start/write/commit/push gates have passing positive and negative tests.
 - [ ] Project technology profile and existing-tool catalog were generated.
 - [ ] Copy plan contains no unreviewed overwrite.
 - [ ] External candidates have source lock, commit, license decision, and review state.

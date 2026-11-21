@@ -82,6 +82,37 @@ Never resolve an install conflict by using `-Force`, recursive deletion, or
 blind copying. Preserve project-owned rules, scripts, skills, and history until
 a reviewed file-level merge and rollback path exist.
 
+### 0.4b Mandatory Ubuntu CoW Workspace | 强制 Ubuntu CoW 工作区
+
+This rule applies to ERP, AIOS, methodology work, and every newly onboarded project.
+It is an executable delivery boundary, not a preference:
+
+1. Before the first write, create or resume a per-task OverlayFS workspace on Ubuntu
+   ext4 with `start-cow-task.ps1` (or the project's approved equivalent). All tasks
+   share one read-only committed base; each task owns only `upper/work/merged`.
+   Initial upper must be empty and WSL restart must resume the same upper.
+2. Do not develop in the authoritative main checkout. Full source copies, full
+   clones/worktrees for development, parallel writes to the main checkout, and a
+   second private source tree are forbidden. A clean integration clone is allowed
+   only for the formal reintegration/commit/push stage.
+3. The session/write gate and Git hooks must share one workspace policy and fail
+   closed. Record `workspace_mode`, `base_commit`, `upper_path`, exact allowlist,
+   and implementer. A task overlay must never push. Only formal integration may
+   consume the hashed change package, run project gates, commit, and push the
+   project's sole trunk.
+4. Windows installer, hardware, driver, or genuinely host-bound work requires an
+   unexpired approval record containing `task_id`, `reason`, `allowlist`,
+   `expires_at`, and `approved_by`. A CLI switch or agent statement is not approval.
+5. Completion requires fresh project verification, independent review where
+   required, reintegration, remote readback, final session close, removal of only
+   the delivered task workspace, and Recycle Bin empty/readback evidence. Dirty or
+   unmerged workspaces must be preserved. Deployment consumes only the formal
+   integrated commit and retains its separate authorization gate.
+
+A prose-only rule without executable start/write/commit/push enforcement does not
+satisfy this section. New projects must install and positively/negatively test
+this boundary during onboarding before feature development begins.
+
 ### 0.5 5S Delivery Takeover | 5S 交付接管
 
 For versioned delivery, shared capability, release, deployment, schema, permission, or supported-baseline Bug work:
