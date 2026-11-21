@@ -88,8 +88,9 @@ This rule applies to ERP, AIOS, methodology work, and every newly onboarded proj
 It is an executable delivery boundary, not a preference:
 
 1. Before the first write, create or resume a per-task OverlayFS workspace on Ubuntu
-   ext4 with `start-cow-task.ps1` (or the project's approved equivalent). All tasks
-   share one read-only committed base; each task owns only `upper/work/merged`.
+   ext4 through the project-owned CoW entry point discovered during onboarding; no
+   specific script name is presumed. All tasks share one read-only committed base;
+   each task owns only `upper/work/merged`.
    Initial upper must be empty and WSL restart must resume the same upper.
 2. Do not develop in the authoritative main checkout. Full source copies, full
    clones/worktrees for development, parallel writes to the main checkout, and a

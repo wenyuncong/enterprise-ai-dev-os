@@ -49,9 +49,9 @@ Do not place an unreviewed GitHub clone under an active skill root. Do not merge
 ### 0. Install the CoW Boundary Before Feature Work
 
 Every adoption must establish one Ubuntu ext4 CoW root, a read-only committed
-base, and a project-owned `start-cow-task.ps1` (or approved equivalent) before
-feature development. The start/write/commit/push gates must share one workspace
-policy. Verify all of the following with real commands:
+base, and a project-owned CoW entry point discovered and verified during onboarding;
+no specific script name is presumed. Establish this boundary before feature development.
+The start/write/commit/push gates must share one workspace policy. Verify all of the following with real commands:
 
 - valid task creation/resume leaves initial upper empty and base read-only;
 - main-checkout writes, full source copy/clone/worktree, and task-upper push fail;
