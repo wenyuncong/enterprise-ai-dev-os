@@ -280,6 +280,27 @@ SELECT TIMESTAMPDIFF(SECOND,
 FROM performance_schema.replication_applier_status_by_worker;
 ```
 
+## Published Migration Immutability and Forward Repair
+
+Once a migration has been published to any shared environment, its content and identity are immutable. Do not edit released SQL to repair a defect or satisfy a coverage gate; preserve its checksum and execution history and add a new forward migration instead.
+
+**Forward-repair contract**
+
+1. Register the forward migration in every required development, test, and production migration path.
+2. Record an explicit superseded/replacement relationship from the defective migration to its repair. Keep both entries where execution history requires them, place the repair immediately after the original and before dependent migrations, and validate file existence plus ordering.
+3. Before reading or altering a column, verify the actual database, physical table, and column state. For optional components, explicitly no-op or fail according to the deployment contract; never create unexpected databases or tables as a fallback.
+4. During version skew, prefer additive columns, compatibility views, or adapters. Do not use destructive rollback against data written by a newer version.
+5. Verify upgrade from the previous release and a second replay of the repair. The replay must converge with no duplicate change. Cover missing physical tables and absent optional components in hermetic tests.
+
+**Gate evidence**
+
+- The old migration hash remains unchanged.
+- Every manifest names the same repair and replacement relationship.
+- Fresh-schema installation, previous-release upgrade, and idempotent replay all pass.
+- Runtime read-back confirms the physical schema, rather than trusting migrator output alone.
+
+See `docs/_templates/部署运维手册/DATABASE_MIGRATION_GATE_TEMPLATE.md` for the broader deployment checklist.
+
 ## Security
 
 - Use strong passwords and secure connections (SSL/TLS)
@@ -363,3 +384,7 @@ slow_query_log = 1
 slow_query_log_file = /var/log/mysql/slow.log
 long_query_time = 2
 ```
+
+## Evolution History
+
+- v1.1.0: Added immutable published migrations, explicitly registered forward repairs, physical-object guards, version-skew compatibility, and replay evidence.

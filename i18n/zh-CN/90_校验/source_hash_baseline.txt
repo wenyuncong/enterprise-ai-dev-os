@@ -5,6 +5,7 @@
 # 补入两个新增 core 技能（onboarding、architecture-delivery）。
 # 重签 2026-11-08：论文公式代码化，新增 governance 技能 ai-evidence-metrics；更新 AGENTS/rules/manifest 等受保护源哈希。
 # 重签 2026-11-15：全面审计修复后，31 个受保护源已逐节同步译文；按现有 139 个条目重算，不增删条目。
+# 重签 2026-12-22：ERP 实践通用化回流；模式库与三个 core/governance 技能已逐节同步译文，tech 技能按既有英文正文策略仅重签源哈希；另同步远端既有的 CoW 规则及两个 core 技能译文。
 AGENTS.md|B2632C03A53DA9A6E71821D89CC409C4
 CLAUDE.md|47B790886010328B9403D1F790131A0C
 README.md|12C9F3EAF9DB60D56FDF0F76244C05F4
@@ -34,27 +35,27 @@ methodology/07_方法论移植指南.md|B5D7ABC0B9BE85DBFC32DA44FBA5808B
 methodology/08_项目文件夹结构标准.md|46EEAEBCBF475096459671A76755BB9E
 methodology/09_老项目改造方法论.md|489EEF4CB22483AA92A3BEBB2AFAFF7A
 methodology/10_发布治理与锁版体系.md|BC533D4AC77EA2FBD53A7BD0E20CCBE4
-methodology/11_通用架构与治理模式库.md|7655A7179ECEA2F1ECB8F744A3CBD994
+methodology/11_通用架构与治理模式库.md|1C174959AAEA80C489055F071E8EB251
 rules/AGENTS.global.md|751AC7B704F488B31178A4FE53706BE7
-rules/AGENTS.md|4BD7EF8F7A3AE6F6C7BF779A55121F73
+rules/AGENTS.md|416CAD7201FD2FA69EE17BB80C2E80FD
 rules/rules.json|1F477A3CE27A83EF24EFD19463161647
 skills/SKILL_MANIFEST.json|9048911E90D3F97036B9DD2ECA88B7F9
-skills/core/ai-5s-delivery-governor/SKILL.md|E2CB3AFE45163A73FB4F1630C5BFD3B6
+skills/core/ai-5s-delivery-governor/SKILL.md|20DA571813CE84DE64D204E7353857E0
 skills/core/ai-architect-governor/SKILL.md|456CC0ECF44AA4FA6654D81CDB6E5F85
 skills/core/ai-architect-governor/references/architecture-map.md|30D8DE0A653B749DB0BD7F6FB57FF8E5
 skills/core/ai-architecture-knowledge-and-delivery/SKILL.md|8AF1D3E87EB72DFD04285758E1F0A04C
 skills/core/ai-atomic-architect/SKILL.md|FA29FAB69E6A6744CD1D7913B0CC835D
 skills/core/ai-chief-planner/SKILL.md|CAF7B475785297034147DAD2EC6B0C38
-skills/core/ai-command-executor/SKILL.md|388CA755CD972FE3DCEED9C686CD22DA
+skills/core/ai-command-executor/SKILL.md|37853D641B0C29B3A90C86E53F31120A
 skills/core/ai-command-executor/references/entrypoints.md|8159CD7289C73F2BCC22BD46AF41BE66
-skills/core/ai-delivery-contract-governor/SKILL.md|6E67605644336F75AEC24D6FAC5DF738
+skills/core/ai-delivery-contract-governor/SKILL.md|3A59083CAF0131D5C3BB7B40F3916636
 skills/core/ai-foundation-governor/SKILL.md|0931C184875FF01DABAE45BFB558E086
 skills/core/ai-foundation-governor/references/stable-foundation-checklist.md|C9A1C815B72FE25156E8A67BF2A4764B
 skills/core/ai-library-first/SKILL.md|2262F52F8239FCD12BF5AB0F4FF51722
 skills/core/ai-multi-agent-orchestration/SKILL.md|80953A1CE90C7B2C06FE620174D43414
 skills/core/ai-product-directed-delivery/SKILL.md|E6BDDA04AEB21E3D84D2C4E3FB16AF34
 skills/core/ai-project-classifier/SKILL.md|A4EFE17B5D28AFF28FBAB8EC63F3C91F
-skills/core/ai-project-onboarding-and-skill-integration/SKILL.md|68D06253712BD4D1C7C878602AE33537
+skills/core/ai-project-onboarding-and-skill-integration/SKILL.md|4B2D051E539CB6C4C3B16F2FACF75F01
 skills/core/ai-rule-dispatcher/SKILL.md|F9F08D138650251F2C41AE146B0A9967
 skills/core/ai-rule-dispatcher/references/routing-map.md|8C04C79D175F75CD2EB1B05210FB79A4
 skills/core/ai-skill-evolver/SKILL.md|612766B9ACFBC27FBD87A890335F8547
@@ -78,7 +79,7 @@ skills/governance/ai-flow-closure-audit/SKILL.md|DC18C7DFC434AC1FCCCA1C2E2B0C865
 skills/governance/ai-flow-closure-audit/references/closure-checklist.md|FFC3E226184CDAE533F7922C7FC79C61
 skills/governance/ai-frontend-audit/SKILL.md|322E567DDF106B2B2CB2FD5173DBCFD1
 skills/governance/ai-reference-researcher/SKILL.md|7C364ED5794BA705A9BF20DDBFF5EAE9
-skills/governance/ai-runtime-verify/SKILL.md|0C11E597124CD8BF41A7C9A68B17F557
+skills/governance/ai-runtime-verify/SKILL.md|B843F2C21741405CD1837D9544CB5CAF
 skills/governance/ai-runtime-verify/references/verification-checklist.md|0D5BE1CFB44CAA9740375752590F591D
 skills/governance/ai-runtime-verify/scripts/verify.js|22BF4936C79CEA7A5D6C3261C813E12A
 skills/governance/ai-single-truth-enforcer/SKILL.md|C2D02D51692B95017BFDF191728F058A
@@ -104,7 +105,7 @@ skills/tech/java-performance-governance/SKILL.md|131E1E2962460366C525B46A8D33E23
 skills/tech/java-springboot/SKILL.md|8457117C71D900C049A88D978A8D9875
 skills/tech/javascript-typescript-jest/SKILL.md|4418377C22AB7FB3F3335E3519B5337C
 skills/tech/multi-stage-dockerfile/SKILL.md|8619CA3610532DF5787BA63C5EAAB6AA
-skills/tech/mysql-best-practices/SKILL.md|A456957F46C1800E106B4A96DAFEC835
+skills/tech/mysql-best-practices/SKILL.md|CA2FAA29017C9CAFCD481F45A93677AC
 skills/tech/node-backend/SKILL.md|7B6EC7373DB74D7E0A06793C08206688
 skills/tech/postgresql-best-practices/SKILL.md|13409CCF48E1F6DAB3676BF049ECD9BA
 skills/tech/python-fastapi/SKILL.md|CEE302C04ED7D0D0DEBBBB7D8AF4CBC5

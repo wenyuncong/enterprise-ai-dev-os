@@ -62,6 +62,18 @@ Rules:
 4. Isolated worktrees can protect concurrent implementation, but formal integration and release still occur through the approved delivery lines.
 5. A project with multiple required remotes must prove the approved commit reached each required remote before calling the delivery closed.
 
+## Shared-Workspace Snapshot Integration
+
+When parallel tasks share a working directory, path-limited staging is not enough: generators and commit helpers may still consume unrelated work-in-progress or a contended default index.
+
+1. Freeze the base commit, target ref, and exact task-owned content set before editing.
+2. Build a full candidate tree from that base plus only the current task's changes, using an independent index or isolated worktree. Commit messages and indexes must also be task-isolated.
+3. Generate every derived artifact and run every final check against the same full candidate tree. Evidence records the candidate commit and tree hash.
+4. Publish with compare-and-swap on the frozen base. If the target moved, discard the stale integration attempt, rebuild on the new base, and rerun affected checks.
+5. Read back the commit parent, tree, message, file scope, and remote target. Never stash, clean, reset, or overwrite another task's work-in-progress to make the workspace appear clean.
+
+A local commit is only a candidate. Delivery remains `paused` until the verified candidate reaches every required remote without including unrelated changes.
+
 ## Acceptance Gate Selection
 
 Choose the smallest gate that proves the actual risk:
@@ -146,3 +158,6 @@ Use `complete` only when Safeguard has passed and the project's required integra
 - v1.0.0: Generalized from real enterprise 5S delivery state-machine and release governance, with project-specific paths and remote names removed.
 - v1.1.0: Added evidence-backed `Q0-Q3` delivery qualification so technical
   execution and customer or release readiness cannot be conflated.
+- v1.2.0: Added snapshot-consistent integration for shared workspaces: full
+  candidate trees, isolated indexes, deterministic derived artifacts,
+  compare-and-swap publication, and preservation of unrelated work.

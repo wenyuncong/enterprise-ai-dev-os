@@ -2,7 +2,7 @@
 
 > **源文件**：skills/core/ai-delivery-contract-governor/SKILL.md
 > **源版本**：未标注（源文件 frontmatter 只有 `name` 与 `description`；`## Evolution History` 最新条目为 v1.0.0）
-> **译文日期**：2026-11-15
+> **译文日期**：2026-12-22
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -66,9 +66,11 @@ scope contract
 2. 变更类型、目标线/版本、受影响流程与 L0-L3 门禁；
 3. 权威真相责任人（truth_owner）；
 4. 精确写入白名单（write allowlist）、禁止路径与破坏性分类；
-5. 聚焦的公共可测试边界（public test seam），或有正当理由的替代证据；
-6. 必须在最后一次相关变更之后运行的最终证明命令/检查；
-7. 彼此分开的标准/真相审查与产品/规格审查。
+5. `workspace_mode=cow`、已提交的 `base_commit`、任务 `upper_path`、实施人，以及共享的 start/write/commit/push 策略版本；
+6. 聚焦的公共可测试边界（public test seam），或有正当理由的替代证据；
+7. 必须在最后一次相关变更之后运行的最终证明命令/检查；
+8. 彼此分开的标准/真相审查与产品/规格审查；
+9. 带哈希的回灌包、正式提交/远端回读、已交付工作区清理，以及回收站回读证据。
 
 对于 `review_required` 或 `explicit_owner_confirmation`，在契约记录所需决策之前，禁止执行破坏性工作。
 
@@ -81,7 +83,7 @@ scope contract
 | `approved` | 所需的负责人/破坏性决策已记录 | 已批准的任务只能在白名单内写入 |
 | `implementing` | 有范围限定的工作正在进行 | 改动文件保持在白名单内 |
 | `safeguarded` | 最终证明是新鲜的，且两项审查均通过 | 校验器带 `--check-freshness` 通过 |
-| `completed` | 项目集成/发布条件也已满足 | 5S 收口，加上已 safeguarded 的契约 |
+| `completed` | 项目集成/发布条件也已满足 | 5S 收口、已 safeguarded 的契约、远端回读、已交付工作区清理与回收站回读 |
 | `blocked` / `cancelled` | 工作不得静默继续 | 在任务包中记录阻断或取消原因 |
 
 对于 L2/L3，在进入 `safeguarded` 或 `completed` 之前，`verification_owner` 必须与 `implementer` 不同。独立验证者（independent verifier）可以使用项目自有 CI、另一个智能体或一名评审人，但必须审查实际证据，而不能只看实施人的总结。
@@ -110,6 +112,7 @@ py scripts/py/validate_delivery_contract.py --contract <task-contract.json> --ch
 
 ## Guardrails | 防护规则
 
+- 禁止在权威主检出中开发、使用未经批准的完整源码副本或从任务 upper 推送；正式集成是唯一提交/推送路径。
 - 禁止使用 `**` 这类宽泛白名单来隐藏无关工作。
 - 禁止在实现之后把范围外文件塞进白名单，只为让校验通过；必须重新打开 Scope/Specify 并记录原因。
 - 禁止用早于最后一次相关变更的运行结果来声称最终证据。

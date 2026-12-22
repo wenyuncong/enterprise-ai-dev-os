@@ -25,6 +25,11 @@ ONBOARDING_SCRIPT = Path("scripts/py/project_onboarding.py")
 ONBOARDING_TEST = Path("scripts/py/test_project_onboarding.py")
 ONBOARDING_RECORD_TEMPLATE = Path("docs/_templates/全项目总控/PROJECT_ONBOARDING_RECORD_TEMPLATE.md")
 ONBOARDING_CONTRACT_TEMPLATE = Path("docs/_templates/全项目总控/project_onboarding_contract.json")
+PATTERN_LIBRARY = Path("methodology/11_通用架构与治理模式库.md")
+FIVE_S_SKILL = Path("skills/core/ai-5s-delivery-governor/SKILL.md")
+COMMAND_SKILL = Path("skills/core/ai-command-executor/SKILL.md")
+RUNTIME_VERIFY_SKILL = Path("skills/governance/ai-runtime-verify/SKILL.md")
+MYSQL_SKILL = Path("skills/tech/mysql-best-practices/SKILL.md")
 
 
 def read_text(path: Path) -> str:
@@ -339,6 +344,24 @@ def main() -> int:
         root / TENANT_TEMPLATE,
         ["tenant lifecycle regression", "load profile", "authoritative facts", "audit", "rollback / residue", "cross-tenant access is denied"],
     )
+    writeback_pattern_requirements = {
+        PATTERN_LIBRARY: [
+            "Snapshot-Consistent Integration for Shared Workspaces",
+            "Postcondition-Checked Idempotent Replay",
+            "Structured Verdict Aggregation",
+            "Immutable Published Migrations and Forward Repair",
+            "Ownership- and Content-Aware Workspace Reclamation",
+        ],
+        FIVE_S_SKILL: ["Shared-Workspace Snapshot Integration", "full candidate tree", "compare-and-swap"],
+        COMMAND_SKILL: ["Never stash, clean, reset, or overwrite another task", "independent candidate"],
+        RUNTIME_VERIFY_SKILL: ["Structured Verdict Aggregation", "Postcondition-Checked Idempotent Replay", "ALREADY_OK"],
+        MYSQL_SKILL: ["Published Migration Immutability and Forward Repair", "superseded", "forward migration"],
+    }
+    missing_writeback_patterns = {
+        str(path): assert_contains(root / path, terms)
+        for path, terms in writeback_pattern_requirements.items()
+        if assert_contains(root / path, terms)
+    }
     missing_onboarding_assets = [
         str(path) for path in (
             ONBOARDING_SKILL,
@@ -415,6 +438,8 @@ def main() -> int:
         failures.append(f"migration gate template missing: {', '.join(missing_migration_template)}")
     if missing_tenant_template:
         failures.append(f"tenant regression template missing: {', '.join(missing_tenant_template)}")
+    if missing_writeback_patterns:
+        failures.append(f"practice-writeback patterns missing: {json.dumps(missing_writeback_patterns, ensure_ascii=False)}")
     if missing_onboarding_assets:
         failures.append(f"project onboarding assets missing: {', '.join(missing_onboarding_assets)}")
     if complete_exit != 0 or not complete_result.get("passed"):
@@ -460,6 +485,7 @@ def main() -> int:
             "delivery_contract_template": {"passed": not missing_contract_template, "missing": missing_contract_template},
             "migration_gate_template": {"passed": not missing_migration_template, "missing": missing_migration_template},
             "tenant_regression_template": {"passed": not missing_tenant_template, "missing": missing_tenant_template},
+            "practice_writeback_patterns": {"passed": not missing_writeback_patterns, "missing": missing_writeback_patterns},
             "project_onboarding_assets": {"passed": not missing_onboarding_assets, "missing": missing_onboarding_assets},
             "complete_fixture": {"passed": complete_result.get("passed"), "exitCode": complete_exit},
             "missing_safety_fixture_rejected": {

@@ -34,7 +34,7 @@
     {
       "name": "Skill 页可打开且含章节对齐信息",
       "ok": true,
-      "detail": "ai-5s-delivery-governor — 5S 交付治理 | `ai-5s-delivery-governor` — 5S 交付治理 已同步（源未变） 分组：Skill 正文（49 个） 源文件：skills/core/ai-5s-delivery-governor/SKILL.md 源版本：未标注（源文件 frontmatter 只有 `"
+      "detail": "ai-5s-delivery-governor — 5S 交付治理 | `ai-5s-delivery-governor` — 5S 交付治理 已同步（源未变） 分组：Skill 正文 源文件：skills/core/ai-5s-delivery-governor/SKILL.md 源版本：未标注（源文件 frontmatter 只有 `name` "
     },
     {
       "name": "tech Skill 页（中文摘要 + 英文原文）",
@@ -66,12 +66,12 @@
   "problems": [],
   "stats": {
     "docs": 127,
-    "tablesRendered": 376,
+    "tablesRendered": 373,
     "codeBlocksRendered": 269,
-    "zhRenderedRatio": 0.892,
+    "zhRenderedRatio": 0.893,
     "enDocsChecked": 118,
-    "enTablesRendered": 284,
-    "enRenderedRatio": 0.943,
+    "enTablesRendered": 279,
+    "enRenderedRatio": 0.946,
     "consoleErrors": 0,
     "problems": 0,
     "passed": 12,

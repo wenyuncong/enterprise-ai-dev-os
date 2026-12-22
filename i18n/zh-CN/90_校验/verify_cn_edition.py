@@ -713,7 +713,7 @@ def main() -> int:
             "- 译文规范与同步规则：`00_导读/03_翻译口径与同步规则.md`",
             "- 翻译过程中发现的**源仓库自身问题**：`90_校验/源仓库问题清单.md`",
         ]
-        out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         print(f"报告已写入：{out}")
     return 1 if fails else 0
 

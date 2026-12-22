@@ -92,6 +92,28 @@ node skills/governance/ai-runtime-verify/scripts/verify.js --url http://localhos
 
 ---
 
+## Structured Verdict Aggregation
+
+Runtime completion must be derived from machine-readable results, not from a console `PASS`, a single HTTP 200, or one successful interaction.
+
+1. Declare the required steps and authoritative postconditions before execution.
+2. Bind the result to the target and code commit, and record each required step as passed, failed, or blocked.
+3. Compute the aggregate fail-closed: a failed or unknown required step, a missing required step, malformed or unreadable results, and a missing postcondition read-back all fail the run.
+4. Treat exit codes and human-readable summaries as supporting diagnostics only. Report pass/fail/blocked counts and the target identity alongside the verdict.
+
+Negative tests must prove that zero exit code plus a failed step, a missing required step, and malformed result JSON are all rejected.
+
+## Postcondition-Checked Idempotent Replay
+
+A timeout, disconnect, parser failure, or nonzero exit code does not prove that a side effect was absent. Before retrying any write:
+
+1. Read the authoritative postcondition. If it is already satisfied, return `ALREADY_OK` and do not repeat the write.
+2. If the state is partial, repair only missing steps; never replay completed steps. Use a durable idempotency identity for cross-process retries.
+3. Keep regression fixtures unique and scoped to their owner and run. Locate them deterministically instead of using fixed shared identifiers, default pagination, or the first list row.
+4. Run the complete flow twice as an acceptance gate. The second run must add zero side effects and pass the same authoritative read-backs.
+
+A damaged console summary must never trigger either a duplicate write or a successful aggregate verdict.
+
 ## Integration with Methodology | 方法论集成
 
 This skill sits at **Step 13** in the development execution engine (`methodology/03_12步开发执行引擎.md`):
@@ -130,6 +152,8 @@ Step 14: Mark Complete         → Only if Step 13 passes
 **Stage**: New — Created to fill the gap between static audit and human review. First deployment.
 
 ## Evolution History | 进化记录
+
+- v1.2.0: Added fail-closed structured verdict aggregation and postcondition-checked idempotent replay
 
 - v1.1.0: Added --project-root auto-archive to docs/测试验收报告/ for mandatory task completion evidence
 

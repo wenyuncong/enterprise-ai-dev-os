@@ -1,8 +1,8 @@
 # `ai-command-executor` — 标准化命令执行引擎
 
 > **源文件**：skills/core/ai-command-executor/SKILL.md
-> **源版本**：未标注
-> **译文日期**：2026-11-15
+> **源版本**：未标注（`## Evolution History` 最新条目为 v1.2.0）
+> **译文日期**：2026-12-22
 > **术语依据**：00_导读/02_术语对照表.md
 > **翻译口径**：全量对应；英文标识符、命令、代码块、门禁代号原样保留。
 > **注意**：本文件是中文对照版，不是 Skill 的正式加载源。正式源为英文 `skills/`。
@@ -112,7 +112,8 @@ description: "Standardize command execution, environment checks, tool discovery,
 - 禁止对无关脏文件执行整仓库清理
 - 只暂存当前任务文件，提交前必须核实
 - 位于文档化目录下的未跟踪文件，视为可能有效的证据
-- 若无关脏文件阻塞执行，用带描述性信息的说明显式 stash 它们
+- 若无关脏文件阻塞共享索引写入，停止该写入路径，改用独立候选（independent candidate）或隔离工作树；不得改变其他任务的状态
+- 禁止 stash、clean、reset 或覆盖其他任务的改动。归属不明确时保留文件并上交冲突
 
 ---
 
@@ -158,6 +159,7 @@ description: "Standardize command execution, environment checks, tool discovery,
 
 - v1.0.0：从真实企业命令执行证据提炼并通用化
 - v1.1.0：泛化为通用命令执行模式
+- v1.2.0：共享工作区不再默认 stash 无关改动，改为保护归属的独立候选
 - Source：Daily enterprise development environments with multi-service orchestrationr
 
 ---

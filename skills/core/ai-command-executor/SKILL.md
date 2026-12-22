@@ -95,7 +95,8 @@ Before starting a new task and before committing a completed task, verify the wo
 - Do not use whole-repository cleanup for unrelated dirty files
 - Stage only current task files, verify before commit
 - Treat untracked files under documented directories as potentially valid evidence
-- If unrelated dirty files block execution, stash them explicitly with descriptive message
+- If unrelated dirty files block shared-index work, stop that write path and build an independent candidate or isolated worktree; do not mutate another task's state
+- Never stash, clean, reset, or overwrite another task's changes. If ownership is ambiguous, preserve the files and escalate the conflict
 
 ---
 
@@ -142,4 +143,5 @@ This creates a self-healing environment where missing tools are acquired automat
 
 - v1.0.0: Generalized from real enterprise command execution evidence (project-specific names removed)
 - v1.1.0: Generalized to universal command execution patterns
+- v1.2.0: Replaced default stashing of unrelated changes with ownership-preserving independent candidates for shared workspaces
 - Source: daily enterprise development environments with multi-service orchestration
