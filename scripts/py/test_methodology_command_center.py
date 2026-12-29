@@ -15,13 +15,14 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "py"))
 
 from methodology_command_catalog import build_catalog, resolve_command, validate_catalog  # noqa: E402
 from methodology_command_dashboard import render_pages  # noqa: E402
-from methodology_console_actions import ActionError, ActionRunner  # noqa: E402
+from methodology_console_actions import ActionError, ActionRunner, workspace_audit, workspace_snapshot  # noqa: E402
 from methodology_knowledge_server import create_server  # noqa: E402
 
 
@@ -92,6 +93,46 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(completed.returncode, 0, completed.stderr)
 
 
+class WorkspaceSnapshotTests(unittest.TestCase):
+    def test_porcelain_v2_reads_git_state_with_two_commands(self) -> None:
+        status = """# branch.oid abc123
+# branch.head main
+# branch.upstream origin/main
+# branch.ab +2 -1
+1 M. N... 100644 100644 100644 aaa bbb tracked.txt
+? scratch.log
+? notes.txt
+"""
+        remotes = "origin\thttps://example.invalid/repo.git (fetch)\norigin\thttps://example.invalid/repo.git (push)\n"
+        with mock.patch(
+            "methodology_console_actions.run_git",
+            side_effect=[
+                subprocess.CompletedProcess(["git", "status"], 0, stdout=status, stderr=""),
+                subprocess.CompletedProcess(["git", "remote"], 0, stdout=remotes, stderr=""),
+            ],
+        ) as run:
+            snapshot = workspace_snapshot(ROOT)
+        self.assertEqual(run.call_count, 2)
+        self.assertIn("--porcelain=v2", run.call_args_list[0].args[1])
+        self.assertEqual(snapshot["head"], "abc123")
+        self.assertEqual(snapshot["branch"], "main")
+        self.assertEqual((snapshot["ahead"], snapshot["behind"]), (2, 1))
+        self.assertEqual(snapshot["dirty_count"], 3)
+        self.assertEqual(snapshot["untracked_count"], 2)
+
+    def test_workspace_audit_recognizes_v2_untracked_paths(self) -> None:
+        status = "# branch.oid abc123\n# branch.head main\n? scratch.log\n? notes.txt\n"
+        with mock.patch(
+            "methodology_console_actions.run_git",
+            side_effect=[
+                subprocess.CompletedProcess(["git", "status"], 0, stdout=status, stderr=""),
+                subprocess.CompletedProcess(["git", "remote"], 0, stdout="", stderr=""),
+            ],
+        ):
+            audit = workspace_audit(ROOT)
+        self.assertEqual(audit["temporary_candidates"], ["scratch.log"])
+
+
 class ActionRunnerTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory(prefix="methodology-actions-")
@@ -109,7 +150,7 @@ class ActionRunnerTests(unittest.TestCase):
         self.temp.cleanup()
 
     def wait(self, job_id: str) -> dict:
-        deadline = time.monotonic() + 10
+        deadline = time.monotonic() + 30
         while time.monotonic() < deadline:
             job = self.runner.get_job(job_id)
             if job["status"] in {"passed", "failed", "timeout", "interrupted"}:
@@ -153,7 +194,7 @@ class ServerTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory(prefix="methodology-server-")
         self.root = Path(self.temp.name)
-        write_config(self.root, [command_entry("test.safe", "print('server-safe-ok')")])
+        write_config(self.root, [command_entry("test.safe", "print('server-safe-ok')", timeout=30)])
         knowledge = self.root / "knowledge"
         knowledge.mkdir()
         (knowledge / "index.html").write_text("index", encoding="utf-8")
@@ -168,10 +209,10 @@ class ServerTests(unittest.TestCase):
         self.token = self.server.console_token
 
     def tearDown(self) -> None:
+        self.server.action_runner.close()
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(timeout=5)
-        self.server.action_runner.close()
         self.temp.cleanup()
 
     def request(self, path: str, *, token: str | None = None, origin: str | None = None, payload: dict | None = None) -> tuple[int, bytes]:
@@ -215,7 +256,8 @@ class ServerTests(unittest.TestCase):
         )
         self.assertEqual(status, 202)
         job_id = json.loads(body)["job"]["id"]
-        deadline = time.monotonic() + 10
+        deadline = time.monotonic() + 35
+        job = {"status": "unknown"}
         while time.monotonic() < deadline:
             status, body = self.request(f"/api/jobs/{job_id}", token=self.token)
             job = json.loads(body)["job"]

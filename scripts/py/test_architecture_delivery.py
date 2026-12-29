@@ -68,6 +68,8 @@ class TestArchitectureDelivery(unittest.TestCase):
         result = generate_bundle(root, root / "knowledge")
         ir = result["architecture_ir"]
         self.assertEqual(ir["schema_version"], "1.0")
+        self.assertEqual(ir["project_root"], ".")
+        self.assertNotIn(str(root), json.dumps(ir, ensure_ascii=False))
         self.assertIn("python", ir["technology"]["languages"])
         self.assertIn("javascript", ir["technology"]["languages"])
         self.assertIn("fastapi", ir["technology"]["frameworks"])

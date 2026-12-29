@@ -163,7 +163,7 @@ def scan_ir(root: Path) -> dict[str, Any]:
     return {
         "schema_version": "1.0",
         "generated_at": now(),
-        "project_root": str(root),
+        "project_root": ".",
         "scan_mode": "read-only-bounded",
         "technology": profile,
         "nodes": sorted(nodes, key=lambda item: item["id"]),

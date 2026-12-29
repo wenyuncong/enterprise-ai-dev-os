@@ -53,39 +53,46 @@ def run_git(root: Path, arguments: list[str], timeout: int = 15) -> subprocess.C
 
 
 def workspace_snapshot(root: Path) -> dict[str, Any]:
+    """Read one consistent Git snapshot without five sequential child processes."""
     root = Path(root).resolve()
-    branch_result = run_git(root, ["branch", "--show-current"])
-    head_result = run_git(root, ["rev-parse", "HEAD"])
-    status_result = run_git(root, ["status", "--porcelain=v1", "--untracked-files=all"])
+    status_result = run_git(
+        root,
+        ["-c", "core.quotepath=false", "status", "--porcelain=v2", "--branch", "--untracked-files=all"],
+    )
+    headers: dict[str, str] = {}
+    changes: list[str] = []
+    for line in status_result.stdout.splitlines():
+        if line.startswith("# branch."):
+            key, _, value = line[2:].partition(" ")
+            headers[key] = value
+        elif line.strip():
+            changes.append(line)
     remote_result = run_git(root, ["remote", "-v"])
-    upstream_result = run_git(root, ["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"])
-    changes = [line for line in status_result.stdout.splitlines() if line.strip()]
     remotes: dict[str, str] = {}
     for line in remote_result.stdout.splitlines():
         parts = line.split()
         if len(parts) >= 2:
             remotes.setdefault(parts[0], parts[1])
-    upstream = upstream_result.stdout.strip() if upstream_result.returncode == 0 else ""
+    upstream = headers.get("branch.upstream", "")
     ahead = behind = None
-    if upstream:
-        divergence = run_git(root, ["rev-list", "--left-right", "--count", f"HEAD...{upstream}"])
-        if divergence.returncode == 0:
-            values = divergence.stdout.split()
-            if len(values) == 2:
-                ahead, behind = int(values[0]), int(values[1])
+    divergence = headers.get("branch.ab", "").split()
+    if len(divergence) == 2 and divergence[0].startswith("+") and divergence[1].startswith("-"):
+        ahead, behind = int(divergence[0][1:]), int(divergence[1][1:])
+    branch = headers.get("branch.head", "")
+    head = headers.get("branch.oid", "")
     return {
         "root": str(root),
-        "branch": branch_result.stdout.strip() or "(detached)",
-        "head": head_result.stdout.strip(),
+        "branch": "(detached)" if branch == "(detached)" else branch or "(unknown)",
+        "head": "" if head == "(initial)" else head,
         "upstream": upstream,
         "ahead": ahead,
         "behind": behind,
         "dirty_count": len(changes),
-        "untracked_count": sum(1 for line in changes if line.startswith("??")),
+        "untracked_count": sum(1 for line in changes if line.startswith("? ")),
         "changes": changes[:200],
         "changes_truncated": len(changes) > 200,
         "remotes": [{"name": name, "url": url} for name, url in sorted(remotes.items())],
-        "git_available": head_result.returncode == 0,
+        "git_available": status_result.returncode == 0,
         "checked_at": utc_now(),
     }
 
@@ -93,10 +100,12 @@ def workspace_snapshot(root: Path) -> dict[str, Any]:
 def workspace_audit(root: Path) -> dict[str, Any]:
     snapshot = workspace_snapshot(root)
     temporary_markers = (".log", ".tmp", ".bak", ".pyc", ".swp")
-    candidates = [
-        line for line in snapshot["changes"]
-        if line.startswith("??") and line.lower().endswith(temporary_markers)
-    ]
+    candidates = []
+    for line in snapshot["changes"]:
+        path = line[2:] if line.startswith("? ") else line.rsplit("\t", 1)[-1]
+        path = path.split(" -> ", 1)[-1].strip().strip('"')
+        if line.startswith("? ") and path.lower().endswith(temporary_markers):
+            candidates.append(path)
     return {
         **snapshot,
         "temporary_candidates": candidates,

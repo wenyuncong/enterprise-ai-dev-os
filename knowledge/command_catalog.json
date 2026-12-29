@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-29T01:32:06Z",
-  "source_hash": "341623589f031c7e94c0a57d650732eb1c4d2aa17722489da86085a22a8fd42b",
+  "generated_at": "2026-12-29T01:52:08Z",
+  "source_hash": "59a086e97ee08115b90f7bbfdbd1180af3249127c55f932aed342c01f446edfe",
   "aliases": {
     "status": "workspace.status",
     "env": "env.check",

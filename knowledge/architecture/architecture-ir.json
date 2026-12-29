@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-29T01:32:05Z",
-  "project_root": "E:\\企业级梦境系统\\.console\\command-center\\candidate-tree",
+  "generated_at": "2026-12-29T01:52:06Z",
+  "project_root": ".",
   "scan_mode": "read-only-bounded",
   "technology": {
     "languages": [
@@ -3225,6 +3225,12 @@
     {
       "from": "file:scripts/py/test_methodology_command_center.py",
       "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:unittest",
       "type": "imports",
       "source": "scripts/py/test_methodology_command_center.py"
     },
