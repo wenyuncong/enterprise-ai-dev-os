@@ -28,6 +28,14 @@ ONBOARDING_CONTRACT_TEMPLATE = Path("docs/_templates/全项目总控/project_onb
 PATTERN_LIBRARY = Path("methodology/11_通用架构与治理模式库.md")
 FIVE_S_SKILL = Path("skills/core/ai-5s-delivery-governor/SKILL.md")
 COMMAND_SKILL = Path("skills/core/ai-command-executor/SKILL.md")
+COMMAND_CENTER_ASSETS = [
+    Path("scripts/config/methodology-command-catalog.json"),
+    Path("scripts/py/methodology_command_catalog.py"),
+    Path("scripts/py/methodology_console_actions.py"),
+    Path("scripts/py/methodology_knowledge_server.py"),
+    Path("scripts/py/methodology_command_dashboard.py"),
+    Path("scripts/py/test_methodology_command_center.py"),
+]
 RUNTIME_VERIFY_SKILL = Path("skills/governance/ai-runtime-verify/SKILL.md")
 MYSQL_SKILL = Path("skills/tech/mysql-best-practices/SKILL.md")
 
@@ -353,7 +361,13 @@ def main() -> int:
             "Ownership- and Content-Aware Workspace Reclamation",
         ],
         FIVE_S_SKILL: ["Shared-Workspace Snapshot Integration", "full candidate tree", "compare-and-swap"],
-        COMMAND_SKILL: ["Never stash, clean, reset, or overwrite another task", "independent candidate"],
+        COMMAND_SKILL: [
+            "Never stash, clean, reset, or overwrite another task",
+            "independent candidate",
+            "machine-readable command catalog",
+            "fixed action",
+            "loopback",
+        ],
         RUNTIME_VERIFY_SKILL: ["Structured Verdict Aggregation", "Postcondition-Checked Idempotent Replay", "ALREADY_OK"],
         MYSQL_SKILL: ["Published Migration Immutability and Forward Repair", "superseded", "forward migration"],
     }
@@ -372,6 +386,7 @@ def main() -> int:
         )
         if not (root / path).exists()
     ]
+    missing_command_center_assets = [str(path) for path in COMMAND_CENTER_ASSETS if not (root / path).exists()]
 
     temp_root = Path(tempfile.mkdtemp(prefix="methodology-scenarios-"))
     try:
@@ -442,6 +457,8 @@ def main() -> int:
         failures.append(f"practice-writeback patterns missing: {json.dumps(missing_writeback_patterns, ensure_ascii=False)}")
     if missing_onboarding_assets:
         failures.append(f"project onboarding assets missing: {', '.join(missing_onboarding_assets)}")
+    if missing_command_center_assets:
+        failures.append(f"command center assets missing: {', '.join(missing_command_center_assets)}")
     if complete_exit != 0 or not complete_result.get("passed"):
         failures.append("complete fixture did not pass methodology audit")
     if incomplete_exit == 0 or incomplete_result.get("passed"):
@@ -487,6 +504,7 @@ def main() -> int:
             "tenant_regression_template": {"passed": not missing_tenant_template, "missing": missing_tenant_template},
             "practice_writeback_patterns": {"passed": not missing_writeback_patterns, "missing": missing_writeback_patterns},
             "project_onboarding_assets": {"passed": not missing_onboarding_assets, "missing": missing_onboarding_assets},
+            "command_center_assets": {"passed": not missing_command_center_assets, "missing": missing_command_center_assets},
             "complete_fixture": {"passed": complete_result.get("passed"), "exitCode": complete_exit},
             "missing_safety_fixture_rejected": {
                 "passed": not incomplete_result.get("passed") and incomplete_exit != 0,

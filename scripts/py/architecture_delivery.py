@@ -274,8 +274,9 @@ def generate_bundle(root: Path, output_dir: Path) -> dict[str, Any]:
         "task-dag.json": dag,
     }
     for name, payload in payloads.items():
-        (output_dir / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (output_dir / "index.html").write_text(site_html(ir, plan, dag), encoding="utf-8")
+        content = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        (output_dir / name).write_bytes(content.encode("utf-8"))
+    (output_dir / "index.html").write_bytes(site_html(ir, plan, dag).encode("utf-8"))
     return {"output_dir": str(output_dir), "architecture_ir": ir, "delivery_plan": plan, "task_dag": dag}
 
 

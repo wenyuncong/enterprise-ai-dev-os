@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "aliases": {
+    "status": "workspace.status",
+    "env": "env.check",
+    "discover": "tools.discover",
+    "audit": "audit.all",
+    "test": "test.all",
+    "knowledge": "knowledge.update",
+    "generate": "commands.generate",
+    "validate-commands": "commands.validate"
+  },
+  "commands": [
+    {
+      "id": "workspace.status",
+      "title": "代码与工作区状态",
+      "group": "工作区",
+      "description": "读取分支、HEAD、远端、未提交和未跟踪文件，不修改工作区。",
+      "command": ["{python}", "scripts/py/methodology_console_actions.py", "workspace-status"],
+      "console": {"enabled": true, "timeout": 30, "requiresConfirmation": false}
+    },
+    {
+      "id": "workspace.audit",
+      "title": "工作区范围审计",
+      "group": "工作区",
+      "description": "列出全部改动并检查常见临时产物，不执行清理、暂存或提交。",
+      "command": ["{python}", "scripts/py/methodology_console_actions.py", "workspace-audit"],
+      "console": {"enabled": true, "timeout": 30, "requiresConfirmation": false}
+    },
+    {
+      "id": "workspace.fetch",
+      "title": "获取全部远端更新",
+      "group": "工作区",
+      "description": "仅执行 git fetch --all --prune，不 pull、不 merge、不 push。",
+      "command": ["{git}", "fetch", "--all", "--prune"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "env.check",
+      "title": "开发环境自检",
+      "group": "环境",
+      "description": "复用 env_check.py 快速检查工具可用性；可选工具缺失会如实返回非零。",
+      "command": ["{python}", "scripts/py/env_check.py", "--quick"],
+      "console": {"enabled": true, "timeout": 60, "requiresConfirmation": false}
+    },
+    {
+      "id": "tools.discover",
+      "title": "发现现有自动化",
+      "group": "环境",
+      "description": "扫描项目既有脚本并输出机器可读清单，优先复用而非重造。",
+      "command": ["{python}", "scripts/py/discover_tools.py", "{repo}", "--json"],
+      "console": {"enabled": true, "timeout": 60, "requiresConfirmation": false}
+    },
+    {
+      "id": "onboarding.inspect",
+      "title": "项目接入与技术画像",
+      "group": "项目接入",
+      "description": "生成有界技术画像和增量知识索引，输出仅写入本地忽略目录。",
+      "command": ["{python}", "scripts/py/project_onboarding.py", "inspect", "--project-root", "{repo}", "--output", ".console/project-index.json"],
+      "console": {"enabled": true, "timeout": 180, "requiresConfirmation": false}
+    },
+    {
+      "id": "architecture.generate",
+      "title": "刷新架构知识包",
+      "group": "知识中心",
+      "description": "生成 Architecture IR、13 步适用性计划、任务 DAG 和静态架构页。",
+      "command": ["{python}", "scripts/py/architecture_delivery.py", "--project-root", "{repo}", "--output", "knowledge/architecture"],
+      "console": {"enabled": false, "timeout": 180, "requiresConfirmation": true}
+    },
+    {
+      "id": "commands.generate",
+      "title": "更新命令目录与页面",
+      "group": "知识中心",
+      "description": "从统一配置和脚本扫描重新生成机器目录、CLI 详情页与控制台。",
+      "command": ["{python}", "scripts/py/methodology_command_dashboard.py", "--project-root", "{repo}"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": true}
+    },
+    {
+      "id": "commands.validate",
+      "title": "校验命令目录与页面",
+      "group": "知识中心",
+      "description": "校验配置、脚本覆盖、源指纹和生成页面，发现陈旧内容时返回非零。",
+      "command": ["{python}", "scripts/py/methodology_command_dashboard.py", "--project-root", "{repo}", "--check"],
+      "console": {"enabled": true, "timeout": 60, "requiresConfirmation": false}
+    },
+    {
+      "id": "knowledge.update",
+      "title": "一键更新本地知识中心",
+      "group": "知识中心",
+      "description": "依次刷新架构知识包、命令目录和页面，再执行新鲜度校验。",
+      "steps": ["architecture.generate", "commands.generate", "commands.validate"],
+      "console": {"enabled": true, "timeout": 300, "requiresConfirmation": true}
+    },
+    {
+      "id": "cli.validate",
+      "title": "CLI 安装结果校验",
+      "group": "环境",
+      "description": "通过现有 Node CLI 检查方法论项目结构和任务台账。",
+      "command": ["{node}", "scripts/js/cli.mjs", "validate", "{repo}"],
+      "console": {"enabled": false, "timeout": 60, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.methodology",
+      "title": "方法论结构审计",
+      "group": "质量门禁",
+      "description": "检查正式技能清单、结构、可移植性和方法论资产。",
+      "command": ["{python}", "scripts/py/audit_methodology.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": true, "timeout": 180, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.skill-health",
+      "title": "技能健康审计",
+      "group": "质量门禁",
+      "description": "检查正式技能结构与健康分，低于门槛时返回非零。",
+      "command": ["{python}", "scripts/py/audit_skill_health.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": true, "timeout": 180, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.ai-native",
+      "title": "AI 原生治理审计",
+      "group": "质量门禁",
+      "description": "验证 AI 原生交付、职责与治理规则是否完整。",
+      "command": ["{python}", "scripts/py/audit_ai_native_governance.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.open-source",
+      "title": "开源发布边界检查",
+      "group": "质量门禁",
+      "description": "检查私有路径、本地状态和不应发布内容是否越过开源边界。",
+      "command": ["{python}", "scripts/py/check_open_source_boundary.py", "--project-root", "{repo}"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.governance-contracts",
+      "title": "治理契约审计",
+      "group": "质量门禁",
+      "description": "检查治理 Schema、模板和交付契约资产的一致性。",
+      "command": ["{python}", "scripts/py/audit_governance_contracts.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.constitution",
+      "title": "章程一致性检查",
+      "group": "质量门禁",
+      "description": "验证方法论章程和关键规则是否保持完整。",
+      "command": ["{python}", "scripts/py/check_constitution.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.references",
+      "title": "引用与断链审计",
+      "group": "质量门禁",
+      "description": "严格检查已发布资产的引用路径和缺失文件。",
+      "command": ["{python}", "scripts/py/audit_reference_links.py", "--project-root", "{repo}", "--json", "--strict-missing"],
+      "console": {"enabled": true, "timeout": 180, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.rules",
+      "title": "规则源一致性检查",
+      "group": "质量门禁",
+      "description": "检查规则源、正式入口与关键规则的同步状态。",
+      "command": ["{python}", "scripts/py/rule_lint.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "audit.all",
+      "title": "一键运行全部质量门禁",
+      "group": "质量门禁",
+      "description": "先校验命令目录，再顺序执行方法论、技能、AI 治理、开源、契约、章程、引用和规则审计；任一失败即停止。",
+      "steps": ["commands.validate", "audit.methodology", "audit.skill-health", "audit.ai-native", "audit.open-source", "audit.governance-contracts", "audit.constitution", "audit.references", "audit.rules"],
+      "console": {"enabled": true, "timeout": 900, "requiresConfirmation": false}
+    },
+    {
+      "id": "readiness.score",
+      "title": "AI 开发就绪度评分",
+      "group": "质量门禁",
+      "description": "复用既有评分器输出项目 AI 开发就绪度，不代替业务验收。",
+      "command": ["{python}", "scripts/py/score_ai_development_readiness.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": false, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "mcp.selftest",
+      "title": "方法论 MCP 自检",
+      "group": "质量门禁",
+      "description": "运行现有 MCP 服务自检，验证注册与只读查询基础能力。",
+      "command": ["{python}", "scripts/py/methodology_mcp_server.py", "--selftest"],
+      "console": {"enabled": true, "timeout": 120, "requiresConfirmation": false}
+    },
+    {
+      "id": "test.command-center",
+      "title": "命令中心聚焦回归",
+      "group": "测试验收",
+      "description": "验证目录、固定 argv、异步任务、日志、鉴权和页面生成。",
+      "command": ["{python}", "scripts/py/test_methodology_command_center.py"],
+      "console": {"enabled": true, "timeout": 180, "requiresConfirmation": false}
+    },
+    {
+      "id": "test.architecture",
+      "title": "架构知识包回归",
+      "group": "测试验收",
+      "description": "验证 Architecture IR、交付计划和知识页生成逻辑。",
+      "command": ["{python}", "scripts/py/test_architecture_delivery.py"],
+      "console": {"enabled": false, "timeout": 180, "requiresConfirmation": false}
+    },
+    {
+      "id": "test.python-all",
+      "title": "全部 Python 单元回归",
+      "group": "测试验收",
+      "description": "通过 unittest 发现 scripts/py 下全部测试，保留真实退出码。",
+      "command": ["{python}", "-m", "unittest", "discover", "-s", "scripts/py", "-p", "test_*.py"],
+      "console": {"enabled": false, "timeout": 900, "requiresConfirmation": false}
+    },
+    {
+      "id": "test.cli",
+      "title": "Node CLI 回归",
+      "group": "测试验收",
+      "description": "验证初始化、结构校验、统一目录、固定运行器和错误退出行为。",
+      "command": ["{node}", "scripts/js/test_cli.mjs"],
+      "console": {"enabled": false, "timeout": 300, "requiresConfirmation": false}
+    },
+    {
+      "id": "test.scenarios",
+      "title": "方法论场景回归",
+      "group": "测试验收",
+      "description": "验证规则、技能、模板、交付契约和命令中心场景。",
+      "command": ["{python}", "scripts/py/test_methodology_scenarios.py", "--project-root", "{repo}"],
+      "console": {"enabled": false, "timeout": 300, "requiresConfirmation": false}
+    },
+    {
+      "id": "test.all",
+      "title": "一键运行全部回归",
+      "group": "测试验收",
+      "description": "依次运行 Python 全量、Node CLI 和方法论场景回归；任一失败即停止。",
+      "steps": ["test.python-all", "test.cli", "test.scenarios"],
+      "console": {"enabled": true, "timeout": 1200, "requiresConfirmation": false}
+    },
+    {
+      "id": "evidence.aggregate",
+      "title": "汇总既有证据",
+      "group": "测试验收",
+      "description": "只读汇总已保存证据，不把缓存结果冒充最新运行。",
+      "command": ["{python}", "scripts/py/aggregate_evidence.py", "--project-root", "{repo}", "--json"],
+      "console": {"enabled": false, "timeout": 60, "requiresConfirmation": false}
+    }
+  ]
+}

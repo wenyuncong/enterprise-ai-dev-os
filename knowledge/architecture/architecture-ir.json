@@ -1,96 +1,22 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-21T03:37:06Z",
-  "project_root": "E:\\企业级梦境系统",
+  "generated_at": "2026-12-29T01:32:05Z",
+  "project_root": "E:\\企业级梦境系统\\.console\\command-center\\candidate-tree",
   "scan_mode": "read-only-bounded",
   "technology": {
     "languages": [
       "javascript"
     ],
-    "frameworks": [
-      "express"
-    ],
+    "frameworks": [],
     "databases": [],
-    "package_managers": [
-      "npm"
-    ]
+    "package_managers": []
   },
   "nodes": [
-    {
-      "id": "api:/api/notes",
-      "type": "api",
-      "label": "/api/notes",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "api:/api/notes/:id",
-      "type": "api",
-      "label": "/api/notes/:id",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "api:/api/tasks",
-      "type": "api",
-      "label": "/api/tasks",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "api:/api/tasks/:id",
-      "type": "api",
-      "label": "/api/tasks/:id",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "api:/api/tasks/:id/notes",
-      "type": "api",
-      "label": "/api/tasks/:id/notes",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "api:/api/tasks/:id/status",
-      "type": "api",
-      "label": "/api/tasks/:id/status",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "api:/api/tasks/stats",
-      "type": "api",
-      "label": "/api/tasks/stats",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "api:/api/tasks/status/done",
-      "type": "api",
-      "label": "/api/tasks/status/done",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
     {
       "id": "api:/orders",
       "type": "api",
       "label": "/orders",
       "source": "scripts/py/test_architecture_delivery.py",
-      "confidence": "observed"
-    },
-    {
-      "id": "db:notes",
-      "type": "database_table",
-      "label": "notes",
-      "source": "verification-demo/backend/database/schema.sql",
-      "confidence": "observed"
-    },
-    {
-      "id": "db:tasks",
-      "type": "database_table",
-      "label": "tasks",
-      "source": "verification-demo/backend/database/schema.sql",
       "confidence": "observed"
     },
     {
@@ -255,6 +181,13 @@
       "confidence": "observed"
     },
     {
+      "id": "file:scripts/py/evidence_metrics.py",
+      "type": "file",
+      "label": "scripts/py/evidence_metrics.py",
+      "source": "scripts/py/evidence_metrics.py",
+      "confidence": "observed"
+    },
+    {
       "id": "file:scripts/py/evolution_counter.py",
       "type": "file",
       "label": "scripts/py/evolution_counter.py",
@@ -269,10 +202,31 @@
       "confidence": "observed"
     },
     {
-      "id": "file:scripts/py/generate_promo_articles.py",
+      "id": "file:scripts/py/methodology_command_catalog.py",
       "type": "file",
-      "label": "scripts/py/generate_promo_articles.py",
-      "source": "scripts/py/generate_promo_articles.py",
+      "label": "scripts/py/methodology_command_catalog.py",
+      "source": "scripts/py/methodology_command_catalog.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/methodology_command_dashboard.py",
+      "type": "file",
+      "label": "scripts/py/methodology_command_dashboard.py",
+      "source": "scripts/py/methodology_command_dashboard.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/methodology_console_actions.py",
+      "type": "file",
+      "label": "scripts/py/methodology_console_actions.py",
+      "source": "scripts/py/methodology_console_actions.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/methodology_knowledge_server.py",
+      "type": "file",
+      "label": "scripts/py/methodology_knowledge_server.py",
+      "source": "scripts/py/methodology_knowledge_server.py",
       "confidence": "observed"
     },
     {
@@ -311,10 +265,24 @@
       "confidence": "observed"
     },
     {
+      "id": "file:scripts/py/reconcile_writeback.py",
+      "type": "file",
+      "label": "scripts/py/reconcile_writeback.py",
+      "source": "scripts/py/reconcile_writeback.py",
+      "confidence": "observed"
+    },
+    {
       "id": "file:scripts/py/rule_lint.py",
       "type": "file",
       "label": "scripts/py/rule_lint.py",
       "source": "scripts/py/rule_lint.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/scan_skill_health.py",
+      "type": "file",
+      "label": "scripts/py/scan_skill_health.py",
+      "source": "scripts/py/scan_skill_health.py",
       "confidence": "observed"
     },
     {
@@ -325,6 +293,20 @@
       "confidence": "observed"
     },
     {
+      "id": "file:scripts/py/signature_ledger.py",
+      "type": "file",
+      "label": "scripts/py/signature_ledger.py",
+      "source": "scripts/py/signature_ledger.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/skill_requires_governor.py",
+      "type": "file",
+      "label": "scripts/py/skill_requires_governor.py",
+      "source": "scripts/py/skill_requires_governor.py",
+      "confidence": "observed"
+    },
+    {
       "id": "file:scripts/py/test_architecture_delivery.py",
       "type": "file",
       "label": "scripts/py/test_architecture_delivery.py",
@@ -332,10 +314,52 @@
       "confidence": "observed"
     },
     {
+      "id": "file:scripts/py/test_check_constitution.py",
+      "type": "file",
+      "label": "scripts/py/test_check_constitution.py",
+      "source": "scripts/py/test_check_constitution.py",
+      "confidence": "observed"
+    },
+    {
       "id": "file:scripts/py/test_delivery_contract_validator.py",
       "type": "file",
       "label": "scripts/py/test_delivery_contract_validator.py",
       "source": "scripts/py/test_delivery_contract_validator.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/test_env_check.py",
+      "type": "file",
+      "label": "scripts/py/test_env_check.py",
+      "source": "scripts/py/test_env_check.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/test_env_paths.py",
+      "type": "file",
+      "label": "scripts/py/test_env_paths.py",
+      "source": "scripts/py/test_env_paths.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/test_evidence_gates.py",
+      "type": "file",
+      "label": "scripts/py/test_evidence_gates.py",
+      "source": "scripts/py/test_evidence_gates.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/test_evidence_metrics.py",
+      "type": "file",
+      "label": "scripts/py/test_evidence_metrics.py",
+      "source": "scripts/py/test_evidence_metrics.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/test_methodology_command_center.py",
+      "type": "file",
+      "label": "scripts/py/test_methodology_command_center.py",
+      "source": "scripts/py/test_methodology_command_center.py",
       "confidence": "observed"
     },
     {
@@ -360,10 +384,24 @@
       "confidence": "observed"
     },
     {
+      "id": "file:scripts/py/test_registry_cli.py",
+      "type": "file",
+      "label": "scripts/py/test_registry_cli.py",
+      "source": "scripts/py/test_registry_cli.py",
+      "confidence": "observed"
+    },
+    {
       "id": "file:scripts/py/test_runtime_assets.py",
       "type": "file",
       "label": "scripts/py/test_runtime_assets.py",
       "source": "scripts/py/test_runtime_assets.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "file:scripts/py/test_signature_ledger.py",
+      "type": "file",
+      "label": "scripts/py/test_signature_ledger.py",
+      "source": "scripts/py/test_signature_ledger.py",
       "confidence": "observed"
     },
     {
@@ -388,27 +426,6 @@
       "confidence": "observed"
     },
     {
-      "id": "file:verification-demo/backend/database/db.js",
-      "type": "file",
-      "label": "verification-demo/backend/database/db.js",
-      "source": "verification-demo/backend/database/db.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "file:verification-demo/backend/server.js",
-      "type": "file",
-      "label": "verification-demo/backend/server.js",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "file:verification-demo/backend/test/api.test.js",
-      "type": "file",
-      "label": "verification-demo/backend/test/api.test.js",
-      "source": "verification-demo/backend/test/api.test.js",
-      "confidence": "observed"
-    },
-    {
       "id": "manifest:package.json",
       "type": "dependency_manifest",
       "label": "package.json",
@@ -416,31 +433,17 @@
       "confidence": "observed"
     },
     {
-      "id": "manifest:verification-demo/backend/package.json",
-      "type": "dependency_manifest",
-      "label": "verification-demo/backend/package.json",
-      "source": "verification-demo/backend/package.json",
-      "confidence": "observed"
-    },
-    {
-      "id": "manifest:verification-demo/package.json",
-      "type": "dependency_manifest",
-      "label": "verification-demo/package.json",
-      "source": "verification-demo/package.json",
-      "confidence": "observed"
-    },
-    {
-      "id": "module:PIL",
-      "type": "module",
-      "label": "PIL",
-      "source": "scripts/py/generate_promo_articles.py",
-      "confidence": "inferred"
-    },
-    {
       "id": "module:__future__",
       "type": "module",
       "label": "__future__",
       "source": "bootstrap/02_机读三件套/validate.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:aggregate_evidence",
+      "type": "module",
+      "label": "aggregate_evidence",
+      "source": "scripts/py/test_evidence_gates.py",
       "confidence": "inferred"
     },
     {
@@ -479,10 +482,31 @@
       "confidence": "observed"
     },
     {
+      "id": "module:check_constitution",
+      "type": "module",
+      "label": "check_constitution",
+      "source": "scripts/py/test_check_constitution.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:collect_evidence",
+      "type": "module",
+      "label": "collect_evidence",
+      "source": "scripts/py/test_evidence_gates.py",
+      "confidence": "inferred"
+    },
+    {
       "id": "module:collections",
       "type": "module",
       "label": "collections",
       "source": "scripts/py/audit_reference_links.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:contextlib",
+      "type": "module",
+      "label": "contextlib",
+      "source": "scripts/py/test_signature_ledger.py",
       "confidence": "inferred"
     },
     {
@@ -507,10 +531,24 @@
       "confidence": "inferred"
     },
     {
-      "id": "module:docx",
+      "id": "module:discover_tools",
       "type": "module",
-      "label": "docx",
-      "source": "scripts/py/generate_promo_articles.py",
+      "label": "discover_tools",
+      "source": "scripts/py/test_registry_cli.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:env_check",
+      "type": "module",
+      "label": "env_check",
+      "source": "scripts/py/test_env_check.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:evidence_metrics",
+      "type": "module",
+      "label": "evidence_metrics",
+      "source": "scripts/py/test_evidence_metrics.py",
       "confidence": "inferred"
     },
     {
@@ -528,6 +566,13 @@
       "confidence": "inferred"
     },
     {
+      "id": "module:functools",
+      "type": "module",
+      "label": "functools",
+      "source": "scripts/py/methodology_knowledge_server.py",
+      "confidence": "inferred"
+    },
+    {
       "id": "module:glob",
       "type": "module",
       "label": "glob",
@@ -542,10 +587,24 @@
       "confidence": "inferred"
     },
     {
+      "id": "module:hmac",
+      "type": "module",
+      "label": "hmac",
+      "source": "scripts/py/methodology_knowledge_server.py",
+      "confidence": "inferred"
+    },
+    {
       "id": "module:html",
       "type": "module",
       "label": "html",
       "source": "scripts/py/architecture_delivery.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:http",
+      "type": "module",
+      "label": "http",
+      "source": "scripts/py/methodology_knowledge_server.py",
       "confidence": "inferred"
     },
     {
@@ -554,6 +613,20 @@
       "label": "i18n",
       "source": "i18n/zh-CN/90_校验/build_skill_index.py",
       "confidence": "observed"
+    },
+    {
+      "id": "module:importlib",
+      "type": "module",
+      "label": "importlib",
+      "source": "scripts/py/scan_skill_health.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:io",
+      "type": "module",
+      "label": "io",
+      "source": "scripts/py/env_check.py",
+      "confidence": "inferred"
     },
     {
       "id": "module:json",
@@ -580,7 +653,35 @@
       "id": "module:math",
       "type": "module",
       "label": "math",
-      "source": "scripts/py/generate_promo_articles.py",
+      "source": "scripts/py/evidence_metrics.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:methodology_command_catalog",
+      "type": "module",
+      "label": "methodology_command_catalog",
+      "source": "scripts/py/methodology_command_dashboard.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:methodology_command_dashboard",
+      "type": "module",
+      "label": "methodology_command_dashboard",
+      "source": "scripts/py/methodology_knowledge_server.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:methodology_console_actions",
+      "type": "module",
+      "label": "methodology_console_actions",
+      "source": "scripts/py/methodology_knowledge_server.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:methodology_knowledge_server",
+      "type": "module",
+      "label": "methodology_knowledge_server",
+      "source": "scripts/py/test_methodology_command_center.py",
       "confidence": "inferred"
     },
     {
@@ -626,13 +727,6 @@
       "confidence": "inferred"
     },
     {
-      "id": "module:pypdf",
-      "type": "module",
-      "label": "pypdf",
-      "source": "scripts/py/generate_promo_articles.py",
-      "confidence": "inferred"
-    },
-    {
       "id": "module:re",
       "type": "module",
       "label": "re",
@@ -654,6 +748,13 @@
       "confidence": "inferred"
     },
     {
+      "id": "module:scan_skill_health",
+      "type": "module",
+      "label": "scan_skill_health",
+      "source": "scripts/py/test_env_paths.py",
+      "confidence": "inferred"
+    },
+    {
       "id": "module:scripts",
       "type": "module",
       "label": "scripts",
@@ -661,10 +762,38 @@
       "confidence": "observed"
     },
     {
+      "id": "module:secrets",
+      "type": "module",
+      "label": "secrets",
+      "source": "scripts/py/methodology_knowledge_server.py",
+      "confidence": "inferred"
+    },
+    {
       "id": "module:shutil",
       "type": "module",
       "label": "shutil",
-      "source": "scripts/py/test_methodology_guard.py",
+      "source": "scripts/py/methodology_command_catalog.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:signal",
+      "type": "module",
+      "label": "signal",
+      "source": "scripts/py/methodology_console_actions.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:signature_ledger",
+      "type": "module",
+      "label": "signature_ledger",
+      "source": "scripts/py/test_signature_ledger.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:skill_requires_governor",
+      "type": "module",
+      "label": "skill_requires_governor",
+      "source": "scripts/py/test_env_paths.py",
       "confidence": "inferred"
     },
     {
@@ -689,10 +818,24 @@
       "confidence": "inferred"
     },
     {
+      "id": "module:threading",
+      "type": "module",
+      "label": "threading",
+      "source": "scripts/py/methodology_console_actions.py",
+      "confidence": "inferred"
+    },
+    {
       "id": "module:time",
       "type": "module",
       "label": "time",
       "source": "scripts/py/collect_evidence.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:tool_registry",
+      "type": "module",
+      "label": "tool_registry",
+      "source": "scripts/py/test_registry_cli.py",
       "confidence": "inferred"
     },
     {
@@ -710,6 +853,20 @@
       "confidence": "inferred"
     },
     {
+      "id": "module:urllib",
+      "type": "module",
+      "label": "urllib",
+      "source": "scripts/py/methodology_knowledge_server.py",
+      "confidence": "inferred"
+    },
+    {
+      "id": "module:uuid",
+      "type": "module",
+      "label": "uuid",
+      "source": "scripts/py/methodology_console_actions.py",
+      "confidence": "inferred"
+    },
+    {
       "id": "module:validate_delivery_contract",
       "type": "module",
       "label": "validate_delivery_contract",
@@ -717,45 +874,10 @@
       "confidence": "inferred"
     },
     {
-      "id": "module:verification-demo",
-      "type": "module",
-      "label": "verification-demo",
-      "source": "verification-demo/backend/server.js",
-      "confidence": "observed"
-    },
-    {
       "id": "test:docs/_templates/测试验收报告/TEST_REPORT_TEMPLATE.md",
       "type": "test",
       "label": "docs/_templates/测试验收报告/TEST_REPORT_TEMPLATE.md",
       "source": "docs/_templates/测试验收报告/TEST_REPORT_TEMPLATE.md",
-      "confidence": "observed"
-    },
-    {
-      "id": "test:evidence/digital_life/test/risk_eval_deploy_production_2a7ceb1e.json",
-      "type": "test",
-      "label": "evidence/digital_life/test/risk_eval_deploy_production_2a7ceb1e.json",
-      "source": "evidence/digital_life/test/risk_eval_deploy_production_2a7ceb1e.json",
-      "confidence": "observed"
-    },
-    {
-      "id": "test:evidence/digital_life/test/risk_eval_deploy_production_7afc1d00.json",
-      "type": "test",
-      "label": "evidence/digital_life/test/risk_eval_deploy_production_7afc1d00.json",
-      "source": "evidence/digital_life/test/risk_eval_deploy_production_7afc1d00.json",
-      "confidence": "observed"
-    },
-    {
-      "id": "test:evidence/digital_life/test/risk_eval_deploy_production_8777fa7e.json",
-      "type": "test",
-      "label": "evidence/digital_life/test/risk_eval_deploy_production_8777fa7e.json",
-      "source": "evidence/digital_life/test/risk_eval_deploy_production_8777fa7e.json",
-      "confidence": "observed"
-    },
-    {
-      "id": "test:evidence/digital_life/test/risk_eval_deploy_production_92018a38.json",
-      "type": "test",
-      "label": "evidence/digital_life/test/risk_eval_deploy_production_92018a38.json",
-      "source": "evidence/digital_life/test/risk_eval_deploy_production_92018a38.json",
       "confidence": "observed"
     },
     {
@@ -787,10 +909,52 @@
       "confidence": "observed"
     },
     {
+      "id": "test:scripts/py/test_check_constitution.py",
+      "type": "test",
+      "label": "scripts/py/test_check_constitution.py",
+      "source": "scripts/py/test_check_constitution.py",
+      "confidence": "observed"
+    },
+    {
       "id": "test:scripts/py/test_delivery_contract_validator.py",
       "type": "test",
       "label": "scripts/py/test_delivery_contract_validator.py",
       "source": "scripts/py/test_delivery_contract_validator.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "test:scripts/py/test_env_check.py",
+      "type": "test",
+      "label": "scripts/py/test_env_check.py",
+      "source": "scripts/py/test_env_check.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "test:scripts/py/test_env_paths.py",
+      "type": "test",
+      "label": "scripts/py/test_env_paths.py",
+      "source": "scripts/py/test_env_paths.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "test:scripts/py/test_evidence_gates.py",
+      "type": "test",
+      "label": "scripts/py/test_evidence_gates.py",
+      "source": "scripts/py/test_evidence_gates.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "test:scripts/py/test_evidence_metrics.py",
+      "type": "test",
+      "label": "scripts/py/test_evidence_metrics.py",
+      "source": "scripts/py/test_evidence_metrics.py",
+      "confidence": "observed"
+    },
+    {
+      "id": "test:scripts/py/test_methodology_command_center.py",
+      "type": "test",
+      "label": "scripts/py/test_methodology_command_center.py",
+      "source": "scripts/py/test_methodology_command_center.py",
       "confidence": "observed"
     },
     {
@@ -815,6 +979,13 @@
       "confidence": "observed"
     },
     {
+      "id": "test:scripts/py/test_registry_cli.py",
+      "type": "test",
+      "label": "scripts/py/test_registry_cli.py",
+      "source": "scripts/py/test_registry_cli.py",
+      "confidence": "observed"
+    },
+    {
       "id": "test:scripts/py/test_runtime_assets.py",
       "type": "test",
       "label": "scripts/py/test_runtime_assets.py",
@@ -822,24 +993,17 @@
       "confidence": "observed"
     },
     {
+      "id": "test:scripts/py/test_signature_ledger.py",
+      "type": "test",
+      "label": "scripts/py/test_signature_ledger.py",
+      "source": "scripts/py/test_signature_ledger.py",
+      "confidence": "observed"
+    },
+    {
       "id": "test:scripts/py/test_skill_frontmatter_gate.py",
       "type": "test",
       "label": "scripts/py/test_skill_frontmatter_gate.py",
       "source": "scripts/py/test_skill_frontmatter_gate.py",
-      "confidence": "observed"
-    },
-    {
-      "id": "test:verification-demo/backend/test/api.test.js",
-      "type": "test",
-      "label": "verification-demo/backend/test/api.test.js",
-      "source": "verification-demo/backend/test/api.test.js",
-      "confidence": "observed"
-    },
-    {
-      "id": "test:verification-demo/docs/_templates/测试验收报告/TEST_REPORT_TEMPLATE.md",
-      "type": "test",
-      "label": "verification-demo/docs/_templates/测试验收报告/TEST_REPORT_TEMPLATE.md",
-      "source": "verification-demo/docs/_templates/测试验收报告/TEST_REPORT_TEMPLATE.md",
       "confidence": "observed"
     }
   ],
@@ -1620,6 +1784,12 @@
     },
     {
       "from": "file:scripts/py/discover_tools.py",
+      "to": "module:argparse",
+      "type": "imports",
+      "source": "scripts/py/discover_tools.py"
+    },
+    {
+      "from": "file:scripts/py/discover_tools.py",
       "to": "module:json",
       "type": "imports",
       "source": "scripts/py/discover_tools.py"
@@ -1662,6 +1832,12 @@
     },
     {
       "from": "file:scripts/py/env_check.py",
+      "to": "module:io",
+      "type": "imports",
+      "source": "scripts/py/env_check.py"
+    },
+    {
+      "from": "file:scripts/py/env_check.py",
       "to": "module:json",
       "type": "imports",
       "source": "scripts/py/env_check.py"
@@ -1675,12 +1851,6 @@
     {
       "from": "file:scripts/py/env_check.py",
       "to": "module:subprocess",
-      "type": "imports",
-      "source": "scripts/py/env_check.py"
-    },
-    {
-      "from": "file:scripts/py/env_check.py",
-      "to": "module:sys",
       "type": "imports",
       "source": "scripts/py/env_check.py"
     },
@@ -1751,6 +1921,54 @@
       "source": "scripts/py/event_trace.py"
     },
     {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:argparse",
+      "type": "imports",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:math",
+      "type": "imports",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:dataclasses",
+      "type": "imports",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/evidence_metrics.py",
+      "to": "module:typing",
+      "type": "imports",
+      "source": "scripts/py/evidence_metrics.py"
+    },
+    {
       "from": "file:scripts/py/evolution_counter.py",
       "to": "module:scripts",
       "type": "belongs_to",
@@ -1865,136 +2083,292 @@
       "source": "scripts/py/generate_device_iot_solution_pdf.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
+      "from": "file:scripts/py/methodology_command_catalog.py",
       "to": "module:scripts",
       "type": "belongs_to",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_catalog.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
+      "from": "file:scripts/py/methodology_command_catalog.py",
       "to": "module:__future__",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_catalog.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:math",
+      "from": "file:scripts/py/methodology_command_catalog.py",
+      "to": "module:argparse",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_catalog.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
+      "from": "file:scripts/py/methodology_command_catalog.py",
+      "to": "module:hashlib",
+      "type": "imports",
+      "source": "scripts/py/methodology_command_catalog.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_command_catalog.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/methodology_command_catalog.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_command_catalog.py",
       "to": "module:re",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_catalog.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
+      "from": "file:scripts/py/methodology_command_catalog.py",
+      "to": "module:shutil",
+      "type": "imports",
+      "source": "scripts/py/methodology_command_catalog.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_command_catalog.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/methodology_command_catalog.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_command_catalog.py",
+      "to": "module:datetime",
+      "type": "imports",
+      "source": "scripts/py/methodology_command_catalog.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_command_catalog.py",
       "to": "module:pathlib",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_catalog.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:docx",
+      "from": "file:scripts/py/methodology_command_catalog.py",
+      "to": "module:typing",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_catalog.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:docx",
-      "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:docx",
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:__future__",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:docx",
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:argparse",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:docx",
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:html",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:docx",
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:json",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:PIL",
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:pathlib",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:typing",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
+      "from": "file:scripts/py/methodology_command_dashboard.py",
+      "to": "module:methodology_command_catalog",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_command_dashboard.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
-      "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/methodology_console_actions.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:__future__",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_console_actions.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:argparse",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_console_actions.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:json",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_console_actions.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:os",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_console_actions.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:reportlab",
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:shutil",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_console_actions.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:docx",
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:signal",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_console_actions.py"
     },
     {
-      "from": "file:scripts/py/generate_promo_articles.py",
-      "to": "module:pypdf",
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:subprocess",
       "type": "imports",
-      "source": "scripts/py/generate_promo_articles.py"
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:threading",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:time",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:uuid",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:datetime",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:typing",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_console_actions.py",
+      "to": "module:methodology_command_catalog",
+      "type": "imports",
+      "source": "scripts/py/methodology_console_actions.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:argparse",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:hmac",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:secrets",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:functools",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:http",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:urllib",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:methodology_command_catalog",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:methodology_console_actions",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
+    },
+    {
+      "from": "file:scripts/py/methodology_knowledge_server.py",
+      "to": "module:methodology_command_dashboard",
+      "type": "imports",
+      "source": "scripts/py/methodology_knowledge_server.py"
     },
     {
       "from": "file:scripts/py/methodology_mcp_server.py",
@@ -2231,6 +2605,54 @@
       "source": "scripts/py/project_onboarding.py"
     },
     {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:argparse",
+      "type": "imports",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:subprocess",
+      "type": "imports",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:datetime",
+      "type": "imports",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
+      "from": "file:scripts/py/reconcile_writeback.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/reconcile_writeback.py"
+    },
+    {
       "from": "file:scripts/py/rule_lint.py",
       "to": "module:scripts",
       "type": "belongs_to",
@@ -2273,6 +2695,30 @@
       "source": "scripts/py/rule_lint.py"
     },
     {
+      "from": "file:scripts/py/scan_skill_health.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/scan_skill_health.py"
+    },
+    {
+      "from": "file:scripts/py/scan_skill_health.py",
+      "to": "module:os",
+      "type": "imports",
+      "source": "scripts/py/scan_skill_health.py"
+    },
+    {
+      "from": "file:scripts/py/scan_skill_health.py",
+      "to": "module:glob",
+      "type": "imports",
+      "source": "scripts/py/scan_skill_health.py"
+    },
+    {
+      "from": "file:scripts/py/scan_skill_health.py",
+      "to": "module:importlib",
+      "type": "imports",
+      "source": "scripts/py/scan_skill_health.py"
+    },
+    {
       "from": "file:scripts/py/score_ai_development_readiness.py",
       "to": "module:scripts",
       "type": "belongs_to",
@@ -2301,6 +2747,66 @@
       "to": "module:pathlib",
       "type": "imports",
       "source": "scripts/py/score_ai_development_readiness.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:argparse",
+      "type": "imports",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:hashlib",
+      "type": "imports",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:datetime",
+      "type": "imports",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/signature_ledger.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/skill_requires_governor.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/skill_requires_governor.py"
+    },
+    {
+      "from": "file:scripts/py/skill_requires_governor.py",
+      "to": "module:os",
+      "type": "imports",
+      "source": "scripts/py/skill_requires_governor.py"
     },
     {
       "from": "file:scripts/py/test_architecture_delivery.py",
@@ -2363,6 +2869,54 @@
       "source": "scripts/py/test_architecture_delivery.py"
     },
     {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:shutil",
+      "type": "imports",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:tempfile",
+      "type": "imports",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
+      "from": "file:scripts/py/test_check_constitution.py",
+      "to": "module:check_constitution",
+      "type": "imports",
+      "source": "scripts/py/test_check_constitution.py"
+    },
+    {
       "from": "file:scripts/py/test_delivery_contract_validator.py",
       "to": "module:scripts",
       "type": "belongs_to",
@@ -2403,6 +2957,300 @@
       "to": "module:validate_delivery_contract",
       "type": "imports",
       "source": "scripts/py/test_delivery_contract_validator.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_check.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_env_check.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_check.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_env_check.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_check.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/test_env_check.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_check.py",
+      "to": "module:tempfile",
+      "type": "imports",
+      "source": "scripts/py/test_env_check.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_check.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_env_check.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_check.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_env_check.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_check.py",
+      "to": "module:env_check",
+      "type": "imports",
+      "source": "scripts/py/test_env_check.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:tempfile",
+      "type": "imports",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:scan_skill_health",
+      "type": "imports",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_env_paths.py",
+      "to": "module:skill_requires_governor",
+      "type": "imports",
+      "source": "scripts/py/test_env_paths.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:shutil",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:tempfile",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:aggregate_evidence",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_gates.py",
+      "to": "module:collect_evidence",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_gates.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_metrics.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_metrics.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_metrics.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_metrics.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_metrics.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/test_evidence_metrics.py",
+      "to": "module:evidence_metrics",
+      "type": "imports",
+      "source": "scripts/py/test_evidence_metrics.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:re",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:shutil",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:subprocess",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:tempfile",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:threading",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:time",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:urllib",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:urllib",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:methodology_command_catalog",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:methodology_command_dashboard",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:methodology_console_actions",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
+    },
+    {
+      "from": "file:scripts/py/test_methodology_command_center.py",
+      "to": "module:methodology_knowledge_server",
+      "type": "imports",
+      "source": "scripts/py/test_methodology_command_center.py"
     },
     {
       "from": "file:scripts/py/test_methodology_guard.py",
@@ -2573,6 +3421,66 @@
       "source": "scripts/py/test_project_onboarding.py"
     },
     {
+      "from": "file:scripts/py/test_project_onboarding.py",
+      "to": "module:project_onboarding",
+      "type": "imports",
+      "source": "scripts/py/test_project_onboarding.py"
+    },
+    {
+      "from": "file:scripts/py/test_project_onboarding.py",
+      "to": "module:subprocess",
+      "type": "imports",
+      "source": "scripts/py/test_project_onboarding.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:tempfile",
+      "type": "imports",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:tool_registry",
+      "type": "imports",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
+      "from": "file:scripts/py/test_registry_cli.py",
+      "to": "module:discover_tools",
+      "type": "imports",
+      "source": "scripts/py/test_registry_cli.py"
+    },
+    {
       "from": "file:scripts/py/test_runtime_assets.py",
       "to": "module:scripts",
       "type": "belongs_to",
@@ -2627,6 +3535,60 @@
       "source": "scripts/py/test_runtime_assets.py"
     },
     {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:scripts",
+      "type": "belongs_to",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:__future__",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:contextlib",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:io",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:json",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:tempfile",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:unittest",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:pathlib",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
+      "from": "file:scripts/py/test_signature_ledger.py",
+      "to": "module:signature_ledger",
+      "type": "imports",
+      "source": "scripts/py/test_signature_ledger.py"
+    },
+    {
       "from": "file:scripts/py/test_skill_frontmatter_gate.py",
       "to": "module:scripts",
       "type": "belongs_to",
@@ -2676,6 +3638,12 @@
     },
     {
       "from": "file:scripts/py/tool_registry.py",
+      "to": "module:argparse",
+      "type": "imports",
+      "source": "scripts/py/tool_registry.py"
+    },
+    {
+      "from": "file:scripts/py/tool_registry.py",
       "to": "module:json",
       "type": "imports",
       "source": "scripts/py/tool_registry.py"
@@ -2683,6 +3651,12 @@
     {
       "from": "file:scripts/py/tool_registry.py",
       "to": "module:sys",
+      "type": "imports",
+      "source": "scripts/py/tool_registry.py"
+    },
+    {
+      "from": "file:scripts/py/tool_registry.py",
+      "to": "module:datetime",
       "type": "imports",
       "source": "scripts/py/tool_registry.py"
     },
@@ -2745,108 +3719,6 @@
       "to": "module:typing",
       "type": "imports",
       "source": "scripts/py/validate_delivery_contract.py"
-    },
-    {
-      "from": "file:verification-demo/backend/server.js",
-      "to": "module:verification-demo",
-      "type": "belongs_to",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks/stats",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks/:id",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks/:id",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks/:id/status",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks/:id",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks/status/done",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/notes",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/notes/:id",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/notes",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/notes/:id",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/notes/:id",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "api:/api/tasks/:id/notes",
-      "to": "module:verification-demo",
-      "type": "api_to_module",
-      "source": "verification-demo/backend/server.js"
-    },
-    {
-      "from": "file:verification-demo/backend/database/db.js",
-      "to": "module:verification-demo",
-      "type": "belongs_to",
-      "source": "verification-demo/backend/database/db.js"
-    },
-    {
-      "from": "file:verification-demo/backend/test/api.test.js",
-      "to": "module:verification-demo",
-      "type": "belongs_to",
-      "source": "verification-demo/backend/test/api.test.js"
     }
   ],
   "limitations": [

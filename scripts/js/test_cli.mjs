@@ -56,6 +56,39 @@ test('cli unknown command exits non-zero instead of silent success', () => {
 test('cli sync stub exits non-zero without claiming success', () => {
   assert.throws(
     () => execFileSync(process.execPath, [CLI, 'sync'], { encoding: 'utf8' }),
+    (err) => err.status === 2 && /not yet implemented/.test(String(err.stderr))
+  );
+});
+
+test('cli usage exposes the unified catalog, fixed runner, and local console', () => {
+  const out = execFileSync(process.execPath, [CLI, '--help'], { encoding: 'utf8' });
+  assert.match(out, /catalog/);
+  assert.match(out, /run <command-id>/);
+  assert.match(out, /serve/);
+});
+
+test('cli command help is backed by the curated catalog', () => {
+  const out = execFileSync(process.execPath, [CLI, 'commands'], { encoding: 'utf8' });
+  assert.match(out, /audit\.methodology/);
+  assert.match(out, /workspace\.status/);
+  assert.match(out, /knowledge\.update/);
+});
+
+test('cli fixed runner can invoke the legacy validate command through the catalog', () => {
+  const out = execFileSync(process.execPath, [CLI, 'run', 'cli.validate'], { encoding: 'utf8' });
+  assert.match(out, /Validating/);
+  assert.match(out, /\[OK\]/);
+});
+
+test('cli workspace status returns the real branch without mutating it', () => {
+  const out = execFileSync(process.execPath, [CLI, 'status'], { encoding: 'utf8' });
+  assert.match(out, /"branch"/);
+  assert.match(out, /"dirty_count"/);
+});
+
+test('cli fixed runner rejects an unregistered action', () => {
+  assert.throws(
+    () => execFileSync(process.execPath, [CLI, 'run', 'not.registered'], { encoding: 'utf8' }),
     (err) => err.status === 2
   );
 });

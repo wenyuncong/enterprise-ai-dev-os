@@ -7,6 +7,10 @@
   "scripts": {
     "verify": "node skills/governance/ai-runtime-verify/scripts/verify.js",
     "cli": "node scripts/js/cli.mjs",
+    "catalog": "node scripts/js/cli.mjs catalog",
+    "commands": "node scripts/js/cli.mjs commands",
+    "knowledge": "node scripts/js/cli.mjs knowledge",
+    "console": "node scripts/js/cli.mjs serve",
     "lite": "node scripts/js/cli.mjs init --lite"
   },
   "devDependencies": {

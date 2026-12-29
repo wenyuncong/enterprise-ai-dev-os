@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-21T03:37:06Z",
+  "generated_at": "2026-12-29T01:32:05Z",
   "basis": "Architecture IR static evidence",
   "steps": [
     {
       "id": "step-01",
       "number": 1,
       "name": "Database initialization and schema verification",
-      "status": "applicable",
+      "status": "not_applicable",
       "evidence_hint": "project evidence for database",
       "source": "architecture_ir"
     },
@@ -23,7 +23,7 @@
       "id": "step-03",
       "number": 3,
       "name": "Repository/mapper query verification",
-      "status": "applicable",
+      "status": "not_applicable",
       "evidence_hint": "project evidence for repository",
       "source": "architecture_ir"
     },
@@ -47,7 +47,7 @@
       "id": "step-06",
       "number": 6,
       "name": "Build and startup verification",
-      "status": "applicable",
+      "status": "not_applicable",
       "evidence_hint": "project evidence for build",
       "source": "architecture_ir"
     },
@@ -87,7 +87,7 @@
       "id": "step-11",
       "number": 11,
       "name": "Seed data and business-flow validation",
-      "status": "needs_confirmation",
+      "status": "not_applicable",
       "evidence_hint": "project evidence for seed",
       "source": "architecture_ir"
     },
@@ -95,7 +95,7 @@
       "id": "step-12",
       "number": 12,
       "name": "Schema drift and instance synchronization",
-      "status": "needs_confirmation",
+      "status": "not_applicable",
       "evidence_hint": "project evidence for schema_sync",
       "source": "architecture_ir"
     },

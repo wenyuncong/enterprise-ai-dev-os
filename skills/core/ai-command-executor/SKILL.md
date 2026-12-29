@@ -80,6 +80,32 @@ Before running any command, verify:
 
 ---
 
+## Unified Command Catalog and Local Action Console | 统一命令目录与本地动作控制台
+
+When a project has multiple audit, environment, test, knowledge, or operations scripts, establish one machine-readable command catalog instead of adding isolated page buttons or another command implementation.
+
+1. **Single source**: register reviewed command IDs, titles, fixed argv, timeouts, and confirmation requirements in `scripts/config/methodology-command-catalog.json`. The CLI, command-detail page, and local console must resolve the same catalog.
+2. **Discovery is not authorization**: scanning may list unregistered scripts for coverage, but a discovered script is not executable until its parameters, side effects, and ownership are reviewed and registered.
+3. **Fixed action only**: a fixed action accepts only its command ID and required confirmation boolean. Do not accept arbitrary shell text, executable paths, extra argv, SQL, or arbitrary working directories from a web request.
+4. **Loopback boundary**: the executable console binds only to `127.0.0.1`; protect runtime APIs with a random per-start session token and same-origin/Host checks. Static HTML contains a placeholder, never the live token or runtime Git state.
+5. **Auditable asynchronous jobs**: keep queued/running/terminal state, per-step exit codes, durations, full log files, incremental log reads, and download evidence. A timeout or nonzero exit is never a successful action.
+6. **Shared-workspace safety**: serialize actions that share a working tree. Git status and fetch may be offered, but automatic pull, merge, push, clean, production deployment, and production writes remain outside the generic console.
+7. **Keep both views**: retain the searchable CLI detail view for help and coverage; add a separate action-first console for execution. HTTP 200 alone is not action acceptance—click a safe action and read its terminal state and log.
+
+Shipped reference commands:
+
+```text
+node scripts/js/cli.mjs commands
+node scripts/js/cli.mjs catalog
+node scripts/js/cli.mjs run audit.methodology
+node scripts/js/cli.mjs knowledge
+node scripts/js/cli.mjs serve
+```
+
+The local console is generated under `knowledge/` and served by `scripts/py/methodology_knowledge_server.py`. Generated pages are refreshable artifacts; the curated catalog and existing scripts remain the source of truth.
+
+---
+
 ## Working Tree Gate | 工作树闸门
 
 Before starting a new task and before committing a completed task, verify the working tree state:
@@ -143,5 +169,6 @@ This creates a self-healing environment where missing tools are acquired automat
 
 - v1.0.0: Generalized from real enterprise command execution evidence (project-specific names removed)
 - v1.1.0: Generalized to universal command execution patterns
+- v1.3.0: Added the single command catalog, fixed-action loopback console, asynchronous logs, and discovery-versus-authorization boundary
 - v1.2.0: Replaced default stashing of unrelated changes with ownership-preserving independent candidates for shared workspaces
 - Source: daily enterprise development environments with multi-service orchestration

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-21T03:37:06Z",
+  "generated_at": "2026-12-29T01:32:05Z",
   "nodes": [
     {
       "id": "scan-architecture",
@@ -8,31 +8,17 @@
       "depends": []
     },
     {
-      "id": "step-01",
-      "name": "Database initialization and schema verification",
-      "depends": [
-        "scan-architecture"
-      ]
-    },
-    {
       "id": "step-02",
       "name": "Model/entity layer alignment",
       "depends": [
-        "step-01"
-      ]
-    },
-    {
-      "id": "step-03",
-      "name": "Repository/mapper query verification",
-      "depends": [
-        "step-02"
+        "scan-architecture"
       ]
     },
     {
       "id": "step-04",
       "name": "Service and orchestration behavior",
       "depends": [
-        "step-03"
+        "step-02"
       ]
     },
     {
@@ -43,38 +29,17 @@
       ]
     },
     {
-      "id": "step-06",
-      "name": "Build and startup verification",
-      "depends": [
-        "step-05"
-      ]
-    },
-    {
       "id": "step-10",
       "name": "Integration and edge-case tests",
       "depends": [
-        "step-06"
-      ]
-    },
-    {
-      "id": "step-11",
-      "name": "Seed data and business-flow validation",
-      "depends": [
-        "step-10"
-      ]
-    },
-    {
-      "id": "step-12",
-      "name": "Schema drift and instance synchronization",
-      "depends": [
-        "step-11"
+        "step-05"
       ]
     },
     {
       "id": "step-13",
       "name": "Runtime/browser/API verification",
       "depends": [
-        "step-12"
+        "step-10"
       ]
     }
   ],

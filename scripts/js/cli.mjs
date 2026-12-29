@@ -3,11 +3,14 @@
 // Usage: npx enterprise-ai-dev-os <command>
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, copyFileSync } from 'node:fs';
-import { join, dirname, resolve, relative } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = resolve(__dirname, '..', '..');
+const CATALOG_PATH = join(PKG_ROOT, 'scripts', 'config', 'methodology-command-catalog.json');
+let cachedPython = '';
 
 const USAGE = `
 enterprise-ai-dev-os <command>
@@ -23,12 +26,27 @@ Commands:
 
   install [path]   Alias of init
   validate [path]  Check project methodology health
-  sync [path]      Sync skills from upstream source
+  sync [path]      Reserved; currently returns an explicit not-implemented error
+
+  catalog          Print the complete machine-readable command catalog
+  commands         Show curated command help (use --json for curated JSON)
+  run <command-id> Run one curated command or fixed group, without extra argv
+  status           Read branch, remotes, and working-tree state
+  env              Run the existing quick environment check
+  discover         Discover existing project automation
+  audit            Run all curated quality gates
+  test             Run all curated regressions
+  knowledge        Refresh architecture and local command-center pages
+  generate         Refresh only command catalog and local pages
+  serve [--port N] Start the loopback-only local console (default: 8766)
 
 Examples:
-  npx enterprise-ai-dev-os init ./my-project
   npx enterprise-ai-dev-os init ./my-project --full
   npx enterprise-ai-dev-os validate
+  node scripts/js/cli.mjs commands
+  node scripts/js/cli.mjs run audit.methodology
+  node scripts/js/cli.mjs knowledge
+  node scripts/js/cli.mjs serve
 `;
 
 function usage(exitCode = 0) {
@@ -78,9 +96,7 @@ function countFiles(dir) {
 // ── init ──────────────────────────────────────────────
 function cmdInit(targetPath, mode = 'full') {
   const target = resolve(targetPath || '.');
-  const sourceRoot = mode === 'lite'
-    ? join(PKG_ROOT, 'lite')
-    : PKG_ROOT;
+  const sourceRoot = mode === 'lite' ? join(PKG_ROOT, 'lite') : PKG_ROOT;
 
   console.log(`\n  Initializing ${mode === 'lite' ? 'lite' : 'full'} methodology in:`);
   console.log(`  ${target}\n`);
@@ -109,7 +125,6 @@ function cmdInit(targetPath, mode = 'full') {
     console.log(`  [OK]   ${label} (${n} files)`);
   }
 
-  // Create empty runtime doc dirs
   const runtimeDirs = ['每日调研回写', '全项目总控'];
   if (mode === 'full') {
     runtimeDirs.push('架构决策记录', '业务流程全案', '部署运维手册', '测试验收报告', '发布闭环');
@@ -148,7 +163,6 @@ function cmdValidate(targetPath) {
   ];
 
   let ok = 0, fail = 0, warn = 0;
-
   for (const check of checks) {
     if (check.file) {
       if (existsSync(check.file)) {
@@ -176,7 +190,6 @@ function cmdValidate(targetPath) {
     }
   }
 
-  // Check for skills
   const skillsDir = join(target, 'skills');
   if (existsSync(skillsDir)) {
     const n = countFiles(skillsDir);
@@ -195,8 +208,139 @@ function cmdSync(targetPath) {
   const target = resolve(targetPath || '.');
   console.error('\n  Sync is not yet implemented.');
   console.error(`  Target: ${target}`);
-  console.error('  To update your skills, re-run: npx enterprise-ai-dev-os init .\n');
+  console.error('  Use project_onboarding.py preflight for a non-mutating adoption plan; no files were synchronized.\n');
   process.exit(2);
+}
+
+// ── unified catalog and fixed command runner ─────────
+function loadCatalog() {
+  if (!existsSync(CATALOG_PATH)) {
+    throw new Error(`Command catalog not found: ${CATALOG_PATH}`);
+  }
+  const catalog = JSON.parse(readFileSync(CATALOG_PATH, 'utf8'));
+  if (!Array.isArray(catalog.commands)) throw new Error('Command catalog must contain a commands array');
+  return catalog;
+}
+
+function pythonExecutable() {
+  if (cachedPython) return cachedPython;
+  const candidates = process.env.PYTHON
+    ? [process.env.PYTHON]
+    : (process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python']);
+  for (const candidate of candidates) {
+    const probe = spawnSync(candidate, ['--version'], { stdio: 'ignore', shell: false });
+    if (!probe.error && probe.status === 0) {
+      cachedPython = candidate;
+      return candidate;
+    }
+  }
+  throw new Error('Python 3 is required but was not found');
+}
+
+function displayCommand(entry) {
+  if (entry.steps) return entry.steps.join(' -> ');
+  const names = { '{python}': 'python', '{node}': 'node', '{git}': 'git', '{repo}': '.' };
+  return (entry.command || []).map(value => names[value] || value).join(' ');
+}
+
+function resolveArgv(entry) {
+  const runtimes = { '{python}': pythonExecutable(), '{node}': process.execPath, '{git}': 'git' };
+  if (!Array.isArray(entry.command) || entry.command.length === 0) {
+    throw new Error(`${entry.id} is a group or has no fixed argv`);
+  }
+  return entry.command.map(argument => {
+    if (runtimes[argument]) return runtimes[argument];
+    if (argument === '{repo}') return PKG_ROOT;
+    if (argument.startsWith('{') && argument.endsWith('}')) throw new Error(`Unsupported placeholder: ${argument}`);
+    return argument;
+  });
+}
+
+function execute(entry) {
+  const argv = resolveArgv(entry);
+  const result = spawnSync(argv[0], argv.slice(1), {
+    cwd: PKG_ROOT,
+    stdio: 'inherit',
+    shell: false,
+  });
+  if (result.error) {
+    console.error(`  ${entry.id}: ${result.error.message}`);
+    return 1;
+  }
+  return typeof result.status === 'number' ? result.status : 1;
+}
+
+function runCatalogCommand(actionId) {
+  let catalog;
+  try {
+    catalog = loadCatalog();
+  } catch (error) {
+    console.error(`  ${error.message}`);
+    return 2;
+  }
+  const resolvedId = catalog.aliases?.[actionId] || actionId;
+  const byId = new Map(catalog.commands.map(entry => [entry.id, entry]));
+  const entry = byId.get(resolvedId);
+  if (!entry) {
+    console.error(`  Unknown or unregistered command: ${actionId}`);
+    return 2;
+  }
+  const steps = entry.steps || [entry.id];
+  for (const stepId of steps) {
+    const step = byId.get(stepId);
+    if (!step || !step.command) {
+      console.error(`  Invalid fixed command step: ${stepId}`);
+      return 2;
+    }
+    console.log(`\n>>> ${step.id}`);
+    const status = execute(step);
+    if (status !== 0) {
+      console.error(`\n>>> ${step.id} exited with ${status}; remaining steps were not run.`);
+      return status;
+    }
+  }
+  return 0;
+}
+
+function runPythonScript(script, args) {
+  let executable;
+  try {
+    executable = pythonExecutable();
+  } catch (error) {
+    console.error(`  ${error.message}`);
+    return 1;
+  }
+  const result = spawnSync(executable, [script, ...args], {
+    cwd: PKG_ROOT,
+    stdio: 'inherit',
+    shell: false,
+  });
+  if (result.error) {
+    console.error(`  ${result.error.message}`);
+    return 1;
+  }
+  return typeof result.status === 'number' ? result.status : 1;
+}
+
+function cmdCommands(asJson = false) {
+  try {
+    const catalog = loadCatalog();
+    if (asJson) {
+      console.log(JSON.stringify(catalog.commands, null, 2));
+      return 0;
+    }
+    console.log('Curated commands (only these IDs are accepted by run):');
+    for (const entry of catalog.commands) {
+      console.log(`\n  ${entry.id}  [${entry.group}]`);
+      console.log(`    ${entry.description}`);
+      console.log(`    ${displayCommand(entry)}`);
+    }
+    console.log('\nDiscovered-only scripts are listed by catalog, but are not executable until reviewed and registered.');
+    return 0;
+  } catch (error) {
+    console.error(`  ${error.message}`);
+    return 2;
+  }
 }
 
 // ── main ──────────────────────────────────────────────
@@ -207,6 +351,7 @@ const cmd = args[0];
 const rest = args.slice(1);
 const modeFlag = rest.includes('--full') ? 'full' : 'lite';
 const pathArg = rest.filter(a => !a.startsWith('--'))[0] || '.';
+let exitCode = 0;
 
 switch (cmd) {
   case 'init':
@@ -219,7 +364,42 @@ switch (cmd) {
   case 'sync':
     cmdSync(pathArg);
     break;
+  case 'catalog':
+    exitCode = runPythonScript('scripts/py/methodology_command_catalog.py', ['--project-root', PKG_ROOT, '--json']);
+    break;
+  case 'commands':
+    exitCode = cmdCommands(rest.includes('--json'));
+    break;
+  case 'run':
+    if (rest.length !== 1) {
+      console.error('  run requires exactly one command ID and accepts no extra argv');
+      usage(2);
+    }
+    exitCode = runCatalogCommand(rest[0]);
+    break;
+  case 'status':
+  case 'env':
+  case 'discover':
+  case 'audit':
+  case 'test':
+  case 'knowledge':
+  case 'generate':
+    exitCode = runCatalogCommand(cmd);
+    break;
+  case 'serve': {
+    let port = '8766';
+    if (rest.length === 2 && rest[0] === '--port' && /^\d+$/.test(rest[1])) {
+      port = rest[1];
+    } else if (rest.length !== 0) {
+      console.error('  serve accepts only --port <number>');
+      usage(2);
+    }
+    exitCode = runPythonScript('scripts/py/methodology_knowledge_server.py', ['--project-root', PKG_ROOT, '--port', port]);
+    break;
+  }
   default:
     console.error(`  Unknown command: ${cmd}`);
     usage(2);
 }
+
+process.exit(exitCode);

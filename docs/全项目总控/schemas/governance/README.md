@@ -9,6 +9,7 @@
 | 文件 | 对象 | 用途 |
 |---|---|---|
 | `candidate-capability-evaluation.schema.json` | `CandidateCapabilityEvaluation` | 外部或内部候选能力的项目适配评估、验证计划和晋升决策 |
+| `defect-signature-ledger.schema.json` | `DefectSignatureLedger` | 只追加缺陷签名事件、阈值重算与技能义务追踪 |
 | `delegation-grant.schema.json` | `DelegationGrant` | 人或 runtime 向 Agent/执行器授予的范围化、限时授权 |
 | `execution-attestation.schema.json` | `ExecutionAttestation` | 评估、沙箱或命令执行的可复现证据记录 |
 | `delivery-contract.schema.json` | `DeliveryContract` | 任务写入范围、阶段准入、测试缝隙、新鲜证据与独立双轴复核契约 |
